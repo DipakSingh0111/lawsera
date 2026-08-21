@@ -1,0 +1,38 @@
+{
+  "navbar": {
+    "logo": {
+      "name": "LAWSERA",
+      "image": "/images/logo.png",
+      "href": "/"
+    },
+    "menuItems": [
+      { "label": "Home", "href": "/", "active": true },
+      { "label": "About Us", "href": "/about", "hasDropdown": true },
+      { "label": "Services", "href": "/services", "hasDropdown": true },
+      { "label": "Our Partners", "href": "/partners" },
+      { "label": "Faq's", "href": "/faqs" },
+      { "label": "News & Media", "href": "/news" },
+      { "label": "Blogs", "href": "/blogs" },
+      { "label": "Contact", "href": "/contact" }
+    ],
+    "cta": {
+      "label": "FREE CONSULTATION",
+      "href": "/contact"
+    }
+  },
+  "contact": {
+    "phoneLabel": "Call :",
+    "phoneNumber": "+88 01234-258-369",
+    "consultation": "Free Case Consultation",
+    "availability": "Available 24/7"
+  },
+  "social": {
+    "label": "FOLLOW US",
+    "links": [
+      { "platform": "facebook", "url": "#", "icon": "facebook" },
+      { "platform": "twitter", "url": "#", "icon": "twitter" },
+      { "platform": "linkedin", "url": "#", "icon": "linkedin" },
+      { "platform": "behance", "url": "#", "icon": "behance" }
+    ]
+  }
+}
