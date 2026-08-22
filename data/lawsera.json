@@ -9,7 +9,7 @@
       { "label": "Home", "href": "/", "active": true },
       { "label": "About Us", "href": "/about", "hasDropdown": true },
       { "label": "Services", "href": "/services", "hasDropdown": true },
-      { "label": "Our Partners", "href": "/partners" },
+      { "label": "Our Team", "href": "/team" },
       { "label": "Faq's", "href": "/faqs" },
       { "label": "News & Media", "href": "/news" },
       { "label": "Blogs", "href": "/blogs" },
@@ -22,7 +22,7 @@
   },
   "contact": {
     "phoneLabel": "Call :",
-    "phoneNumber": "+88 01234-258-369",
+    "phoneNumber": "+91 7346784879",
     "consultation": "Free Case Consultation",
     "availability": "Available 24/7"
   },

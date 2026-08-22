@@ -6,9 +6,17 @@ import { motion } from "framer-motion";
 import { Scale, Play, ArrowRight } from "lucide-react";
 import { FaFileContract, FaGavel, FaGraduationCap } from "react-icons/fa";
 
-export default function AboutUs() {
+type AboutUsProps = {
+  ctaHref?: string;
+  ctaLabel?: string;
+};
+
+export default function AboutUs({
+  ctaHref = "/about",
+  ctaLabel = "LEARN MORE",
+}: AboutUsProps) {
   return (
-    <section className="relative w-full bg-white text-[#222222] py-20 lg:py-28 overflow-hidden font-sans select-none">
+    <section className="relative w-full bg-white text-[#222222] py-10 lg:py-16 overflow-hidden font-sans select-none">
       {/* Background Watermark - Scale Icon */}
       <div className="absolute right-[-4%] top-1/2 -translate-y-1/2 opacity-[0.05] pointer-events-none">
         <Scale size={520} strokeWidth={0.4} className="text-[#c5b08b]" />
@@ -109,10 +117,12 @@ export default function AboutUs() {
             className="space-y-6"
           >
             {/* Tagline */}
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-3">
+              <span className="w-8 h-[1px] bg-[#c5b08b]" />
               <span className="text-xs font-bold tracking-widest text-[#c5b08b] uppercase">
                 About Us
               </span>
+              <span className="w-8 h-[1px] bg-[#c5b08b]" />
             </div>
 
             {/* Title */}
@@ -204,11 +214,11 @@ export default function AboutUs() {
             {/* Learn More Button */}
             <div className="pt-4">
               <Link
-                href="/about"
+                href={ctaHref}
                 className="inline-flex items-center gap-4 pl-7 pr-2 py-2 border border-gray-300 rounded-full hover:border-[#c5b08b] transition-all duration-300 group shadow-sm hover:shadow-md"
               >
                 <span className="text-xs font-bold tracking-widest text-[#111111] uppercase group-hover:text-[#c5b08b] transition-colors">
-                  LEARN MORE
+                  {ctaLabel}
                 </span>
                 <span className="w-9 h-9 rounded-full bg-[#c5b08b] text-white flex items-center justify-center group-hover:bg-[#a89470] transition-colors flex-shrink-0">
                   <ArrowRight size={14} />

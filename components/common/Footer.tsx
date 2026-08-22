@@ -264,7 +264,7 @@ export default function Footer() {
       <div className="bg-[#121817] text-xs text-gray-400 py-4 px-8 border-t border-gray-800">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-3">
           <p>
-            © Copyright 2025 by{" "}
+            Copyright © 2026 by{" "}
             <span className="text-[#cda872] font-semibold">Lawsera</span> All
             Rights Reserved.
           </p>

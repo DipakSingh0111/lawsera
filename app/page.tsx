@@ -3,7 +3,7 @@ import HeroBanner from "@/components/common/HeroBanner";
 import Blog from "@/components/homeSections/Blog";
 import Process from "@/components/homeSections/Process";
 import Services from "@/components/homeSections/Services";
-import Team from "@/components/homeSections/Team";
+import Team from "@/components/common/Team";
 import Testimonials from "@/components/homeSections/Testimonials";
 
 export default function Home() {
