@@ -7,11 +7,15 @@ export default function ContactInfo() {
     <div className="flex flex-col justify-between h-full">
       {/* Title */}
       <div>
-        <div className="flex items-center gap-2 mb-2">
-          <span className="w-6 h-[1.5px] bg-[#0f2a24]"></span>
+        <div className="flex flex-col gap-1.5 mb-2">
           <span className="text-[11px] font-bold tracking-[0.2em] text-[#0f2a24] uppercase">
             GET IN TOUCH
           </span>
+          <div className="flex items-center w-16">
+            <span className="flex-1 h-[1.5px] bg-[#0f2a24]"></span>
+            <div className="w-1.5 h-1.5 mx-1 bg-[#0f2a24] rotate-45"></div>
+            <span className="flex-1 h-[1.5px] bg-[#0f2a24]"></span>
+          </div>
         </div>
 
         <h2 className="text-4xl sm:text-5xl font-serif font-bold text-[#0f2a24] tracking-tight">
@@ -19,7 +23,7 @@ export default function ContactInfo() {
           <span className="text-[#c59a63] italic font-normal">Your Case</span>
         </h2>
 
-        <p className="text-gray-500 text-xs sm:text-sm font-light leading-relaxed mt-4 max-w-sm">
+        <p className="text-gray-500 text-xs sm:text-base font-light leading-relaxed mt-4 max-w-sm">
           Fill out the form, and our team will get back to you as soon as
           possible.
         </p>
@@ -33,7 +37,7 @@ export default function ContactInfo() {
             <MapPin size={18} />
           </div>
           <div>
-            <h4 className="text-sm font-serif font-bold text-[#111111]">
+            <h4 className="text-base font-serif font-bold text-[#111111]">
               Our Office
             </h4>
             <p className="text-xs text-gray-500 font-light mt-0.5">
@@ -48,7 +52,7 @@ export default function ContactInfo() {
             <Phone size={18} />
           </div>
           <div>
-            <h4 className="text-sm font-serif font-bold text-[#111111]">
+            <h4 className="text-base font-serif font-bold text-[#111111]">
               Call Us
             </h4>
             <p className="text-xs text-gray-500 font-light mt-0.5">
@@ -64,7 +68,7 @@ export default function ContactInfo() {
             <Mail size={18} />
           </div>
           <div>
-            <h4 className="text-sm font-serif font-bold text-[#111111]">
+            <h4 className="text-base font-serif font-bold text-[#111111]">
               Email Us
             </h4>
             <p className="text-xs text-gray-500 font-light mt-0.5">
@@ -82,7 +86,7 @@ export default function ContactInfo() {
             <Clock size={18} />
           </div>
           <div>
-            <h4 className="text-sm font-serif font-bold text-[#111111]">
+            <h4 className="text-base font-serif font-bold text-[#111111]">
               Office Hours
             </h4>
             <p className="text-xs text-gray-500 font-light mt-0.5">

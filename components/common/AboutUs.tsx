@@ -4,17 +4,17 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { Scale, Play, ArrowRight } from "lucide-react";
-import { FaFileContract, FaGavel, FaGraduationCap } from "react-icons/fa";
+import { aboutUs, getIcon } from "@/data";
 
 type AboutUsProps = {
   ctaHref?: string;
   ctaLabel?: string;
 };
 
-export default function AboutUs({
-  ctaHref = "/about",
-  ctaLabel = "LEARN MORE",
-}: AboutUsProps) {
+export default function AboutUs({ ctaHref, ctaLabel }: AboutUsProps) {
+  const href = ctaHref ?? aboutUs.cta.href;
+  const label = ctaLabel ?? aboutUs.cta.label;
+
   return (
     <section className="relative w-full bg-white text-[#222222] py-10 lg:py-16 overflow-hidden font-sans select-none">
       {/* Background Watermark - Scale Icon */}
@@ -36,15 +36,15 @@ export default function AboutUs({
               {/* Back Main Image: Male & Female Lawyers */}
               <div className="absolute top-0 left-0 w-[72%] h-[65%] rounded-2xl overflow-hidden shadow-xl">
                 <Image
-                  src="/images/about-lawyers.jpg"
-                  alt="Judges and Lawyers"
+                  src={aboutUs.mainImage}
+                  alt={aboutUs.mainImageAlt}
                   fill
                   priority
                   className="object-cover object-top"
                 />
               </div>
 
-              {/* Front Overlapping Image: Scales & Gavel with Golden Frame */}
+              {/* Front Overlapping */}
               <motion.div
                 initial={{ opacity: 0, scale: 0.9 }}
                 whileInView={{ opacity: 1, scale: 1 }}
@@ -54,8 +54,8 @@ export default function AboutUs({
                 style={{ border: "6px solid #c5b08b" }}
               >
                 <Image
-                  src="/images/about-scales.jpg"
-                  alt="Legal Scales Close Up"
+                  src={aboutUs.secondaryImage}
+                  alt={aboutUs.secondaryImageAlt}
                   fill
                   priority
                   className="object-cover"
@@ -68,7 +68,7 @@ export default function AboutUs({
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: 0.5 }}
-                className="absolute top-[12%] right-[0%] sm:right-[9%] z-20 bg-white px-5 py-3.5 rounded-full shadow-2xl flex items-center gap-3"
+                className="absolute top-[12%] right-[0%] sm:right-[9%] z-20 bg-white px-5 py-3.5 rounded-4xl shadow-2xl flex items-center gap-3"
                 style={{ border: "1px solid rgba(197,176,139,0.35)" }}
               >
                 <div className="text-[#c5b08b] flex-shrink-0">
@@ -76,10 +76,10 @@ export default function AboutUs({
                 </div>
                 <div>
                   <p className="text-xl font-bold text-[#111111] leading-none tracking-tight">
-                    4356+
+                    {aboutUs.badge.value}
                   </p>
                   <p className="text-[11px] text-gray-500 font-medium mt-0.5 whitespace-nowrap">
-                    Satisfied Client
+                    {aboutUs.badge.label}
                   </p>
                 </div>
               </motion.div>
@@ -118,107 +118,57 @@ export default function AboutUs({
           >
             {/* Tagline */}
             <div className="flex items-center gap-3">
-              <span className="w-8 h-[1px] bg-[#c5b08b]" />
-              <span className="text-xs font-bold tracking-widest text-[#c5b08b] uppercase">
-                About Us
+              <span className="w-10 h-[3px] bg-[#c5b08b]" />
+              <span className="text-[15px] font-bold tracking-widest text-[#c5b08b] uppercase">
+                {aboutUs.tagline}
               </span>
-              <span className="w-8 h-[1px] bg-[#c5b08b]" />
+              <span className="w-10 h-[3px] bg-[#c5b08b]" />
             </div>
 
             {/* Title */}
             <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-serif font-bold text-[#111111] leading-[1.2] tracking-tight">
-              Judges That Fights <br />
-              For Your{" "}
-              <span className="text-[#c5b08b] font-normal italic">Freedom</span>
+              {aboutUs.titleLine1} <br />
+              {aboutUs.titleLine2}{" "}
+              <span className="text-[#c5b08b] font-normal italic">
+                {aboutUs.titleHighlight}
+              </span>
             </h2>
 
             {/* Description Paragraph */}
-            <p className="text-gray-500 text-sm leading-relaxed max-w-lg font-light">
-              Unlock your brand&apos;s full potential with our all-encompassing
-              solutions, crafted to elevate visibility, drive growth, and
-              bolster your market position. Our strategies go beyond boosting
-              brand
+            <p className="text-gray-500 text-base leading-relaxed max-w-lg font-light">
+              {aboutUs.description}
             </p>
 
             {/* 2x2 Features Grid */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-y-7 gap-x-8 pt-2">
-              {/* Feature 1: Pre-File Investigation */}
-              <div className="flex items-start gap-4">
-                <div className="text-[#c5b08b] pt-0.5 flex-shrink-0">
-                  <FaFileContract size={24} />
-                </div>
-                <div>
-                  <h3 className="font-serif font-bold text-[15px] text-[#111111] mb-1">
-                    Pre-File Investigation
-                  </h3>
-                  <p className="text-xs text-gray-400 leading-relaxed">
-                    Lorem ipsum dolor sit amet,
-                    <br />
-                    consectetur adipiscing elit,
-                  </p>
-                </div>
-              </div>
-
-              {/* Feature 2: Illegal Search & Seizure */}
-              <div className="flex items-start gap-4">
-                <div className="text-[#c5b08b] pt-0.5 flex-shrink-0">
-                  <Scale size={24} strokeWidth={1.5} />
-                </div>
-                <div>
-                  <h3 className="font-serif font-bold text-[15px] text-[#111111] mb-1">
-                    Illegal Search &amp; Seizure
-                  </h3>
-                  <p className="text-xs text-gray-400 leading-relaxed">
-                    Lorem ipsum dolor sit amet,
-                    <br />
-                    consectetur adipiscing elit,
-                  </p>
-                </div>
-              </div>
-
-              {/* Feature 3: Probation Violations */}
-              <div className="flex items-start gap-4">
-                <div className="text-[#c5b08b] pt-0.5 flex-shrink-0">
-                  <FaGavel size={22} />
-                </div>
-                <div>
-                  <h3 className="font-serif font-bold text-[15px] text-[#111111] mb-1">
-                    Probation Violations
-                  </h3>
-                  <p className="text-xs text-gray-400 leading-relaxed">
-                    Lorem ipsum dolor sit amet,
-                    <br />
-                    consectetur adipiscing elit,
-                  </p>
-                </div>
-              </div>
-
-              {/* Feature 4: Professional Liability */}
-              <div className="flex items-start gap-4">
-                <div className="text-[#c5b08b] pt-0.5 flex-shrink-0">
-                  <FaGraduationCap size={24} />
-                </div>
-                <div>
-                  <h3 className="font-serif font-bold text-[15px] text-[#111111] mb-1">
-                    Professional Liability
-                  </h3>
-                  <p className="text-xs text-gray-400 leading-relaxed">
-                    Lorem ipsum dolor sit amet,
-                    <br />
-                    consectetur adipiscing elit,
-                  </p>
-                </div>
-              </div>
+              {aboutUs.features.map((feature) => {
+                const Icon = getIcon(feature.icon);
+                return (
+                  <div key={feature.title} className="flex items-start gap-4">
+                    <div className="text-[#c5b08b] pt-0.5 flex-shrink-0">
+                      <Icon size={24} strokeWidth={1.5} />
+                    </div>
+                    <div>
+                      <h3 className="font-serif font-bold text-[15px] text-[#111111] mb-1">
+                        {feature.title}
+                      </h3>
+                      <p className="text-xs text-gray-400 leading-relaxed">
+                        {feature.description}
+                      </p>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
 
             {/* Learn More Button */}
             <div className="pt-4">
               <Link
-                href={ctaHref}
+                href={href}
                 className="inline-flex items-center gap-4 pl-7 pr-2 py-2 border border-gray-300 rounded-full hover:border-[#c5b08b] transition-all duration-300 group shadow-sm hover:shadow-md"
               >
                 <span className="text-xs font-bold tracking-widest text-[#111111] uppercase group-hover:text-[#c5b08b] transition-colors">
-                  {ctaLabel}
+                  {label}
                 </span>
                 <span className="w-9 h-9 rounded-full bg-[#c5b08b] text-white flex items-center justify-center group-hover:bg-[#a89470] transition-colors flex-shrink-0">
                   <ArrowRight size={14} />

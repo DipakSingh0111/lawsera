@@ -7,11 +7,15 @@ export default function MapSection() {
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
       {/* Left Text */}
       <div className="lg:col-span-4">
-        <div className="flex items-center gap-2 mb-2">
-          <span className="w-6 h-[1.5px] bg-[#0f2a24]"></span>
+        <div className="flex flex-col gap-1.5 mb-2">
           <span className="text-[11px] font-bold tracking-[0.2em] text-[#0f2a24] uppercase">
             VISIT OUR OFFICE
           </span>
+          <div className="flex items-center w-20">
+            <span className="flex-1 h-[1.5px] bg-[#0f2a24]"></span>
+            <div className="w-1.5 h-1.5 mx-1 bg-[#0f2a24] rotate-45"></div>
+            <span className="flex-1 h-[1.5px] bg-[#0f2a24]"></span>
+          </div>
         </div>
 
         <h3 className="text-3xl sm:text-4xl font-serif font-bold text-[#0f2a24]">
@@ -19,7 +23,7 @@ export default function MapSection() {
           <span className="text-[#c59a63] italic font-normal">Meet You</span>
         </h3>
 
-        <p className="text-gray-500 text-xs sm:text-sm font-light leading-relaxed mt-3 max-w-sm">
+        <p className="text-gray-500 text-xs sm:text-base font-light leading-relaxed mt-3 max-w-sm">
           Our office is conveniently located in the heart of the city. Stop by
           or schedule an appointment at your convenience.
         </p>

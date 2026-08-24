@@ -1,6 +1,7 @@
-import React from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowRight, Phone } from "lucide-react";
+import { callToAction, contact } from "@/data";
 
 export default function CallToAction() {
   return (
@@ -19,38 +20,40 @@ export default function CallToAction() {
           <div className="flex items-center gap-3 mb-4">
             <span className="w-8 h-[2px] bg-[#0d1f19]" />
             <span className="text-[#0d1f19] text-xs uppercase tracking-[0.2em] font-bold">
-              Let&apos;s Work Together
+              {callToAction.tagline}
             </span>
           </div>
 
           {/* Main Headline */}
           <h2 className="text-4xl sm:text-5xl font-serif text-[#111111] leading-[1.15] mb-6">
-            Ready to Take the <br />
-            <span className="text-[#b89552]">Next Step?</span>
+            {callToAction.title} <br />
+            <span className="text-[#b89552]">
+              {callToAction.titleHighlight}
+            </span>
           </h2>
 
           {/* Description */}
           <p className="text-gray-600 text-base sm:text-lg mb-8 leading-relaxed max-w-md">
-            We&apos;re here to listen and help you explore your legal options.
+            {callToAction.description}
           </p>
 
           {/* CTA Group */}
           <div className="flex flex-wrap items-center gap-6">
             {/* Primary Button */}
-            <a
-              href="#contact"
-              className="inline-flex items-center gap-3 bg-[#072d23] text-white px-7 py-3.5 rounded-full font-medium text-sm tracking-wide shadow-md hover:bg-[#0d1f19] transition-all group"
+            <Link
+              href={callToAction.buttonHref}
+              className="inline-flex items-center gap-3 bg-[#072d23] text-white px-7 py-3.5 rounded-full font-medium text-base tracking-wide shadow-md hover:bg-[#0d1f19] transition-all group"
             >
-              <span>GET IN TOUCH</span>
+              <span>{callToAction.buttonLabel}</span>
               <span className="w-7 h-7 rounded-full bg-[#b89552] flex items-center justify-center text-[#072d23] group-hover:translate-x-0.5 transition-transform">
                 <ArrowRight size={16} strokeWidth={2.5} />
               </span>
-            </a>
+            </Link>
 
             {/* Phone Call Section */}
             <div className="flex items-center gap-3">
               <a
-                href="tel:1234567890"
+                href={contact.ctaPhoneHref}
                 className="w-12 h-12 rounded-full border border-[#b89552] flex items-center justify-center text-[#b89552] hover:bg-[#b89552] hover:text-white transition-colors"
                 aria-label="Call Us"
               >
@@ -58,13 +61,13 @@ export default function CallToAction() {
               </a>
               <div className="flex flex-col">
                 <span className="text-xs text-gray-700 font-medium">
-                  Call Us Now
+                  {callToAction.phoneLabel}
                 </span>
                 <a
-                  href="tel:1234567890"
+                  href={contact.ctaPhoneHref}
                   className="text-base font-bold text-[#111111] hover:text-[#b89552] transition-colors"
                 >
-                  (123) 456-7890
+                  {contact.ctaPhone}
                 </a>
               </div>
             </div>
@@ -76,8 +79,8 @@ export default function CallToAction() {
           <div className="relative w-full h-[320px] sm:h-[420px] rounded-2xl p-1.5 border border-[#b89552]/80 shadow-lg">
             <div className="relative w-full h-full rounded-[10px] overflow-hidden">
               <Image
-                src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?q=80&w=1200&auto=format&fit=crop"
-                alt="Legal gavel and Lady Justice statue"
+                src={callToAction.image}
+                alt={callToAction.imageAlt}
                 fill
                 priority
                 className="object-cover object-center"

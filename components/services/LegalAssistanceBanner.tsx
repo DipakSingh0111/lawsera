@@ -36,7 +36,7 @@ export default function LegalAssistanceBanner() {
             {/* Gold Accent Divider Line */}
             <div className="w-12 h-[2px] bg-[#c5a059] mb-4" />
 
-            <p className="text-gray-300 text-sm sm:text-base leading-relaxed font-light">
+            <p className="text-gray-300 text-base sm:text-base leading-relaxed font-light">
               Our team is ready to listen and provide the legal support you
               need. Let&apos;s work together to protect your rights.
             </p>
@@ -47,7 +47,7 @@ export default function LegalAssistanceBanner() {
         <div className="relative z-10 shrink-0">
           <a
             href="#contact"
-            className="inline-flex items-center gap-3 border border-[#c5a059] text-[#c5a059] hover:bg-[#c5a059] hover:text-[#051a14] px-8 py-3.5 rounded-lg text-sm tracking-widest font-semibold transition-all duration-300 group"
+            className="inline-flex items-center gap-3 border border-[#c5a059] text-[#c5a059] hover:bg-[#c5a059] hover:text-[#051a14] px-8 py-3.5 rounded-lg text-base tracking-widest font-semibold transition-all duration-300 group"
           >
             <span>GET IN TOUCH</span>
             <ArrowRight

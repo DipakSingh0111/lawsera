@@ -12,81 +12,7 @@ import {
   ChevronLeft,
   ChevronRight,
 } from "lucide-react";
-
-const blogPosts = [
-  {
-    id: 1,
-    category: "FAMILY LAW",
-    title: "Important Things to Know Before Filing for Divorce",
-    description:
-      "Filing for divorce is a significant decision that comes with legal, emotional, and financial considerations. Here's what you should know...",
-    date: "May 20, 2024",
-    readTime: "6 Min Read",
-    image:
-      "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?q=80&w=800&auto=format&fit=crop",
-    link: "/blog/1",
-  },
-  {
-    id: 2,
-    category: "CORPORATE LAW",
-    title: "How to Start a Business in India: Legal Essentials",
-    description:
-      "Starting a business in India requires careful planning and compliance with legal requirements. Here are the key steps...",
-    date: "May 15, 2024",
-    readTime: "6 Min Read",
-    image:
-      "https://images.unsplash.com/photo-1589578527966-fdac0f44566c?q=80&w=800&auto=format&fit=crop",
-    link: "/blog/2",
-  },
-  {
-    id: 3,
-    category: "CONTRACT LAW",
-    title: "Essential Clauses Every Contract Must Have",
-    description:
-      "A well-drafted contract protects your rights and prevents future disputes. Here are the essential clauses you should include...",
-    date: "May 10, 2024",
-    readTime: "4 Min Read",
-    image:
-      "https://images.unsplash.com/photo-1450133064473-71024230f91b?q=80&w=800&auto=format&fit=crop",
-    link: "/blog/3",
-  },
-  {
-    id: 4,
-    category: "FAMILY LAW",
-    title: "Important Things to Know Before Filing for Divorce",
-    description:
-      "Filing for divorce is a significant decision that comes with legal, emotional, and financial considerations. Here's what you should know...",
-    date: "May 20, 2024",
-    readTime: "6 Min Read",
-    image:
-      "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?q=80&w=800&auto=format&fit=crop",
-    link: "/blog/4",
-  },
-  {
-    id: 5,
-    category: "CORPORATE LAW",
-    title: "How to Start a Business in India: Legal Essentials",
-    description:
-      "Starting a business in India requires careful planning and compliance with legal requirements. Here are the key steps...",
-    date: "May 15, 2024",
-    readTime: "6 Min Read",
-    image:
-      "https://images.unsplash.com/photo-1589578527966-fdac0f44566c?q=80&w=800&auto=format&fit=crop",
-    link: "/blog/5",
-  },
-  {
-    id: 6,
-    category: "CONTRACT LAW",
-    title: "Essential Clauses Every Contract Must Have",
-    description:
-      "A well-drafted contract protects your rights and prevents future disputes. Here are the essential clauses you should include...",
-    date: "May 10, 2024",
-    readTime: "4 Min Read",
-    image:
-      "https://images.unsplash.com/photo-1450133064473-71024230f91b?q=80&w=800&auto=format&fit=crop",
-    link: "/blog/6",
-  },
-];
+import { blog } from "@/data";
 
 export default function BlogSection() {
   const [currentPage, setCurrentPage] = useState(1);
@@ -108,13 +34,13 @@ export default function BlogSection() {
             <span className="w-12 h-[2px] bg-[#c59a63]/40" />
             <Feather size={22} className="text-[#c59a63]" strokeWidth={1.5} />
             <span className="text-[18px] font-bold tracking-[0.2em] text-[#c59a63] uppercase">
-              OUR BLOG
+              {blog.tagline}
             </span>
             <span className="w-12 h-[2px] bg-[#c59a63]/40" />
           </div>
           {/* Main Title */}
           <h2 className="text-4xl sm:text-5xl lg:text-5xl font-serif font-bold text-[#0f2a24] tracking-tight">
-            Latest Insights & Legal Updates
+            {blog.title}
           </h2>
           {/* Decorative Diamond Separator */}
           <div className="flex items-center justify-center gap-2 my-4">
@@ -122,17 +48,16 @@ export default function BlogSection() {
             <div className="w-2.5 h-2.5 rotate-45 border border-[#c59a63]" />
             <div className="w-16 h-[2px] bg-[#c59a63]/40" />
           </div>
-          <p className="text-gray-500 text-xs sm:text-sm font-light max-w-xl mx-auto leading-relaxed">
-            Stay informed with our expert analysis, legal updates, and practical
-            advice to help you make better decisions.
+          <p className="text-gray-500 text-xs sm:text-base font-light max-w-xl mx-auto leading-relaxed">
+            {blog.description}
           </p>
         </motion.div>
 
         {/* Blog Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-14">
-          {blogPosts.map((post, index) => (
+          {blog.posts.map((post, index) => (
             <motion.div
-              key={`${post.id}-${index}`}
+              key={post.id}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
@@ -186,7 +111,7 @@ export default function BlogSection() {
               {/* Read More Link */}
               <div className="px-6 pb-6 pt-0">
                 <Link
-                  href={post.link}
+                  href={`/blog/${post.slug}`}
                   className="inline-flex items-center gap-2 text-xs font-bold text-[#c59a63] uppercase tracking-wider hover:gap-3 transition-all"
                 >
                   <span>READ MORE</span>

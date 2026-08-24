@@ -55,7 +55,7 @@ export default function PageBanner({ title, breadcrumbs }: PageBannerProps) {
 
         <nav
           aria-label="Breadcrumb"
-          className="mt-3 sm:mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm sm:text-[15px] text-white/90"
+          className="mt-3 sm:mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-base sm:text-[15px] text-white/90"
         >
           {crumbs.map((item, index) => {
             const isLast = index === crumbs.length - 1;

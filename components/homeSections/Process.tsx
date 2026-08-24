@@ -1,50 +1,15 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Scale, Briefcase, ShieldCheck, Landmark } from "lucide-react";
+import { process as processData, getIcon } from "@/data";
 
 const GOLD = "#c9a06a";
 const BG = "#032e2d";
 
-const processSteps = [
-  {
-    number: "01",
-    title: "Discovery Call",
-    description:
-      "The focus is on aligning the company's vision with actionable plans, ensuring sustainable growth",
-    icon: Scale,
-    isHigh: false,
-  },
-  {
-    number: "02",
-    title: "Case Research",
-    description:
-      "This process is dedicated to enhancing overall business efficiency and effectiveness.",
-    icon: Landmark,
-    isHigh: true,
-  },
-  {
-    number: "03",
-    title: "Budgeting",
-    description:
-      "This includes exploring new markets, product diversification, and leveraging innovation to drive business",
-    icon: Briefcase,
-    isHigh: false,
-  },
-  {
-    number: "04",
-    title: "Finished Case",
-    description:
-      "By enhancing operational efficiency, businesses can achieve better performance.",
-    icon: ShieldCheck,
-    isHigh: true,
-  },
-];
-
 export default function Process() {
   return (
     <section
-      className="relative w-full text-white py-20 lg:py-28 font-sans overflow-hidden select-none"
+      className="relative w-full text-white py-5 lg:py-15 font-sans overflow-hidden select-none"
       style={{ backgroundColor: BG }}
     >
       {/* Faint scales watermark — left */}
@@ -57,7 +22,12 @@ export default function Process() {
           className="w-[280px] lg:w-[420px] h-auto"
           fill="currentColor"
         >
-          <path d="M100 20v180M100 40h-55M100 40h55" stroke="currentColor" strokeWidth="3" fill="none" />
+          <path
+            d="M100 20v180M100 40h-55M100 40h55"
+            stroke="currentColor"
+            strokeWidth="3"
+            fill="none"
+          />
           <path d="M45 40 L20 110 L70 110 Z M155 40 L130 110 L180 110 Z" />
           <circle cx="45" cy="40" r="5" />
           <circle cx="155" cy="40" r="5" />
@@ -74,10 +44,13 @@ export default function Process() {
               className="font-serif text-lg sm:text-xl tracking-wide"
               style={{ color: GOLD }}
             >
-              Working Process
+              {processData.tagline}
             </span>
             {/* Gold underline with centered dot */}
-            <span className="relative mt-1.5 w-[140px] h-px" style={{ backgroundColor: GOLD }}>
+            <span
+              className="relative mt-1.5 w-[140px] h-px"
+              style={{ backgroundColor: GOLD }}
+            >
               <span
                 className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-1.5 h-1.5 rounded-full"
                 style={{ backgroundColor: GOLD }}
@@ -86,8 +59,8 @@ export default function Process() {
           </div>
 
           <h2 className="text-3xl sm:text-4xl lg:text-[46px] font-serif font-bold leading-[1.25] tracking-tight text-white">
-            We Use The Most Effective Methods to{" "}
-            <span style={{ color: GOLD }}>Build a Brand</span>
+            {processData.title}{" "}
+            <span style={{ color: GOLD }}>{processData.titleHighlight}</span>
           </h2>
         </div>
 
@@ -113,8 +86,8 @@ export default function Process() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-14 sm:gap-10 lg:gap-6 relative z-10">
-            {processSteps.map((step, index) => {
-              const Icon = step.icon;
+            {processData.steps.map((step, index) => {
+              const Icon = getIcon(step.icon);
               return (
                 <motion.div
                   key={step.number}
@@ -123,9 +96,7 @@ export default function Process() {
                   viewport={{ once: true, margin: "-40px" }}
                   transition={{ duration: 0.55, delay: index * 0.12 }}
                   className={`flex flex-col items-center text-center ${
-                    step.isHigh
-                      ? "lg:pt-0 lg:pb-16"
-                      : "lg:pt-24 lg:pb-0"
+                    step.isHigh ? "lg:pt-0 lg:pb-16" : "lg:pt-24 lg:pb-0"
                   }`}
                 >
                   {/* Icon + number badge */}
@@ -153,7 +124,7 @@ export default function Process() {
                     {step.title}
                   </h3>
 
-                  <p className="text-white/65 text-[13px] sm:text-sm font-light leading-relaxed max-w-[230px]">
+                  <p className="text-white/65 text-[13px] sm:text-base font-light leading-relaxed max-w-[230px]">
                     {step.description}
                   </p>
                 </motion.div>

@@ -7,11 +7,36 @@
     },
     "menuItems": [
       { "label": "Home", "href": "/", "active": true },
-      { "label": "About Us", "href": "/about", "hasDropdown": true },
-      { "label": "Services", "href": "/services", "hasDropdown": true },
-      { "label": "Our Team", "href": "/team" },
-      { "label": "Faq's", "href": "/faqs" },
+      { 
+        "label": "About Us", 
+        "href": "/about", 
+        "hasDropdown": true,
+        "dropdownItems": [
+          { "label": "About", "href": "/about" },
+          { "label": "Our Approach", "href": "/our-approach" },
+          { "label": "Case Study", "href": "/case-study" },
+          { "label": "Our Team", "href": "/team" },
+          { "label": "Careers", "href": "/careers" },
+          { "label": "Awards & Recognition", "href": "/awards-recognition" },
+          {"label":"Partners", "href": "/partners"}
+        ]
+      },
+      { 
+        "label": "Services", 
+        "href": "/services", 
+        "hasDropdown": true,
+        "dropdownItems": [
+          { "label": "Faq's", "href": "/faqs" },
+          { "label": "Testimonials", "href": "/testimonials" },
+          { "label": "Office Locations", "href": "/offices" },
+          { "label": "Client Resource", "href": "/client-resource" },
+          { "label": "Industries", "href": "/industries" },
+          { "label": "Book Consultation", "href": "/book-consultation" },
+          { "label": "Publications", "href": "/publications" }
+        ]
+      },
       { "label": "News & Media", "href": "/news" },
+      { "label": "Events", "href": "/events" },
       { "label": "Blogs", "href": "/blogs" },
       { "label": "Contact", "href": "/contact" }
     ],
@@ -24,7 +49,12 @@
     "phoneLabel": "Call :",
     "phoneNumber": "+91 7346784879",
     "consultation": "Free Case Consultation",
-    "availability": "Available 24/7"
+    "availability": "Available 24/7",
+    "phones": ["(88) 574 7546 027", "(88) 574 7546 027"],
+    "emails": ["example@gmail.com", "example@gmail.com"],
+    "addressLines": ["4517 Washington Ave.", "Manchester, 95"],
+    "ctaPhone": "(123) 456-7890",
+    "ctaPhoneHref": "tel:1234567890"
   },
   "social": {
     "label": "FOLLOW US",
@@ -33,6 +63,1781 @@
       { "platform": "twitter", "url": "#", "icon": "twitter" },
       { "platform": "linkedin", "url": "#", "icon": "linkedin" },
       { "platform": "behance", "url": "#", "icon": "behance" }
+    ]
+  },
+  "hero": {
+    "slides": [
+      {
+        "id": 1,
+        "tagline": "YOUR TRUSTED LEGAL PARTNER",
+        "titleLine1": "Strategic ",
+        "titleGold1": "Legal",
+        "titleLine2": " Advice.",
+        "titleLine3": "Effective ",
+        "titleGold2": "Solutions.",
+        "description": "We provide practical, result-driven legal solutions tailored to your unique needs and challenges.",
+        "highlightText": "Your rights. Our priority.",
+        "bgImage": "/images/about_01.jpg",
+        "sideImage": "/images/banner.jpg",
+        "ctaPrimary": { "label": "FREE CONSULTATION", "href": "/contact" },
+        "ctaSecondary": { "label": "EXPLORE SERVICES", "href": "/services" }
+      },
+      {
+        "id": 2,
+        "tagline": "EXPERT LEGAL COUNSEL",
+        "titleLine1": "Dedicated ",
+        "titleGold1": "Defense",
+        "titleLine2": " &",
+        "titleLine3": "Proven ",
+        "titleGold2": "Results.",
+        "description": "Navigating complex legal matters with integrity, compassion, and unmatched professional skill.",
+        "highlightText": "Justice served. Excellence delivered.",
+        "bgImage": "/images/about_01.jpg",
+        "sideImage": "/images/banner.jpg",
+        "ctaPrimary": { "label": "FREE CONSULTATION", "href": "/contact" },
+        "ctaSecondary": { "label": "EXPLORE SERVICES", "href": "/services" }
+      },
+      {
+        "id": 3,
+        "tagline": "ADVOCATES & CONSULTANTS",
+        "titleLine1": "Protecting Your ",
+        "titleGold1": "Assets",
+        "titleLine2": " &",
+        "titleLine3": "Securing Your ",
+        "titleGold2": "Future.",
+        "description": "Comprehensive corporate and personal legal representation designed to shield your interests.",
+        "highlightText": "Always by your side.",
+        "bgImage": "/images/about_01.jpg",
+        "sideImage": "/images/banner.jpg",
+        "ctaPrimary": { "label": "FREE CONSULTATION", "href": "/contact" },
+        "ctaSecondary": { "label": "EXPLORE SERVICES", "href": "/services" }
+      }
+    ]
+  },
+  "aboutUs": {
+    "tagline": "About Us",
+    "titleLine1": "Judges That Fights",
+    "titleLine2": "For Your",
+    "titleHighlight": "Freedom",
+    "description": "Unlock your brand's full potential with our all-encompassing solutions, crafted to elevate visibility, drive growth, and bolster your market position. Our strategies go beyond boosting brand",
+    "mainImage": "/images/about-lawyers.jpg",
+    "mainImageAlt": "Judges and Lawyers",
+    "secondaryImage": "/images/about-scales.jpg",
+    "secondaryImageAlt": "Legal Scales Close Up",
+    "badge": {
+      "value": "4356+",
+      "label": "Satisfied Client"
+    },
+    "features": [
+      {
+        "icon": "fileContract",
+        "title": "Pre-File Investigation",
+        "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit,"
+      },
+      {
+        "icon": "scale",
+        "title": "Illegal Search & Seizure",
+        "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit,"
+      },
+      {
+        "icon": "gavel",
+        "title": "Probation Violations",
+        "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit,"
+      },
+      {
+        "icon": "graduationCap",
+        "title": "Professional Liability",
+        "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit,"
+      }
+    ],
+    "cta": {
+      "label": "LEARN MORE",
+      "href": "/about"
+    }
+  },
+  "services": {
+    "tagline": "WHAT WE DO",
+    "title": "Legal Services",
+    "titleHighlight": "We Offer",
+    "description": "Comprehensive legal solutions tailored to your needs. We are committed to protecting your rights and achieving the best possible outcomes.",
+    "items": [
+      {
+        "id": 1,
+        "title": "Criminal Law",
+        "description": "Defense representation for various criminal charges. Investigations, evidence analysis, bail applications and more.",
+        "icon": "faGavel",
+        "link": "/services/criminal-law",
+        "slug": "criminal-law",
+        "bgImage": "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?q=80&w=800&auto=format&fit=crop",
+        "details": {
+          "mainImage": "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?q=80&w=1200&auto=format&fit=crop",
+          "paragraphs": [
+            "Criminal law is a complex area of law that governs the prosecution of crimes. It encompasses a wide range of legal issues, including investigations, evidence analysis, bail applications, and courtroom defense. Individuals must be aware of the legal requirements and procedures that apply to their specific case to ensure they are protected under all applicable laws.",
+            "Understanding the legal requirements and regulations that apply to your situation is essential for ensuring your freedom and protecting your interests. Consulting with an experienced criminal attorney can provide you with the guidance and expertise you need to navigate the complexities of criminal law."
+          ],
+          "secondarySection": {
+            "title": "File The Case To The Court",
+            "description": "Understanding the legal requirements and regulations that apply to your case is essential for ensuring success and protecting your interests. Consulting with a criminal attorney can provide you with the guidance and expertise you need to navigate the complexities.",
+            "listItems": [
+              "White Collar Crimes",
+              "DUI & Traffic Offenses",
+              "Drug Offenses",
+              "Theft & Fraud",
+              "Assault & Battery",
+              "Domestic Violence"
+            ],
+            "conclusion": "Understanding the legal requirements and regulations that apply to your case is essential for ensuring its success and protecting your interests. Consulting with a criminal attorney can provide you with the guidance and expertise you need to navigate."
+          }
+        }
+      },
+      {
+        "id": 2,
+        "title": "Corporate Law",
+        "description": "Legal advocacy for businesses and corporations. Contracts, compliance, mergers, and strategic legal guidance.",
+        "icon": "faBriefcase",
+        "link": "/services/corporate-law",
+        "slug": "corporate-law",
+        "bgImage": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=800&auto=format&fit=crop",
+        "details": {
+          "mainImage": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=1200&auto=format&fit=crop",
+          "paragraphs": [
+            "Corporate law is a complex area of law that governs the formation, organization, and operation of corporations. It encompasses a wide range of legal issues, including business formation, governance, financing, mergers and acquisitions, corporate compliance, intellectual property, contracts, and litigation. Businesses must be aware of the legal requirements and regulations that apply to their specific industry and ensure that they are in compliance with all applicable laws.",
+            "Understanding the legal requirements and regulations that apply to your corporation is essential for ensuring its success and protecting your interests. Consulting with a corporate attorney can provide you with the guidance and expertise you need to navigate the complexities of corporate law. economic impacts of its activities. Many corporations are increasingly focused on CSR as a way to build."
+          ],
+          "secondarySection": {
+            "title": "File The Case To The Court",
+            "description": "Understanding the legal requirements and regulations that apply to your corporation is essential for ensuring its success and protecting your interests. Consulting with a corporate attorney can provide you with the guidance and expertise you need to navigate the complexities of corporate law.",
+            "listItems": [
+              "Mergers and Acquisitions",
+              "Corporate Compliance",
+              "Non-profit Corporations",
+              "International Corporate Law",
+              "Corporate Social",
+              "International Corporate"
+            ],
+            "conclusion": "Understanding the legal requirements and regulations that apply to your corporation is essential for ensuring its success and protecting your interests. Consulting with a corporate attorney can provide you with the guidance and expertise you need to navigate."
+          }
+        }
+      },
+      {
+        "id": 3,
+        "title": "Family Law",
+        "description": "Compassionate legal support for family matters including divorce, custody, support, and property settlements.",
+        "icon": "faUsers",
+        "link": "/services/family-law",
+        "slug": "family-law",
+        "bgImage": "https://images.unsplash.com/photo-1511895426328-dc8714191300?q=80&w=800&auto=format&fit=crop",
+        "details": {
+          "mainImage": "https://images.unsplash.com/photo-1511895426328-dc8714191300?q=80&w=1200&auto=format&fit=crop",
+          "paragraphs": [
+            "Family law is an emotionally driven and sensitive area of practice that addresses familial relationships and domestic matters. It covers divorce, child custody, alimony, child support, adoption, and domestic violence issues.",
+            "Navigating these challenges requires not only legal knowledge but also compassion and empathy. A qualified family law attorney ensures that your rights are upheld and works toward achieving a fair and amicable resolution."
+          ],
+          "secondarySection": {
+            "title": "Protecting Your Family",
+            "description": "We understand that family disputes are difficult. Our primary goal is to minimize conflict while aggressively protecting your legal rights and securing your family's future.",
+            "listItems": [
+              "Divorce & Separation",
+              "Child Custody",
+              "Alimony & Support",
+              "Adoption Services",
+              "Domestic Violence",
+              "Property Division"
+            ],
+            "conclusion": "Our experienced family law attorneys are dedicated to providing clear, practical advice to help you make informed decisions during life's most challenging transitions."
+          }
+        }
+      },
+      {
+        "id": 4,
+        "title": "Real Estate Law",
+        "description": "Assistance with property transactions, leases, agreements, and real estate disputes. Secure your property rights with confidence.",
+        "icon": "faHome",
+        "link": "/services/real-estate-law",
+        "slug": "real-estate-law",
+        "bgImage": "https://images.unsplash.com/photo-1560518883-ce09059eeffa?q=80&w=800&auto=format&fit=crop",
+        "details": {
+          "mainImage": "https://images.unsplash.com/photo-1560518883-ce09059eeffa?q=80&w=1200&auto=format&fit=crop",
+          "paragraphs": [
+            "Real estate law involves regulations governing the buying, selling, and use of land and buildings. This legal domain covers commercial and residential transactions, zoning laws, property taxes, and lease negotiations.",
+            "Whether you are purchasing your first home or managing a large commercial property portfolio, having a real estate attorney ensures that contracts are sound, titles are clear, and investments are secure."
+          ],
+          "secondarySection": {
+            "title": "Secure Your Investments",
+            "description": "Navigating real estate transactions can be daunting due to complex documents and strict deadlines. We provide comprehensive legal support to protect your assets.",
+            "listItems": [
+              "Commercial Leases",
+              "Residential Transactions",
+              "Zoning & Land Use",
+              "Property Disputes",
+              "Title Issues",
+              "Construction Law"
+            ],
+            "conclusion": "With our strategic counsel, you can confidently proceed with real estate ventures knowing that all legal bases are covered and risks are minimized."
+          }
+        }
+      },
+      {
+        "id": 5,
+        "title": "Personal Injury Law",
+        "description": "Fight for the compensation you deserve. We handle accident claims, negligence cases, and injury-related disputes.",
+        "icon": "faUserInjured",
+        "link": "/services/personal-injury-law",
+        "slug": "personal-injury-law",
+        "bgImage": "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?q=80&w=800&auto=format&fit=crop",
+        "details": {
+          "mainImage": "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?q=80&w=1200&auto=format&fit=crop",
+          "paragraphs": [
+            "Personal injury law allows an injured person to go to civil court and get a legal remedy (damages) for all losses stemming from an accident or other incident.",
+            "If you've been injured due to someone else's negligence, you need an attorney who will aggressively fight for your right to compensation for medical bills, lost wages, and pain and suffering."
+          ],
+          "secondarySection": {
+            "title": "Fight For Your Compensation",
+            "description": "Insurance companies often try to settle for less than you deserve. We build strong cases to ensure you receive maximum compensation.",
+            "listItems": [
+              "Auto Accidents",
+              "Medical Malpractice",
+              "Workplace Injuries",
+              "Product Liability",
+              "Wrongful Death",
+              "Slip and Fall"
+            ],
+            "conclusion": "You focus on healing while we handle the legal complexities. We are dedicated to holding negligent parties accountable."
+          }
+        }
+      },
+      {
+        "id": 6,
+        "title": "Health Care Policy",
+        "description": "Expert guidance on healthcare regulations, compliance, and legal challenges in the healthcare industry.",
+        "icon": "faHeartbeat",
+        "link": "/services/health-care-policy",
+        "slug": "health-care-policy",
+        "bgImage": "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?q=80&w=800&auto=format&fit=crop",
+        "details": {
+          "mainImage": "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?q=80&w=1200&auto=format&fit=crop",
+          "paragraphs": [
+            "Healthcare law is a vast and complex field that governs the operations of hospitals, medical professionals, insurance providers, and patients' rights.",
+            "Our legal team provides counsel on regulatory compliance, risk management, medical malpractice defense, and policy formulation to healthcare entities across the nation."
+          ],
+          "secondarySection": {
+            "title": "Navigating Healthcare Regulations",
+            "description": "The healthcare industry is heavily regulated. We help providers navigate complex laws such as HIPAA, Stark Law, and the Anti-Kickback Statute.",
+            "listItems": [
+              "Regulatory Compliance",
+              "Medicare/Medicaid Audits",
+              "HIPAA & Data Privacy",
+              "Telehealth Policies",
+              "Malpractice Defense",
+              "Facility Licensing"
+            ],
+            "conclusion": "We partner with healthcare professionals to ensure their practices operate efficiently while remaining fully compliant with state and federal laws."
+          }
+        }
+      }
+    ]
+  },
+  "team": {
+    "tagline": "OUR EXPERTS",
+    "title": "Meet Our Professional Attorneys",
+    "description": "Our experienced legal team is dedicated to protecting your rights and delivering results.",
+    "cta": { "label": "VIEW ALL TEAM", "href": "/team" },
+    "detailBannerTitle": "Team Detail",
+    "members": [
+      {
+        "id": 1,
+        "slug": "william-barbara",
+        "name": "William Barbara",
+        "role": "Business Lawyer",
+        "description": "Experienced business lawyer specializing in corporate transactions, commercial contracts, and strategic legal counsel for growing companies.",
+        "icon": "briefcase",
+        "image": "https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=900&auto=format&fit=crop",
+        "linkedin": "https://linkedin.com",
+        "email": "mailto:michael.mitc@example.com",
+        "phone": "tel:+12085550112",
+        "summary": "Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem.",
+        "social": [
+          { "platform": "twitter", "url": "#", "icon": "twitter" },
+          { "platform": "facebook", "url": "#", "icon": "facebook" },
+          { "platform": "linkedin", "url": "https://linkedin.com", "icon": "linkedin" },
+          { "platform": "instagram", "url": "#", "icon": "instagram" }
+        ],
+        "contactInfo": {
+          "address": "4140 Parker Rd. Allentown, New Mexico 31134",
+          "phone": "(208) 555-0112",
+          "email": "michael.mitc@example.com"
+        },
+        "biography": [
+          "Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem. Ut enim ad minima veniam, quis nostrum exercitationem ullam corporis suscipit laboriosam.",
+          "Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt. Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet."
+        ],
+        "practiceAreas": [
+          { "title": "Family Law", "icon": "faUsers" },
+          { "title": "Industrial Law", "icon": "briefcase" },
+          { "title": "Business Law", "icon": "landmark" },
+          { "title": "Real Estate Law", "icon": "faHome" },
+          { "title": "Insurance Defence", "icon": "shield" },
+          { "title": "Employment Law", "icon": "users" }
+        ]
+      },
+      {
+        "id": 2,
+        "slug": "sumona-aktar",
+        "name": "Sumona Aktar",
+        "role": "Senior Advocate",
+        "description": "Over 25 years of experience in criminal law and constitutional matters. Known for her strategic approach and courtroom expertise.",
+        "icon": "scale",
+        "image": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=900&auto=format&fit=crop",
+        "linkedin": "#",
+        "email": "mailto:sumona@example.com",
+        "phone": "tel:+1234567890",
+        "summary": "A highly respected senior advocate with deep expertise in criminal defense and constitutional litigation, delivering strategic counsel in complex high-stakes matters.",
+        "social": [
+          { "platform": "twitter", "url": "#", "icon": "twitter" },
+          { "platform": "facebook", "url": "#", "icon": "facebook" },
+          { "platform": "linkedin", "url": "#", "icon": "linkedin" },
+          { "platform": "instagram", "url": "#", "icon": "instagram" }
+        ],
+        "contactInfo": {
+          "address": "4517 Washington Ave. Manchester, Kentucky 39495",
+          "phone": "(555) 123-4567",
+          "email": "sumona@example.com"
+        },
+        "biography": [
+          "Sumona Aktar has spent more than two decades representing clients in criminal and constitutional cases. Her courtroom presence and meticulous preparation have earned her recognition among peers and clients alike.",
+          "She believes in clear communication, ethical advocacy, and building strategies that protect her clients' rights at every stage of the legal process."
+        ],
+        "practiceAreas": [
+          { "title": "Criminal Law", "icon": "gavel" },
+          { "title": "Constitutional Law", "icon": "scale" },
+          { "title": "Family Law", "icon": "faUsers" },
+          { "title": "Business Law", "icon": "landmark" },
+          { "title": "Insurance Defence", "icon": "shield" },
+          { "title": "Employment Law", "icon": "users" }
+        ]
+      },
+      {
+        "id": 3,
+        "slug": "sumon-raza",
+        "name": "Sumon Raza",
+        "role": "Managing Partner",
+        "description": "Specializes in corporate law, mergers & acquisitions, and legal advisory for businesses. Trusted by leading companies nationwide.",
+        "icon": "landmark",
+        "image": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=900&auto=format&fit=crop",
+        "linkedin": "#",
+        "email": "mailto:sumon@example.com",
+        "phone": "tel:+1234567891",
+        "summary": "Managing Partner focused on corporate growth, M&A transactions, and commercial advisory for enterprises navigating complex regulatory landscapes.",
+        "social": [
+          { "platform": "twitter", "url": "#", "icon": "twitter" },
+          { "platform": "facebook", "url": "#", "icon": "facebook" },
+          { "platform": "linkedin", "url": "#", "icon": "linkedin" },
+          { "platform": "instagram", "url": "#", "icon": "instagram" }
+        ],
+        "contactInfo": {
+          "address": "8502 Preston Rd. Inglewood, Maine 98380",
+          "phone": "(555) 234-5678",
+          "email": "sumon@example.com"
+        },
+        "biography": [
+          "Sumon Raza leads the firm's corporate practice, advising boards and executives on mergers, acquisitions, joint ventures, and governance matters.",
+          "His practical, business-minded approach helps clients close deals efficiently while managing risk and protecting long-term commercial interests."
+        ],
+        "practiceAreas": [
+          { "title": "Business Law", "icon": "landmark" },
+          { "title": "Industrial Law", "icon": "briefcase" },
+          { "title": "Real Estate Law", "icon": "faHome" },
+          { "title": "Employment Law", "icon": "users" },
+          { "title": "Insurance Defence", "icon": "shield" },
+          { "title": "Family Law", "icon": "faUsers" }
+        ]
+      },
+      {
+        "id": 4,
+        "slug": "sarah-rahman",
+        "name": "Sarah Rahman",
+        "role": "Associate Advocate",
+        "description": "Expert in family law, divorce, and child custody cases. Passionate about helping families and protecting their rights.",
+        "icon": "gavel",
+        "image": "https://images.unsplash.com/photo-1556157382-97eda2d62296?q=80&w=900&auto=format&fit=crop",
+        "linkedin": "#",
+        "email": "mailto:sarah@example.com",
+        "phone": "tel:+1234567892",
+        "summary": "Compassionate associate advocate specializing in family law matters, committed to guiding clients through sensitive personal and legal challenges.",
+        "social": [
+          { "platform": "twitter", "url": "#", "icon": "twitter" },
+          { "platform": "facebook", "url": "#", "icon": "facebook" },
+          { "platform": "linkedin", "url": "#", "icon": "linkedin" },
+          { "platform": "instagram", "url": "#", "icon": "instagram" }
+        ],
+        "contactInfo": {
+          "address": "2464 Royal Ln. Mesa, New Jersey 45463",
+          "phone": "(555) 345-6789",
+          "email": "sarah@example.com"
+        },
+        "biography": [
+          "Sarah Rahman focuses on family law, including divorce, custody, support, and mediation. She prioritizes respectful dialogue and solutions that serve the best interests of families.",
+          "Clients value her empathy, clarity, and steady guidance through emotionally difficult proceedings."
+        ],
+        "practiceAreas": [
+          { "title": "Family Law", "icon": "faUsers" },
+          { "title": "Employment Law", "icon": "users" },
+          { "title": "Real Estate Law", "icon": "faHome" },
+          { "title": "Business Law", "icon": "landmark" },
+          { "title": "Insurance Defence", "icon": "shield" },
+          { "title": "Industrial Law", "icon": "briefcase" }
+        ]
+      },
+      {
+        "id": 5,
+        "slug": "james-carter",
+        "name": "James Carter",
+        "role": "Litigation Counsel",
+        "description": "Seasoned litigator with a strong track record in commercial disputes, arbitration, and appellate advocacy.",
+        "icon": "scale",
+        "image": "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=900&auto=format&fit=crop",
+        "linkedin": "#",
+        "email": "mailto:james@example.com",
+        "phone": "tel:+1234567893",
+        "summary": "Litigation counsel known for persuasive advocacy, thorough case preparation, and results-driven strategies in complex commercial disputes.",
+        "social": [
+          { "platform": "twitter", "url": "#", "icon": "twitter" },
+          { "platform": "facebook", "url": "#", "icon": "facebook" },
+          { "platform": "linkedin", "url": "#", "icon": "linkedin" },
+          { "platform": "instagram", "url": "#", "icon": "instagram" }
+        ],
+        "contactInfo": {
+          "address": "2715 Ash Dr. San Jose, South Dakota 83475",
+          "phone": "(555) 456-7890",
+          "email": "james@example.com"
+        },
+        "biography": [
+          "James Carter represents clients in high-stakes litigation and arbitration across commercial, contractual, and regulatory disputes.",
+          "He combines sharp analysis with courtroom confidence to pursue favorable outcomes while keeping clients informed at every step."
+        ],
+        "practiceAreas": [
+          { "title": "Business Law", "icon": "landmark" },
+          { "title": "Industrial Law", "icon": "briefcase" },
+          { "title": "Insurance Defence", "icon": "shield" },
+          { "title": "Employment Law", "icon": "users" },
+          { "title": "Real Estate Law", "icon": "faHome" },
+          { "title": "Family Law", "icon": "faUsers" }
+        ]
+      },
+      {
+        "id": 6,
+        "slug": "emily-watson",
+        "name": "Emily Watson",
+        "role": "Corporate Counsel",
+        "description": "Advises startups and enterprises on compliance, contracts, and employment matters with a practical business focus.",
+        "icon": "briefcase",
+        "image": "https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=900&auto=format&fit=crop",
+        "linkedin": "#",
+        "email": "mailto:emily@example.com",
+        "phone": "tel:+1234567894",
+        "summary": "Corporate counsel helping businesses stay compliant and protected through clear contracts, employment guidance, and commercial advice.",
+        "social": [
+          { "platform": "twitter", "url": "#", "icon": "twitter" },
+          { "platform": "facebook", "url": "#", "icon": "facebook" },
+          { "platform": "linkedin", "url": "#", "icon": "linkedin" },
+          { "platform": "instagram", "url": "#", "icon": "instagram" }
+        ],
+        "contactInfo": {
+          "address": "1901 Thornridge Cir. Shiloh, Hawaii 81063",
+          "phone": "(555) 567-8901",
+          "email": "emily@example.com"
+        },
+        "biography": [
+          "Emily Watson works closely with founders and HR leaders to draft contracts, resolve employment issues, and establish compliant workplace policies.",
+          "Her approachable style and commercial awareness make her a trusted advisor for growing organizations."
+        ],
+        "practiceAreas": [
+          { "title": "Employment Law", "icon": "users" },
+          { "title": "Business Law", "icon": "landmark" },
+          { "title": "Family Law", "icon": "faUsers" },
+          { "title": "Real Estate Law", "icon": "faHome" },
+          { "title": "Industrial Law", "icon": "briefcase" },
+          { "title": "Insurance Defence", "icon": "shield" }
+        ]
+      }
+    ]
+  },
+  "testimonials": {
+    "funFactsTagline": "Fun Facts",
+    "funFactsTitle": "Hundreds of Customers Trust in Our",
+    "funFactsTitleHighlight": "Expert Attorneys",
+    "funFactsCta": { "label": "LEARN MORE", "href": "/about" },
+    "tagline": "CLIENT TESTIMONIALS",
+    "title": "What Our Clients Say",
+    "description": "Real stories from real clients who trusted us and achieved the justice they deserved.",
+    "stats": [
+      { "id": 1, "count": "879+", "label": "Successful Case", "icon": "scale" },
+      { "id": 2, "count": "650+", "label": "Satisfied Clients", "icon": "users" },
+      { "id": 3, "count": "650+", "label": "Expert Attorneys", "icon": "briefcase" },
+      { "id": 4, "count": "89+", "label": "Award Winning", "icon": "trophy" }
+    ],
+    "items": [
+      {
+        "id": 1,
+        "name": "Teresa Hamilton",
+        "role": "UI/UX DESIGNER",
+        "image": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=300&auto=format&fit=crop",
+        "rating": 5,
+        "quote": "I had been facing challenges with family law for months until I discovered abc. They not only resolved my issues effectively but also guided me on how to avoid similar problems in the future. Their team is highly skilled, patient, and always prioritizes customer satisfaction. I truly appreciate their support okay this is right for it and would highly recommend them to others."
+      },
+      {
+        "id": 2,
+        "name": "Monks Millar",
+        "role": "UI/UX DESIGNER",
+        "image": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=300&auto=format&fit=crop",
+        "rating": 5,
+        "quote": "I was struggling with family law for months before I found abc. They not only provided me with the solution I needed, but they also educated me on how to prevent the issue from happening again. Their team is incredibly knowledgeable and patient, and they always go the extra mile to ensure customer satisfaction. I am so grateful for their help and would recommend them to anyone."
+      },
+      {
+        "id": 3,
+        "name": "Robert Fox",
+        "role": "BUSINESS OWNER",
+        "image": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=300&auto=format&fit=crop",
+        "rating": 5,
+        "quote": "Exceptional corporate legal advice! Their proactive strategy and deep industry understanding helped protect our business assets seamlessly during a complex acquisition. Highly reliable and professional."
+      },
+      {
+        "id": 4,
+        "name": "Eleanor Pena",
+        "role": "FINANCIAL ANALYST",
+        "image": "https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=300&auto=format&fit=crop",
+        "rating": 5,
+        "quote": "The legal counsel provided was top notch. Clear communication, straightforward options, and a prompt resolution. I felt completely supported throughout the entire legal process."
+      },
+      {
+        "id": 5,
+        "name": "Teresa Hamilton",
+        "role": "UI/UX DESIGNER",
+        "image": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=300&auto=format&fit=crop",
+        "rating": 5,
+        "quote": "I had been facing challenges with family law for months until I discovered abc. They not only resolved my issues effectively but also guided me on how to avoid similar problems in the future. Their team is highly skilled, patient, and always prioritizes customer satisfaction. I truly appreciate their support okay this is right for it and would highly recommend them to others."
+      },
+      {
+        "id": 6,
+        "name": "Monks Millar",
+        "role": "UI/UX DESIGNER",
+        "image": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=300&auto=format&fit=crop",
+        "rating": 5,
+        "quote": "I was struggling with family law for months before I found abc. They not only provided me with the solution I needed, but they also educated me on how to prevent the issue from happening again. Their team is incredibly knowledgeable and patient, and they always go the extra mile to ensure customer satisfaction. I am so grateful for their help and would recommend them to anyone."
+      },
+      {
+        "id": 7,
+        "name": "Robert Fox",
+        "role": "BUSINESS OWNER",
+        "image": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=300&auto=format&fit=crop",
+        "rating": 5,
+        "quote": "Exceptional corporate legal advice! Their proactive strategy and deep industry understanding helped protect our business assets seamlessly during a complex acquisition. Highly reliable and professional."
+      },
+      {
+        "id": 8,
+        "name": "Eleanor Pena",
+        "role": "FINANCIAL ANALYST",
+        "image": "https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=300&auto=format&fit=crop",
+        "rating": 5,
+        "quote": "The legal counsel provided was top notch. Clear communication, straightforward options, and a prompt resolution. I felt completely supported throughout the entire legal process."
+      }
+    ]
+  },
+  "process": {
+    "tagline": "Working Process",
+    "title": "We Use The Most Effective Methods to",
+    "titleHighlight": "Build a Brand",
+    "steps": [
+      {
+        "number": "01",
+        "title": "Discovery Call",
+        "description": "The focus is on aligning the company's vision with actionable plans, ensuring sustainable growth",
+        "icon": "scale",
+        "isHigh": false
+      },
+      {
+        "number": "02",
+        "title": "Case Research",
+        "description": "This process is dedicated to enhancing overall business efficiency and effectiveness.",
+        "icon": "landmark",
+        "isHigh": true
+      },
+      {
+        "number": "03",
+        "title": "Budgeting",
+        "description": "This includes exploring new markets, product diversification, and leveraging innovation to drive business",
+        "icon": "briefcase",
+        "isHigh": false
+      },
+      {
+        "number": "04",
+        "title": "Finished Case",
+        "description": "By enhancing operational efficiency, businesses can achieve better performance.",
+        "icon": "shieldCheck",
+        "isHigh": true
+      }
+    ]
+  },
+  "blog": {
+    "tagline": "OUR BLOG",
+    "title": "Latest Insights & Legal Updates",
+    "description": "Stay informed with our expert analysis, legal updates, and practical advice to help you make better decisions.",
+    "viewAllLabel": "VIEW ALL BLOGS",
+    "viewAllHref": "/blogs",
+    "posts": [
+      {
+        "id": 1,
+        "category": "FAMILY LAW",
+        "date": "May 20, 2024",
+        "readTime": "6 Min Read",
+        "title": "Important Things to Know Before Filing for Divorce",
+        "description": "Filing for divorce is a significant decision that comes with legal, emotional, and financial considerations. Here's what you should know...",
+        "image": "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?q=80&w=800&auto=format&fit=crop",
+        "slug": "important-things-to-know-before-filing-divorce"
+      },
+      {
+        "id": 2,
+        "category": "CORPORATE LAW",
+        "date": "May 15, 2024",
+        "readTime": "5 Min Read",
+        "title": "How to Start a Business in India: Legal Essentials",
+        "description": "Starting a business in India requires careful planning and compliance with legal requirements. Here are the key steps...",
+        "image": "https://images.unsplash.com/photo-1589578527966-fdac0f44566c?q=80&w=800&auto=format&fit=crop",
+        "slug": "how-to-start-a-business-in-india-legal-essentials"
+      },
+      {
+        "id": 3,
+        "category": "CONTRACT LAW",
+        "date": "May 10, 2024",
+        "readTime": "4 Min Read",
+        "title": "Essential Clauses Every Contract Must Have",
+        "description": "A well-drafted contract protects your rights and prevents future disputes. Here are the essential clauses you should include...",
+        "image": "https://images.unsplash.com/photo-1450133064473-71024230f91b?q=80&w=800&auto=format&fit=crop",
+        "slug": "essential-clauses-every-contract-must-have"
+      }
+    ]
+  },
+  "publications": {
+    "bannerTitle": "Publications",
+    "items": [
+      {
+        "id": 1,
+        "category": "PUBLICATIONS",
+        "title": "Overview of M&A laws in India",
+        "date": "Aug 07, 2026",
+        "description": "An overview of M&A framework in India, key legal developments and practical insights for businesses.",
+        "image": "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?q=80&w=800&auto=format&fit=crop",
+        "slug": "overview-of-ma-laws-in-india"
+      },
+      {
+        "id": 2,
+        "category": "PUBLICATIONS",
+        "title": "Data Confidentiality as a Corporate Governance Imperative Protecting the Company's Invisible Assets",
+        "date": "Aug 07, 2026",
+        "description": "Why data confidentiality is now central to corporate governance and how companies can protect invisible assets.",
+        "image": "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?q=80&w=800&auto=format&fit=crop",
+        "slug": "data-confidentiality-corporate-governance"
+      },
+      {
+        "id": 3,
+        "category": "PUBLICATIONS",
+        "title": "Recent Developments in Child Custody Laws",
+        "date": "Aug 07, 2026",
+        "description": "The recent amendments to child custody laws aim to prioritize the best interests of the child.",
+        "image": "https://images.unsplash.com/photo-1505664194779-8beaceb93744?q=80&w=800&auto=format&fit=crop",
+        "slug": "recent-developments-in-child-custody-laws"
+      },
+      {
+        "id": 4,
+        "category": "PUBLICATIONS",
+        "title": "Understanding Intellectual Property Rights for Startups",
+        "date": "Aug 07, 2026",
+        "description": "A practical guide for startups on protecting trademarks, patents, copyrights, and trade secrets.",
+        "image": "https://images.unsplash.com/photo-1521791136064-7986c2920216?q=80&w=800&auto=format&fit=crop",
+        "slug": "understanding-ip-rights-for-startups"
+      },
+      {
+        "id": 5,
+        "category": "PUBLICATIONS",
+        "title": "Navigating International Trade Compliance",
+        "date": "Aug 07, 2026",
+        "description": "Key compliance considerations for businesses engaged in cross-border trade and global supply chains.",
+        "image": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=800&auto=format&fit=crop",
+        "slug": "navigating-international-trade-compliance"
+      },
+      {
+        "id": 6,
+        "category": "PUBLICATIONS",
+        "title": "Environmental Regulations and Corporate Responsibility",
+        "date": "Aug 07, 2026",
+        "description": "How evolving environmental regulations shape corporate responsibility and risk management strategies.",
+        "image": "https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=800&auto=format&fit=crop",
+        "slug": "environmental-regulations-corporate-responsibility"
+      }
+    ]
+  },
+  "awardsRecognition": {
+    "bannerTitle": "Awards Recognition",
+    "intro": {
+      "tagline": "AWARDS & RECOGNITION",
+      "title": "Honored for Excellence.",
+      "titleHighlight": "Committed to You.",
+      "paragraphs": [
+        "At our firm, excellence isn't just a goal—it's a standard. Our awards and recognitions reflect our unwavering dedication to delivering exceptional legal services and achieving outstanding results for our clients."
+      ],
+      "image": "https://f.hubspotusercontent20.net/hubfs/2635471/OLC-Awards-Thumbnail-1200x800.jpg",
+      "imageAlt": "Legal awards trophy and law books"
+    },
+    "stats": [
+      { "id": 1, "value": "25+", "label": "Industry Awards & Honors", "icon": "trophy" },
+      { "id": 2, "value": "10+", "label": "Years of Consistent Recognition", "icon": "users" },
+      { "id": 3, "value": "6", "label": "Nationally Recognized Accreditations", "icon": "shield" },
+      { "id": 4, "value": "100%", "label": "Client Focused Commitment", "icon": "star" }
+    ],
+    "recentAwards": {
+      "title": "Recent Awards",
+      "viewAllLabel": "View All Awards",
+      "viewAllHref": "/awards-recognition",
+      "items": [
+        {
+          "id": 1,
+          "title": "Top 100 Law Firms",
+          "organization": "The National Law Journal",
+          "year": "2024",
+          "badgeLabel": "TOP 100",
+          "badgeSub": "LAW FIRMS",
+          "image": "/awards/01.jpg"
+        },
+        {
+          "id": 2,
+          "title": "Best Law Firms",
+          "organization": "Best Lawyers",
+          "year": "2024",
+          "badgeLabel": "BEST",
+          "badgeSub": "LAW FIRMS",
+          "image": "/awards/02.jpg"
+        },
+        {
+          "id": 3,
+          "title": "Top Attorney",
+          "organization": "Attorney at Law Magazine",
+          "year": "2024",
+          "badgeLabel": "TOP",
+          "badgeSub": "ATTORNEY",
+          "image": "/awards/03.jpg"
+        },
+        {
+          "id": 4,
+          "title": "Client Choice Award",
+          "organization": "Martindale-Hubbell",
+          "year": "2024",
+          "badgeLabel": "CLIENT",
+          "badgeSub": "CHOICE",
+          "image": "/awards/04.jpg"
+        },
+        {
+          "id": 5,
+          "title": "AV Preeminent Rating",
+          "organization": "Martindale-Hubbell",
+          "year": "2024",
+          "badgeLabel": "AV",
+          "badgeSub": "PREEMINENT",
+          "image": "/awards/05.jpg"
+        }
+      ]
+    },
+    "memberships": {
+      "title": "Recognitions & Memberships",
+      "items": [
+        {
+          "id": 1,
+          "title": "American Bar Association",
+          "description": "Proud member supporting ethics, advocacy, and continuing legal education nationwide.",
+          "icon": "scale"
+        },
+        {
+          "id": 2,
+          "title": "State Bar Association",
+          "description": "Licensed and recognized for professional excellence and client advocacy.",
+          "icon": "landmark"
+        },
+        {
+          "id": 3,
+          "title": "Million Dollar Advocates Forum",
+          "description": "Exclusive membership for attorneys who have won million-dollar verdicts and settlements.",
+          "icon": "globe"
+        },
+        {
+          "id": 4,
+          "title": "Super Lawyers®",
+          "description": "Peer-selected recognition for outstanding professional achievement and reputation.",
+          "icon": "award"
+        },
+        {
+          "id": 5,
+          "title": "Best Lawyers® in America",
+          "description": "Peer-reviewed listing recognizing distinguished attorneys across practice areas.",
+          "icon": "shieldCheck"
+        },
+        {
+          "id": 6,
+          "title": "Chambers & Partners",
+          "description": "Internationally recognized ranking for leading lawyers and law firm excellence.",
+          "icon": "building"
+        }
+      ]
+    }
+  },
+  "legalUpdates": {
+    "tagline": "LEGAL UPDATES",
+    "title": "Stay Informed With Recent Updates",
+    "description": "Get the latest news and legal updates straight from our experts.",
+    "viewAllLabel": "VIEW ALL UPDATES",
+    "viewAllHref": "/legal-updates",
+    "posts": [
+      {
+        "id": 1,
+        "category": "FAMILY LAW",
+        "date": "May 20, 2025",
+        "author": "Ayesha Rahman",
+        "readTime": "5 min read",
+        "title": "New Child Custody Guidelines in Bangladesh: What You Need to Know",
+        "description": "The recent amendments to child custody laws aim to prioritize the best interests of the child. Here's what parents need to know about the new guidelines.",
+        "image": "https://hls-global.in/wp-content/uploads/sites/7/2023/05/legal-newsletter-768x512.jpg",
+        "slug": "child-custody-guidelines"
+      },
+      {
+        "id": 2,
+        "category": "BUSINESS LAW",
+        "date": "May 15, 2025",
+        "author": "Imran Hossain",
+        "readTime": "6 min read",
+        "title": "Key Changes in Contract Law You Shouldn't Ignore in 2025",
+        "description": "From digital contracts to new enforcement rules, 2025 brings important changes to contract law. Learn how these updates affect your business.",
+        "image": "https://hls-global.in/wp-content/uploads/sites/7/2023/05/legal-newsletter-768x512.jpg",
+        "slug": "contract-law-changes-2025"
+      },
+      {
+        "id": 3,
+        "category": "LEGAL NEWS",
+        "date": "May 10, 2025",
+        "author": "Farzana Akter",
+        "readTime": "4 min read",
+        "title": "Supreme Court Ruling on Property Disputes: Key Takeaways",
+        "description": "The latest Supreme Court ruling sets a significant precedent for property dispute cases. Here are the key takeaways and what they mean for you.",
+        "image": "https://hls-global.in/wp-content/uploads/sites/7/2023/05/legal-newsletter-768x512.jpg",
+        "slug": "supreme-court-property-disputes"
+      },
+      {
+        "id": 4,
+        "category": "CYBER LAW",
+        "date": "May 5, 2025",
+        "author": "Mahmudul Hasan",
+        "readTime": "7 min read",
+        "title": "Data Protection Act 2025: What Businesses Must Comply With",
+        "description": "Bangladesh's new Data Protection Act introduces strict compliance requirements. Find out how your business can stay compliant and avoid penalties.",
+        "image": "https://hls-global.in/wp-content/uploads/sites/7/2023/05/legal-newsletter-768x512.jpg",
+        "slug": "data-protection-act-2025"
+      },
+      {
+        "id": 5,
+        "category": "EMPLOYMENT LAW",
+        "date": "April 28, 2025",
+        "author": "Sharmin Sultana",
+        "readTime": "5 min read",
+        "title": "New Labor Law Updates: Rights & Responsibilities of Employers",
+        "description": "Understanding the latest labor law updates is essential for maintaining a fair and productive workplace.",
+        "image": "https://hls-global.in/wp-content/uploads/sites/7/2023/05/legal-newsletter-768x512.jpg",
+        "slug": "labor-law-updates"
+      }
+    ],
+    "popularPosts": [
+      {
+        "id": 1,
+        "title": "Divorce Laws in Bangladesh: A Complete Guide",
+        "date": "April 18, 2025",
+        "image": "https://hls-global.in/wp-content/uploads/sites/7/2023/05/legal-newsletter-768x512.jpg",
+        "slug": "divorce-laws-bangladesh"
+      },
+      {
+        "id": 2,
+        "title": "How to Protect Your Business Legally",
+        "date": "April 12, 2025",
+        "image": "https://hls-global.in/wp-content/uploads/sites/7/2023/05/legal-newsletter-768x512.jpg",
+        "slug": "protect-business-legally"
+      },
+      {
+        "id": 3,
+        "title": "Understanding MoUs vs Contracts",
+        "date": "April 8, 2025",
+        "image": "https://hls-global.in/wp-content/uploads/sites/7/2023/05/legal-newsletter-768x512.jpg",
+        "slug": "mous-vs-contracts"
+      }
+    ],
+    "practiceAreas": [
+      "All Practice Areas",
+      "Family Law",
+      "Business Law",
+      "Criminal Law",
+      "Property Law",
+      "Employment Law",
+      "Cyber Law",
+      "Tax Law"
+    ]
+  },
+  "aboutStats": [
+    { "icon": "users", "value": "20+", "label": "Years of Experience" },
+    { "icon": "scale", "value": "4356+", "label": "Satisfied Clients" },
+    { "icon": "gavel", "value": "98%", "label": "Success Rate" },
+    { "icon": "handshake", "value": "50+", "label": "Practice Areas" }
+  ],
+  "whyChooseUs": {
+    "tagline": "Why Choose Us",
+    "title": "Your Case is Our",
+    "titleHighlight": "Commitment",
+    "description": "We combine deep legal expertise with a client-first approach, ensuring every case receives the focus, strategy, and advocacy it deserves from start to finish.",
+    "image": "https://images.unsplash.com/photo-1521791136064-7986c2920216?q=80&w=1200&auto=format&fit=crop",
+    "imageAlt": "Professionals shaking hands",
+    "points": [
+      "Strategic legal solutions tailored to your needs",
+      "Personalized attention and regular case updates",
+      "Aggressive representation and courtroom advocacy",
+      "Transparent fees and honest communication"
+    ]
+  },
+  "ourApproach": {
+    "tagline": "OUR APPROACH",
+    "title": "A Proven Process.",
+    "titleHighlight": "Powerful Results.",
+    "steps": [
+      {
+        "number": "01",
+        "title": "Listen & Understand",
+        "description": "We start by listening carefully to understand your unique situation and goals.",
+        "icon": "search"
+      },
+      {
+        "number": "02",
+        "title": "Strategize",
+        "description": "Our team builds a customized legal strategy tailored to your case and objectives.",
+        "icon": "lightbulb"
+      },
+      {
+        "number": "03",
+        "title": "Take Action",
+        "description": "We take decisive legal action and work relentlessly to protect your rights.",
+        "icon": "scale"
+      },
+      {
+        "number": "04",
+        "title": "Deliver Results",
+        "description": "We pursue the best possible outcome and keep you informed every step.",
+        "icon": "trophy"
+      }
+    ]
+  },
+  "ourValues": {
+    "tagline": "OUR VALUES",
+    "title": "The Principles That",
+    "titleHighlight": "Guide Us",
+    "backgroundImage": "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?q=80&w=1920&auto=format&fit=crop",
+    "items": [
+      {
+        "icon": "shield",
+        "title": "Integrity",
+        "description": "We uphold the highest standards of honesty and ethics."
+      },
+      {
+        "icon": "clipboardCheck",
+        "title": "Dedication",
+        "description": "We are committed to fighting for our clients like family."
+      },
+      {
+        "icon": "trophy",
+        "title": "Excellence",
+        "description": "We pursue excellence in everything we do."
+      },
+      {
+        "icon": "heart",
+        "title": "Compassion",
+        "description": "We treat every client with respect, empathy and understanding."
+      }
+    ]
+  },
+  "callToAction": {
+    "tagline": "LET'S WORK TOGETHER",
+    "title": "Ready to Take the",
+    "titleHighlight": "Next Step?",
+    "description": "We're here to listen and help you explore your legal options.",
+    "buttonLabel": "GET IN TOUCH",
+    "buttonHref": "/contact",
+    "phoneLabel": "Call Us Now",
+    "image": "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?q=80&w=1200&auto=format&fit=crop",
+    "imageAlt": "Legal gavel and Lady Justice statue"
+  },
+  "footer": {
+    "logo": "/images/logo.png",
+    "logoAlt": "Lawsera Logo",
+    "description": "Secure other greater pleasures, or else he endures pains to avoid worse pains selection",
+    "workingHoursTitle": "Working Hours:",
+    "workingHours": [
+      { "day": "Mon - Fri", "time": "9:00 AM - 5:00 PM" },
+      { "day": "Saturday", "time": "8:00 AM - 6:00 PM" },
+      { "day": "Sunday", "time": "Closed" }
+    ],
+    "newsletterTitle": "Subscribe To Our Newsletter To Get Latest Update",
+    "newsletterPlaceholder": "Enter email",
+    "newsletterButton": "Subscribe",
+    "quickLinksTitle": "Quick Links",
+    "quickLinks": [
+      { "label": "About Us", "href": "/about" },
+      { "label": "Case", "href": "/case" },
+      { "label": "Help & FAQs", "href": "/faqs" },
+      { "label": "Blog", "href": "/blogs" },
+      { "label": "Legal Updates", "href": "/legal-updates" },
+      { "label": "Contact", "href": "/contact" }
+    ],
+    "servicesTitle": "Our Services",
+    "serviceLinks": [
+      { "label": "Business Law", "href": "/services/business-law" },
+      { "label": "Family Law", "href": "/services/family-law" },
+      { "label": "Insurance Defence", "href": "/services/insurance-defence" },
+      { "label": "Industrial Law", "href": "/services/industrial-law" },
+      { "label": "Criminal Law", "href": "/services/criminal-law" },
+      { "label": "Sitemap", "href": "/sitemap" }
+    ],
+    "infoTitle": "Official Info",
+    "copyright": "© 2024 Lawsera. All Rights Reserved."
+  },
+  "pages": {
+    "about": {
+      "bannerTitle": "About Lawsera",
+      "ctaHref": "/contact",
+      "ctaLabel": "LEARN MORE",
+      "caseStudies": "/case-studies"
+    },
+    "ourApproach": {
+      "bannerTitle": "Our Approach"
+    }
+  },
+  "caseStudies": {
+    "items": [
+      {
+        "id": 1,
+        "category": "CORPORATE / M&A",
+        "title": "Advised on Cross-Border Acquisition for a Global Tech Company",
+        "description": "We advised a leading global technology company on its cross-border acquisition of a strategic business unit in Europe, handling due diligence, contract negotiations, regulatory approvals, and closing.",
+        "image": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=800&auto=format&fit=crop",
+        "slug": "cross-border-acquisition-global-tech"
+      },
+      {
+        "id": 2,
+        "category": "LITIGATION",
+        "title": "Successfully Represented Client in High-Stakes Commercial Dispute",
+        "description": "Our litigation team represented the client in a complex commercial dispute involving breach of contract and damages. We secured a favorable judgment, protecting the client's business interests.",
+        "image": "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?q=80&w=800&auto=format&fit=crop",
+        "slug": "high-stakes-commercial-dispute"
+      },
+      {
+        "id": 3,
+        "category": "REAL ESTATE",
+        "title": "Assisted in Structuring and Closing a Commercial Real Estate Deal",
+        "description": "We assisted our client in structuring, negotiating, and closing a complex commercial real estate transaction, ensuring compliance with all legal requirements and minimizing risks.",
+        "image": "https://images.unsplash.com/photo-1560518883-ce09059eeffa?q=80&w=800&auto=format&fit=crop",
+        "slug": "commercial-real-estate-deal"
+      },
+      {
+        "id": 4,
+        "category": "EMPLOYMENT LAW",
+        "title": "Provided Legal Counsel on Workplace Policy and Compliance",
+        "description": "We provided comprehensive legal counsel to update workplace policies, ensure compliance with labor laws, and mitigate potential employment liabilities.",
+        "image": "https://images.unsplash.com/photo-1589578527966-fdac0f44566c?q=80&w=800&auto=format&fit=crop",
+        "slug": "workplace-policy-and-compliance"
+      },
+      {
+        "id": 5,
+        "category": "CORPORATE / M&A",
+        "title": "Guided a Startup Through Series B Funding and IP Protection",
+        "description": "Our team assisted a rapidly growing tech startup in securing their Series B funding round while establishing robust intellectual property protections globally.",
+        "image": "https://images.unsplash.com/photo-1589578527966-fdac0f44566c?q=80&w=800&auto=format&fit=crop",
+        "slug": "startup-series-b-funding"
+      },
+      {
+        "id": 6,
+        "category": "LITIGATION",
+        "title": "Defended Multinational Corporation in Antitrust Class Action",
+        "description": "We successfully defended a multinational corporation against a class-action antitrust lawsuit, resulting in a dismissal of all claims before trial.",
+        "image": "https://images.unsplash.com/photo-1521791136064-7986c2920216?q=80&w=800&auto=format&fit=crop",
+        "slug": "antitrust-class-action-defense"
+      },
+      {
+        "id": 7,
+        "category": "REAL ESTATE",
+        "title": "Navigated Zoning Laws for Major Urban Development Project",
+        "description": "We helped a real estate developer successfully navigate complex zoning and environmental regulations to secure approval for a multi-use urban project.",
+        "image": "https://images.unsplash.com/photo-1479839672679-a46483c0e7c8?q=80&w=800&auto=format&fit=crop",
+        "slug": "urban-development-zoning"
+      },
+      {
+        "id": 8,
+        "category": "EMPLOYMENT LAW",
+        "title": "Resolved Executive Compensation Dispute Through Mediation",
+        "description": "Our attorneys facilitated a confidential mediation process to resolve a complex executive compensation and severance dispute, avoiding public litigation.",
+        "image": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=800&auto=format&fit=crop",
+        "slug": "executive-compensation-mediation"
+      }
+    ]
+  },
+  "events": {
+    "categories": ["All Events", "Seminars", "Webinars", "Workshops", "Conferences"],
+    "items": [
+      {
+        "id": 1,
+        "category": "SEMINAR",
+        "dateDay": "28",
+        "dateMonth": "MAY",
+        "dateYear": "2025",
+        "time": "10:00 AM - 01:00 PM",
+        "location": "Dhaka, Bangladesh",
+        "title": "Legal Awareness Seminar on Family Law",
+        "description": "Join our expert lawyers in this seminar to understand your rights and legal remedies under family law.",
+        "image": "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?q=80&w=800&auto=format&fit=crop",
+        "slug": "legal-awareness-seminar"
+      },
+      {
+        "id": 2,
+        "category": "WEBINAR",
+        "dateDay": "12",
+        "dateMonth": "JUN",
+        "dateYear": "2025",
+        "time": "03:00 PM - 05:00 PM",
+        "location": "Online (Zoom)",
+        "title": "Webinar on Business Law & Compliance",
+        "description": "An interactive webinar for businesses to stay updated on legal compliance and regulatory changes.",
+        "image": "https://images.unsplash.com/photo-1555848960-6c78a0d4c810?q=80&w=800&auto=format&fit=crop",
+        "slug": "business-law-webinar"
+      },
+      {
+        "id": 3,
+        "category": "WORKSHOP",
+        "dateDay": "25",
+        "dateMonth": "JUN",
+        "dateYear": "2025",
+        "time": "11:00 AM - 02:00 PM",
+        "location": "Dhaka, Bangladesh",
+        "title": "Workshop on Contract Drafting Skills",
+        "description": "Hands-on workshop for law students and professionals to improve contract drafting and negotiation skills.",
+        "image": "https://images.unsplash.com/photo-1556761175-5973dc0f32b7?q=80&w=800&auto=format&fit=crop",
+        "slug": "contract-drafting-workshop"
+      },
+      {
+        "id": 4,
+        "category": "CONFERENCE",
+        "dateDay": "10",
+        "dateMonth": "JUL",
+        "dateYear": "2025",
+        "time": "09:00 AM - 05:00 PM",
+        "location": "Dhaka, Bangladesh",
+        "title": "Annual Legal Conference 2025",
+        "description": "Bringing together legal experts, policymakers, and professionals to discuss emerging legal trends.",
+        "image": "https://images.unsplash.com/photo-1505373877841-8d25f7d46678?q=80&w=800&auto=format&fit=crop",
+        "slug": "annual-legal-conference-2025"
+      }
+    ],
+    "upcomingEvents": [
+      {
+        "id": 1,
+        "dateDay": "28",
+        "dateMonth": "MAY",
+        "title": "Legal Awareness Seminar on Family Law",
+        "time": "10:00 AM - 01:00 PM",
+        "slug": "legal-awareness-seminar"
+      },
+      {
+        "id": 2,
+        "dateDay": "12",
+        "dateMonth": "JUN",
+        "title": "Webinar on Business Law & Compliance",
+        "time": "03:00 PM - 05:00 PM",
+        "slug": "business-law-webinar"
+      },
+      {
+        "id": 3,
+        "dateDay": "25",
+        "dateMonth": "JUN",
+        "title": "Workshop on Contract Drafting Skills",
+        "time": "11:00 AM - 02:00 PM",
+        "slug": "contract-drafting-workshop"
+      }
+    ]
+  },
+  "careers": {
+    "tagline": "CAREERS",
+    "titleLine1": "Build Your Career.",
+    "titleLine2": "Advocate for Justice.",
+    "description": "Join a team of dedicated legal professionals and grow your career while making a real difference in people's lives.",
+    "jobs": [
+      {
+        "id": 1,
+        "title": "Senior Associate – Corporate Law",
+        "icon": "briefcase",
+        "department": "Corporate Law",
+        "experience": "5+ Years Exp.",
+        "location": "New York, NY",
+        "type": "Full-time",
+        "description": "Handle complex corporate transactions, due diligence and advisory matters."
+      },
+      {
+        "id": 2,
+        "title": "Litigation Associate",
+        "icon": "gavel",
+        "department": "Litigation",
+        "experience": "3-5 Years Exp.",
+        "location": "Chicago, IL",
+        "type": "Full-time",
+        "description": "Represent clients in a wide range of litigation matters in state and federal courts."
+      },
+      {
+        "id": 3,
+        "title": "Paralegal",
+        "icon": "fileContract",
+        "department": "Legal Support",
+        "experience": "2+ Years Exp.",
+        "location": "Los Angeles, CA",
+        "type": "Full-time",
+        "description": "Assist attorneys in legal research, document preparation and case management."
+      },
+      {
+        "id": 4,
+        "title": "Legal Intern",
+        "icon": "user",
+        "department": "Internship",
+        "experience": "0-1 Year Exp.",
+        "location": "Multiple Locations",
+        "type": "Internship",
+        "description": "Gain hands-on experience and learn from experienced legal professionals."
+      }
+    ],
+    "cta": {
+      "title": "Don't See the Right Role?",
+      "description": "We're always looking for talented and motivated individuals. Send us your resume and we'll keep you in mind for future opportunities.",
+      "buttonLabel": "SEND YOUR RESUME",
+      "buttonHref": "/contact",
+      "image": "https://images.unsplash.com/photo-1589829085413-56de8ae18c73?q=80&w=600&auto=format&fit=crop"
+    },
+    "features": [
+      {
+        "title": "Professional Growth",
+        "description": "We invest in your development and help you reach your full potential.",
+        "icon": "shield"
+      },
+      {
+        "title": "Collaborative Culture",
+        "description": "Work with supportive colleagues who value teamwork and mutual respect.",
+        "icon": "users"
+      },
+      {
+        "title": "Meaningful Impact",
+        "description": "Be part of cases that protect rights and create positive change in communities.",
+        "icon": "scale"
+      },
+      {
+        "title": "Recognition & Rewards",
+        "description": "We recognize your hard work and celebrate your achievements.",
+        "icon": "trophy"
+      }
+    ]
+  },
+  "offices": {
+    "tagline": "OUR OFFICES",
+    "title": "Office Locations",
+    "description": "Our offices are strategically located in key cities to provide you with accessible and efficient legal services.",
+    "items": [
+      {
+        "id": 1,
+        "city": "NEW YORK",
+        "title": "New York Office",
+        "address": "123 Justice Way, Suite 500\nNew York, NY 10001, USA",
+        "phone": "(212) 555-7890",
+        "email": "ny@lawsera.com",
+        "image": "https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?q=80&w=800&auto=format&fit=crop"
+      },
+      {
+        "id": 2,
+        "city": "CHICAGO",
+        "title": "Chicago Office",
+        "address": "200 N. LaSalle St., Suite 1500\nChicago, IL 60601, USA",
+        "phone": "(312) 875-4100",
+        "email": "chicago@lawsera.com",
+        "image": "https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?q=80&w=800&auto=format&fit=crop"
+      },
+      {
+        "id": 3,
+        "city": "LOS ANGELES",
+        "title": "Los Angeles Office",
+        "address": "555 S. Flower St., Suite 2700\nLos Angeles, CA 90071, USA",
+        "phone": "(213) 785-6200",
+        "email": "la@lawsera.com",
+        "image": "https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?q=80&w=800&auto=format&fit=crop"
+      },
+      {
+        "id": 4,
+        "city": "DENVER",
+        "title": "Denver Office",
+        "address": "1625 Broadway, Suite 1600\nDenver, CO 80202, USA",
+        "phone": "(303) 555-0145",
+        "email": "denver@lawsera.com",
+        "image": "https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?q=80&w=800&auto=format&fit=crop"
+      }
+      
+    ]
+  },
+  "clientResource": {
+    "tagline": "CLIENT RESOURCES",
+    "titleLine1": "Helpful Resources",
+    "titleLine2": "for Our Clients",
+    "description": "We believe informed clients make confident decisions. Explore our guides, checklists, and tools designed to help you understand your legal rights and navigate the process with ease.",
+    "image": "https://images.unsplash.com/photo-1589829085413-56de8ae18c73?q=80&w=1000&auto=format&fit=crop",
+    "topics": [
+      { "id": 1, "title": "Business Law", "icon": "briefcase" },
+      { "id": 2, "title": "Family Law", "icon": "users" },
+      { "id": 3, "title": "Real Estate", "icon": "home" },
+      { "id": 4, "title": "Criminal Law", "icon": "gavel" },
+      { "id": 5, "title": "Personal Injury", "icon": "shield" },
+      { "id": 6, "title": "Employment Law", "icon": "users" },
+      { "id": 7, "title": "Insurance Defence", "icon": "shield" },
+      { "id": 8, "title": "Healthcare", "icon": "activity" }
+    ],
+    "popularResources": [
+      {
+        "id": 1,
+        "title": "Legal Guide: Starting a Business",
+        "description": "A step-by-step guide to help entrepreneurs understand the legal basics of starting and growing a successful business.",
+        "icon": "fileText"
+      },
+      {
+        "id": 2,
+        "title": "Divorce Process Explained",
+        "description": "Understand the stages of divorce, your rights, and important factors to consider during the process.",
+        "icon": "users"
+      },
+      {
+        "id": 3,
+        "title": "Buying a Home: Legal Checklist",
+        "description": "Essential legal steps and documents to review before purchasing your dream home.",
+        "icon": "home"
+      },
+      {
+        "id": 4,
+        "title": "Know Your Rights: Criminal Charges",
+        "description": "Learn about your rights if you're facing criminal charges and what to expect during the legal process.",
+        "icon": "shield"
+      },
+      {
+        "id": 5,
+        "title": "What to Do After an Accident",
+        "description": "Important steps to take after an accident to protect your health, rights, and potential claim.",
+        "icon": "shield"
+      },
+      {
+        "id": 6,
+        "title": "Workplace Rights & Protections",
+        "description": "Understand your rights as an employee and employer under federal and state laws.",
+        "icon": "fileText"
+      }
+    ],
+    "downloads": [
+      { "id": 1, "title": "Power of Attorney Template", "icon": "fileText" },
+      { "id": 2, "title": "Demand Letter Template", "icon": "fileText" },
+      { "id": 3, "title": "Client Intake Form", "icon": "fileText" },
+      { "id": 4, "title": "Case Evaluation Form", "icon": "fileText" }
+    ]
+  },
+  "consultation": {
+    "tagline": "BOOK A",
+    "title": "Consultation",
+    "description": "Schedule a confidential consultation with our experienced attorneys and take the first step toward the right legal solution.",
+    "sidebar": {
+      "title": "Why Consult With Us?",
+      "features": [
+        {
+          "id": 1,
+          "title": "Experienced Attorneys",
+          "description": "Our legal team brings years of experience and a strong track record of successful outcomes.",
+          "icon": "user"
+        },
+        {
+          "id": 2,
+          "title": "Confidential & Secure",
+          "description": "Your information is always kept strictly confidential and handled with the utmost care.",
+          "icon": "shield"
+        },
+        {
+          "id": 3,
+          "title": "Personalized Approach",
+          "description": "We take the time to understand your unique situation and provide tailored legal solutions.",
+          "icon": "messageCircle"
+        },
+        {
+          "id": 4,
+          "title": "Results Driven",
+          "description": "We are committed to protecting your rights and achieving the best possible results.",
+          "icon": "scale"
+        }
+      ],
+      "footer": "Have questions before booking?\nWe're here to help you.\nReach out anytime — we'd be happy to assist you."
+    },
+    "steps": {
+      "title": "What to Expect",
+      "items": [
+        {
+          "id": 1,
+          "title": "1. Schedule",
+          "description": "Pick a date and time that works best for you.",
+          "icon": "calendar"
+        },
+        {
+          "id": 2,
+          "title": "2. Consultation",
+          "description": "Discuss your case with our attorneys in a confidential consultation.",
+          "icon": "messageSquare"
+        },
+        {
+          "id": 3,
+          "title": "3. Evaluation",
+          "description": "We evaluate your case and provide you with the best legal options.",
+          "icon": "clipboardList"
+        },
+        {
+          "id": 4,
+          "title": "4. Next Steps",
+          "description": "We guide you on the next steps and fight for the best outcome.",
+          "icon": "handshake"
+        }
+      ]
+    }
+  },
+  "terms": {
+    "titleLine1": "Terms of",
+    "titleLine2": "Service",
+    "lastUpdated": "May 20, 2024",
+    "intro": "Welcome to our website. Please read these Terms of Service (“Terms”) carefully before using our website. By accessing or using our website, you agree to be bound by these Terms and our Privacy Policy.",
+    "sections": [
+      {
+        "id": 1,
+        "title": "Introduction",
+        "content": "These Terms govern your use of our website and the services, content, and information provided herein."
+      },
+      {
+        "id": 2,
+        "title": "Use of Our Website",
+        "content": "You agree to use our website for lawful purposes only and in a manner that does not infringe on the rights of others or restrict their use and enjoyment of the website."
+      },
+      {
+        "id": 3,
+        "title": "No Attorney-Client Relationship",
+        "content": "No information on this website constitutes legal advice or creates an attorney-client relationship. Please do not send any confidential information until an attorney-client relationship has been established."
+      },
+      {
+        "id": 4,
+        "title": "Intellectual Property",
+        "content": "All content on this website, including text, graphics, logos, and images, is the property of our firm and is protected by applicable copyright and trademark laws."
+      },
+      {
+        "id": 5,
+        "title": "User Responsibilities",
+        "content": "You are responsible for ensuring that any information you provide is accurate and not misleading. You agree not to engage in any activity that disrupts or interferes with our website."
+      },
+      {
+        "id": 6,
+        "title": "Limitation of Liability",
+        "content": "We are not liable for any damages arising from the use or inability to use our website or reliance on any information provided herein."
+      },
+      {
+        "id": 7,
+        "title": "Third-Party Links",
+        "content": "Our website may contain links to third-party websites. We are not responsible for the content or practices of those sites."
+      },
+      {
+        "id": 8,
+        "title": "Privacy Policy",
+        "content": "Your use of our website is also governed by our Privacy Policy, which is incorporated into these Terms by reference."
+      },
+      {
+        "id": 9,
+        "title": "Modifications",
+        "content": "We reserve the right to modify these Terms at any time. Changes will be effective immediately upon posting on this page."
+      },
+      {
+        "id": 10,
+        "title": "Governing Law",
+        "content": "These Terms shall be governed by and construed in accordance with the laws of the State of New York, without regard to its conflict of law principles."
+      },
+      {
+        "id": 11,
+        "title": "Contact Us",
+        "content": "If you have any questions about these Terms, please contact us using the information provided below."
+      }
+    ]
+  },
+  "sitemap": {
+    "tagline": "SITEMAP",
+    "title": "Explore All Pages",
+    "categories": [
+      {
+        "id": 1,
+        "title": "Firm & Information",
+        "icon": "landmark",
+        "links": [
+          { "label": "Home", "href": "/" },
+          { "label": "About Us", "href": "/about" },
+          { "label": "Why Choose Us", "href": "/why-choose-us" },
+          { "label": "Our Approach", "href": "/our-approach" }
+        ]
+      },
+      {
+        "id": 2,
+        "title": "Services & Expertise",
+        "icon": "calendar",
+        "links": [
+          { "label": "Services", "href": "/services" },
+          { "label": "Services Detail", "href": "/services/criminal-law" },
+          { "label": "Industries", "href": "#" },
+          { "label": "Industry Detail", "href": "#" }
+        ]
+      },
+      {
+        "id": 3,
+        "title": "People & Team",
+        "icon": "users",
+        "links": [
+          { "label": "Our Team", "href": "/team" },
+          { "label": "Team Detail", "href": "/team/richard-feynman" },
+          { "label": "Careers", "href": "/careers" },
+          { "label": "Job Detail", "href": "/careers" }
+        ]
+      },
+      {
+        "id": 4,
+        "title": "Cases & Results",
+        "icon": "gavel",
+        "links": [
+          { "label": "Case Studies / Representative Matters", "href": "/case-study" },
+          { "label": "Case Study Detail", "href": "/case-study/john-doe-vs-state" }
+        ]
+      },
+      {
+        "id": 5,
+        "title": "Insights & Resources",
+        "icon": "fileText",
+        "links": [
+          { "label": "Insights / Blog", "href": "/blogs" },
+          { "label": "Blog Detail", "href": "/blogs/legal-implications" },
+          { "label": "Legal Updates", "href": "#" },
+          { "label": "Legal Updates Detail", "href": "#" },
+          { "label": "Client Resources", "href": "/client-resource" }
+        ]
+      },
+      {
+        "id": 6,
+        "title": "News & Events",
+        "icon": "megaphone",
+        "links": [
+          { "label": "News & Media", "href": "/news" },
+          { "label": "Events", "href": "/events" },
+          { "label": "Events Detail", "href": "/events" },
+          { "label": "Publications", "href": "/publications" },
+          { "label": "Publications Detail", "href": "/publications" }
+        ]
+      },
+      {
+        "id": 7,
+        "title": "Recognition & Trust",
+        "icon": "trophy",
+        "links": [
+          { "label": "Awards & Recognition", "href": "/awards-recognition" },
+          { "label": "Testimonials", "href": "/testimonials" }
+        ]
+      },
+      {
+        "id": 8,
+        "title": "Other Pages",
+        "icon": "shield",
+        "links": [
+          { "label": "FAQs", "href": "/faqs" },
+          { "label": "Office Locations", "href": "/offices" },
+          { "label": "Contact Us", "href": "/contact" },
+          { "label": "Book Consultation", "href": "/book-consultation" },
+          { "label": "404 Page", "href": "/404-test-url" },
+          { "label": "Privacy Policy", "href": "/privacy" },
+          { "label": "Terms & Conditions", "href": "/terms-and-conditions" },
+          { "label": "Legal Disclaimer", "href": "#" }
+        ]
+      }
+    ]
+  },
+  "industries": {
+    "tagline": "INDUSTRIES",
+    "title": "Industries We Serve",
+    "description": "We work with businesses, organizations, and individuals across a wide range of sectors, helping them navigate complex legal challenges with confidence.",
+    "items": [
+      {
+        "id": 1,
+        "title": "Corporate & Commercial",
+        "description": "End-to-end legal support for businesses at every stage of growth.",
+        "icon": "faBuilding",
+        "image": "https://hls-global.in/wp-content/uploads/sites/7/2023/05/legal-newsletter-768x512.jpg",
+        "link": "/industries/corporate-commercial",
+        "slug": "corporate-commercial",
+        "details": {
+          "about": {
+            "tagline": "ABOUT THE PRACTICE",
+            "title": "About Our Corporate & Commercial Practice",
+            "paragraphs": [
+              "We work with businesses, from innovative startups to global enterprises, across every stage of growth. Our corporate and commercial team provides strategic legal counsel to navigate complex transactions, ensure compliance and help you achieve your business objectives with confidence.",
+              "With a deep understanding of industry dynamics and commercial realities, we deliver pragmatic solutions that reduce risk, create opportunities and support sustainable success."
+            ],
+            "image": "https://images.unsplash.com/photo-1556761175-5973dc0f32d7?q=80&w=800&auto=format&fit=crop",
+            "highlights": [
+              "EXPERTISE THAT UNDERSTANDS BUSINESS.",
+              "ADVICE THAT CREATES OPPORTUNITY.",
+              "RESULTS THAT BUILD LONG-TERM VALUE."
+            ]
+          },
+          "services": {
+            "tagline": "OUR SERVICES",
+            "title": "End-to-End Legal Support for Your Business",
+            "description": "We provide a full spectrum of legal services tailored to the needs of corporate and commercial clients, helping you operate confidently, seize opportunities and stay ahead in an evolving market.",
+            "items": [
+              {
+                "number": "01",
+                "title": "Corporate Structuring & Formation",
+                "description": "Setting the right legal foundation for long-term success."
+              },
+              {
+                "number": "02",
+                "title": "Contracts & Commercial Agreements",
+                "description": "Drafting, reviewing and negotiating agreements that protect your interests."
+              },
+              {
+                "number": "03",
+                "title": "Mergers, Acquisitions & Restructuring",
+                "description": "Strategic support for complex transactions and business transformation."
+              },
+              {
+                "number": "04",
+                "title": "Regulatory Compliance",
+                "description": "Advising on evolving laws and compliance requirements."
+              },
+              {
+                "number": "05",
+                "title": "Corporate Governance",
+                "description": "Strengthening governance to build trust and drive sustainable growth."
+              }
+            ]
+          },
+          "partner": {
+            "tagline": "WHY PARTNER WITH US",
+            "title": "Your Goals. Our Legal Expertise.",
+            "description": "We combine deep commercial insight with strong legal foundations to help businesses make confident decisions, solve complex challenges and achieve their ambitions.",
+            "image": "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?q=80&w=800&auto=format&fit=crop",
+            "features": [
+              { "number": "01", "title": "Practical Solutions" },
+              { "number": "02", "title": "Industry Experience" },
+              { "number": "03", "title": "Proactive Advisory" },
+              { "number": "04", "title": "Long-term Focus" }
+            ]
+          }
+        }
+      },
+      {
+        "id": 2,
+        "title": "Banking & Financial Services",
+        "description": "Regulatory compliance, risk management, and transactional advisory.",
+        "icon": "faLandmark",
+        "image": "https://hls-global.in/wp-content/uploads/sites/7/2023/05/legal-newsletter-768x512.jpg",
+        "link": "/industries"
+      },
+      {
+        "id": 3,
+        "title": "E-Commerce & Retail",
+        "description": "Legal solutions for digital businesses and retail enterprises.",
+        "icon": "faShoppingCart",
+        "image": "https://hls-global.in/wp-content/uploads/sites/7/2023/05/legal-newsletter-768x512.jpg",
+        "link": "/industries"
+      },
+      {
+        "id": 4,
+        "title": "Real Estate & Construction",
+        "description": "Advisory across property transactions, development, and disputes.",
+        "icon": "faHardHat",
+        "image": "https://hls-global.in/wp-content/uploads/sites/7/2023/05/legal-newsletter-768x512.jpg",
+        "link": "/industries"
+      },
+      {
+        "id": 5,
+        "title": "Healthcare & Life Sciences",
+        "description": "Legal guidance for healthcare providers, pharma, and biotech companies.",
+        "icon": "faHeartbeat",
+        "image": "https://hls-global.in/wp-content/uploads/sites/7/2023/05/legal-newsletter-768x512.jpg",
+        "link": "/industries"
+      },
+      {
+        "id": 6,
+        "title": "Technology, Media & Telecommunications",
+        "description": "IP protection, data privacy, contracts, and tech advisory.",
+        "icon": "faLaptopCode",
+        "image": "https://hls-global.in/wp-content/uploads/sites/7/2023/05/legal-newsletter-768x512.jpg",
+        "link": "/industries"
+      },
+      {
+        "id": 7,
+        "title": "Education",
+        "description": "Advisory for educational institutions, EdTech, and training organizations.",
+        "icon": "faGraduationCap",
+        "image": "https://hls-global.in/wp-content/uploads/sites/7/2023/05/legal-newsletter-768x512.jpg",
+        "link": "/industries"
+      },
+      {
+        "id": 8,
+        "title": "Startups & Entrepreneurs",
+        "description": "From incorporation to funding – legal support at every step.",
+        "icon": "faRocket",
+        "image": "https://hls-global.in/wp-content/uploads/sites/7/2023/05/legal-newsletter-768x512.jpg",
+        "link": "/industries"
+      },
+      {
+        "id": 9,
+        "title": "Manufacturing",
+        "description": "Supporting manufacturers with contracts, compliance, supply chain, and operational legal needs.",
+        "icon": "faIndustry",
+        "image": "https://hls-global.in/wp-content/uploads/sites/7/2023/05/legal-newsletter-768x512.jpg",
+        "link": "/industries"
+      },
+      {
+        "id": 10,
+        "title": "Government & Public Sector",
+        "description": "Legal advisory on policy, contracts, regulations, and public procurement.",
+        "icon": "faUniversity",
+        "image": "https://hls-global.in/wp-content/uploads/sites/7/2023/05/legal-newsletter-768x512.jpg",
+        "link": "/industries"
+      },
+      {
+        "id": 11,
+        "title": "Litigation & Dispute Resolution",
+        "description": "Strategic representation in arbitration, litigation, and alternative dispute resolution.",
+        "icon": "faGavel",
+        "image": "https://hls-global.in/wp-content/uploads/sites/7/2023/05/legal-newsletter-768x512.jpg",
+        "link": "/industries"
+      },
+      {
+        "id": 12,
+        "title": "International Business & Cross-Border",
+        "description": "Cross-border transactions, international compliance, and global legal advisory.",
+        "icon": "faGlobe",
+        "image": "https://hls-global.in/wp-content/uploads/sites/7/2023/05/legal-newsletter-768x512.jpg",
+        "link": "/industries"
+      }
     ]
   }
 }

@@ -8,7 +8,20 @@ import {
   FaInstagram,
   FaPinterestP,
   FaLinkedinIn,
+  FaXTwitter,
+  FaBehance,
 } from "react-icons/fa6";
+import type { IconType } from "react-icons";
+import { footer, contact, social } from "@/data";
+
+const socialIconMap: Record<string, IconType> = {
+  facebook: FaFacebookF,
+  twitter: FaXTwitter,
+  linkedin: FaLinkedinIn,
+  behance: FaBehance,
+  instagram: FaInstagram,
+  pinterest: FaPinterestP,
+};
 
 export default function Footer() {
   return (
@@ -21,41 +34,43 @@ export default function Footer() {
             {/* Logo */}
             <div className="relative w-52 h-16 mb-6">
               <Image
-                src="/images/logo.png"
-                alt="Lawsera Logo"
+                src={footer.logo}
+                alt={footer.logoAlt}
                 fill
                 className="object-contain object-left"
               />
             </div>
 
             {/* Subtext */}
-            <p className="text-gray-300 text-sm leading-relaxed mb-8">
-              Secure other greater pleasures, or else he endures pains to avoid
-              worse pains selection
+            <p className="text-gray-300 text-base leading-relaxed mb-8">
+              {footer.description}
             </p>
 
             {/* Working Hours */}
             <h3 className="text-lg font-bold font-serif mb-4 text-white">
-              Working Hours:
+              {footer.workingHoursTitle}
             </h3>
 
-            <div className="space-y-3 text-sm">
-              <div className="flex justify-between items-center text-gray-200">
-                <span>Mon - Fri</span>
-                <span>9:00 AM - 5:00 PM</span>
-              </div>
-              <div className="border-b border-dashed border-gray-600/60 my-2"></div>
-
-              <div className="flex justify-between items-center text-gray-200">
-                <span>Saturday</span>
-                <span>8:00 AM - 6:00 PM</span>
-              </div>
-              <div className="border-b border-dashed border-gray-600/60 my-2"></div>
-
-              <div className="flex justify-between items-center text-gray-200">
-                <span>Sunday</span>
-                <span className="text-gray-300">Closed</span>
-              </div>
+            <div className="space-y-3 text-base">
+              {footer.workingHours.map((item, index) => (
+                <div key={item.day}>
+                  <div className="flex justify-between items-center text-gray-200">
+                    <span>{item.day}</span>
+                    <span
+                      className={
+                        item.time.toLowerCase() === "closed"
+                          ? "text-gray-300"
+                          : undefined
+                      }
+                    >
+                      {item.time}
+                    </span>
+                  </div>
+                  {index < footer.workingHours.length - 1 && (
+                    <div className="border-b border-dashed border-gray-600/60 my-2"></div>
+                  )}
+                </div>
+              ))}
             </div>
           </div>
         </div>
@@ -65,20 +80,20 @@ export default function Footer() {
           {/* Top Row: Newsletter Subscription */}
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-12">
             <h2 className="text-2xl lg:text-3xl font-bold font-serif max-w-sm leading-snug">
-              Subscribe To Our Newsletter To Get Latest Update
+              {footer.newsletterTitle}
             </h2>
 
             <div className="flex items-center w-full lg:w-auto">
               <input
                 type="email"
-                placeholder="Enter email"
-                className="bg-[#1a3d39] text-sm text-white placeholder-gray-400 px-5 py-3.5 rounded-l-full focus:outline-none w-full lg:w-64 border border-transparent focus:border-[#cda872]"
+                placeholder={footer.newsletterPlaceholder}
+                className="bg-[#1a3d39] text-base text-white placeholder-gray-400 px-5 py-3.5 rounded-l-full focus:outline-none w-full lg:w-64 border border-transparent focus:border-[#cda872]"
               />
               <button
                 type="button"
                 className="bg-white text-[#052c28] text-xs font-bold px-6 py-3.5 rounded-r-full flex items-center gap-2 hover:bg-[#cda872] hover:text-white transition-all uppercase tracking-wider flex-shrink-0"
               >
-                Subscribe
+                {footer.newsletterButton}
                 <span className="bg-[#d8a45f] text-white p-1 rounded-full">
                   <ArrowRight size={12} />
                 </span>
@@ -91,115 +106,56 @@ export default function Footer() {
             {/* Quick Links */}
             <div>
               <h3 className="text-xl font-bold font-serif mb-6 relative inline-block underline decoration-[#cda872] decoration-2 underline-offset-8">
-                Quick Links
+                {footer.quickLinksTitle}
               </h3>
-              <ul className="space-y-3 text-sm text-gray-300">
-                <li>
-                  <Link
-                    href="/about"
-                    className="hover:text-[#cda872] transition-colors"
-                  >
-                    About Us
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/case"
-                    className="hover:text-[#cda872] transition-colors"
-                  >
-                    Case
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/faqs"
-                    className="hover:text-[#cda872] transition-colors"
-                  >
-                    Help & FAQs
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/blog"
-                    className="hover:text-[#cda872] transition-colors"
-                  >
-                    Blog
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/contact"
-                    className="hover:text-[#cda872] transition-colors"
-                  >
-                    Contact
-                  </Link>
-                </li>
+              <ul className="space-y-3 text-base text-gray-300">
+                {footer.quickLinks.map((link) => (
+                  <li key={link.href}>
+                    <Link
+                      href={link.href}
+                      className="hover:text-[#cda872] transition-colors"
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
               </ul>
             </div>
 
             {/* Our Services */}
             <div>
               <h3 className="text-xl font-bold font-serif mb-6 relative inline-block underline decoration-[#cda872] decoration-2 underline-offset-8">
-                Our Services
+                {footer.servicesTitle}
               </h3>
-              <ul className="space-y-3 text-sm text-gray-300">
-                <li>
-                  <Link
-                    href="/services/business-law"
-                    className="hover:text-[#cda872] transition-colors"
-                  >
-                    Business Law
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/services/family-law"
-                    className="hover:text-[#cda872] transition-colors"
-                  >
-                    Family Law
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/services/insurance-defence"
-                    className="hover:text-[#cda872] transition-colors"
-                  >
-                    Insurance Defence
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/services/industrial-law"
-                    className="hover:text-[#cda872] transition-colors"
-                  >
-                    Industrial Law
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/services/criminal-law"
-                    className="hover:text-[#cda872] transition-colors"
-                  >
-                    Criminal Law
-                  </Link>
-                </li>
+              <ul className="space-y-3 text-base text-gray-300">
+                {footer.serviceLinks.map((link) => (
+                  <li key={link.href}>
+                    <Link
+                      href={link.href}
+                      className="hover:text-[#cda872] transition-colors"
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
               </ul>
             </div>
 
             {/* Official Info */}
             <div>
               <h3 className="text-xl font-bold font-serif mb-6 relative inline-block underline decoration-[#cda872] decoration-2 underline-offset-8">
-                Official Info
+                {footer.infoTitle}
               </h3>
-              <div className="space-y-4 text-sm text-gray-300">
+              <div className="space-y-4 text-base text-gray-300">
                 {/* Phone */}
                 <div className="flex items-start gap-3">
                   <div className="bg-[#123935] p-2.5 rounded text-[#cda872] mt-0.5">
                     <Phone size={16} />
                   </div>
                   <div>
-                    <p>(88) 574 7546 027</p>
-                    <p>(88) 574 7546 027</p>
+                    {contact.phones.map((phone, i) => (
+                      <p key={`phone-${i}`}>{phone}</p>
+                    ))}
                   </div>
                 </div>
 
@@ -209,8 +165,9 @@ export default function Footer() {
                     <Mail size={16} />
                   </div>
                   <div>
-                    <p>example@gmail.com</p>
-                    <p>example@gmail.com</p>
+                    {contact.emails.map((email, i) => (
+                      <p key={`email-${i}`}>{email}</p>
+                    ))}
                   </div>
                 </div>
 
@@ -220,8 +177,9 @@ export default function Footer() {
                     <MapPin size={16} />
                   </div>
                   <div>
-                    <p>4517 Washington Ave.</p>
-                    <p>Manchester, 95</p>
+                    {contact.addressLines.map((line, i) => (
+                      <p key={`address-${i}`}>{line}</p>
+                    ))}
                   </div>
                 </div>
               </div>
@@ -231,30 +189,19 @@ export default function Footer() {
           {/* Social Icons Section */}
           <div className="pt-8 border-t border-dashed border-gray-700/60 flex justify-center">
             <div className="flex items-center gap-3">
-              <a
-                href="#"
-                className="w-9 h-9 rounded-full bg-[#163834] hover:bg-[#cda872] flex items-center justify-center text-gray-300 hover:text-white transition-colors"
-              >
-                <FaFacebookF size={13} />
-              </a>
-              <a
-                href="#"
-                className="w-9 h-9 rounded-full bg-[#163834] hover:bg-[#cda872] flex items-center justify-center text-gray-300 hover:text-white transition-colors"
-              >
-                <FaInstagram size={14} />
-              </a>
-              <a
-                href="#"
-                className="w-9 h-9 rounded-full bg-[#163834] hover:bg-[#cda872] flex items-center justify-center text-gray-300 hover:text-white transition-colors"
-              >
-                <FaPinterestP size={13} />
-              </a>
-              <a
-                href="#"
-                className="w-9 h-9 rounded-full bg-[#163834] hover:bg-[#cda872] flex items-center justify-center text-gray-300 hover:text-white transition-colors"
-              >
-                <FaLinkedinIn size={13} />
-              </a>
+              {social.links.map((link) => {
+                const Icon = socialIconMap[link.icon] ?? FaFacebookF;
+                return (
+                  <a
+                    key={link.platform}
+                    href={link.url}
+                    className="w-9 h-9 rounded-full bg-[#163834] hover:bg-[#cda872] flex items-center justify-center text-gray-300 hover:text-white transition-colors"
+                    aria-label={link.platform}
+                  >
+                    <Icon size={13} />
+                  </a>
+                );
+              })}
             </div>
           </div>
         </div>
@@ -263,20 +210,19 @@ export default function Footer() {
       {/* Bottom Copyright Bar */}
       <div className="bg-[#121817] text-xs text-gray-400 py-4 px-8 border-t border-gray-800">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-3">
-          <p>
-            Copyright © 2026 by{" "}
-            <span className="text-[#cda872] font-semibold">Lawsera</span> All
-            Rights Reserved.
-          </p>
-          <div className="flex items-center gap-6">
+          <p>{footer.copyright}</p>
+          <div className="flex items-center gap-6 flex-wrap justify-center">
             <Link
               href="/support"
               className="hover:text-white transition-colors"
             >
               Support
             </Link>
-            <Link href="/terms" className="hover:text-white transition-colors">
-              Terms and Condition
+            <Link
+              href="/terms-and-conditions"
+              className="hover:text-white transition-colors"
+            >
+              Terms & Conditions
             </Link>
             <Link
               href="/privacy"

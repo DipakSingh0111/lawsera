@@ -1,0 +1,11 @@
+import PageBanner from "@/components/common/PageBanner";
+import CareersContent from "@/components/careers/CareersContent";
+
+export default function CareersPage() {
+  return (
+    <main>
+      <PageBanner title="Careers" />
+      <CareersContent />
+    </main>
+  );
+}

@@ -4,57 +4,9 @@ import { useState, useEffect, useCallback } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ChevronLeft, ChevronRight, Scale, ArrowRight } from "lucide-react";
+import { hero } from "@/data";
 
-const slidesData = [
-  {
-    id: 1,
-    tagline: "YOUR TRUSTED LEGAL PARTNER",
-    titleLine1: "Strategic ",
-    titleGold1: "Legal",
-    titleLine2: " Advice.",
-    titleLine3: "Effective ",
-    titleGold2: "Solutions.",
-    description:
-      "We provide practical, result-driven legal solutions tailored to your unique needs and challenges.",
-    highlightText: "Your rights. Our priority.",
-    bgImage: "/images/about_01.jpg",
-    sideImage: "/images/banner.jpg",
-    ctaPrimary: { label: "FREE CONSULTATION", href: "/contact" },
-    ctaSecondary: { label: "EXPLORE SERVICES", href: "/services" },
-  },
-  {
-    id: 2,
-    tagline: "EXPERT LEGAL COUNSEL",
-    titleLine1: "Dedicated ",
-    titleGold1: "Defense",
-    titleLine2: " &",
-    titleLine3: "Proven ",
-    titleGold2: "Results.",
-    description:
-      "Navigating complex legal matters with integrity, compassion, and unmatched professional skill.",
-    highlightText: "Justice served. Excellence delivered.",
-    bgImage: "/images/about_01.jpg",
-    sideImage: "/images/banner.jpg",
-    ctaPrimary: { label: "FREE CONSULTATION", href: "/contact" },
-    ctaSecondary: { label: "EXPLORE SERVICES", href: "/services" },
-  },
-  {
-    id: 3,
-    tagline: "ADVOCATES & CONSULTANTS",
-    titleLine1: "Protecting Your ",
-    titleGold1: "Assets",
-    titleLine2: " &",
-    titleLine3: "Securing Your ",
-    titleGold2: "Future.",
-    description:
-      "Comprehensive corporate and personal legal representation designed to shield your interests.",
-    highlightText: "Always by your side.",
-    bgImage: "/images/about_01.jpg",
-    sideImage: "/images/banner.jpg",
-    ctaPrimary: { label: "FREE CONSULTATION", href: "/contact" },
-    ctaSecondary: { label: "EXPLORE SERVICES", href: "/services" },
-  },
-];
+const slidesData = hero.slides;
 
 export default function HeroBanner() {
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -95,7 +47,7 @@ export default function HeroBanner() {
           <div className="lg:col-span-7 space-y-6">
             <div className="flex items-center gap-3">
               <span className="w-8 h-[2px] bg-[#cda872]" />
-              <span className="text-xs sm:text-sm font-semibold tracking-[0.25em] text-[#cda872] uppercase">
+              <span className="text-xs sm:text-base font-semibold tracking-[0.25em] text-[#cda872] uppercase">
                 {slide.tagline}
               </span>
             </div>
@@ -118,10 +70,10 @@ export default function HeroBanner() {
             </div>
 
             <div className="space-y-2 max-w-xl">
-              <p className="text-gray-200 text-sm sm:text-base leading-relaxed font-sans font-light">
+              <p className="text-gray-200 text-base sm:text-base leading-relaxed font-sans font-light">
                 {slide.description}
               </p>
-              <p className="text-[#cda872] font-semibold text-sm sm:text-base font-sans">
+              <p className="text-[#cda872] font-semibold text-base sm:text-base font-sans">
                 {slide.highlightText}
               </p>
             </div>
@@ -129,7 +81,7 @@ export default function HeroBanner() {
             <div className="pt-4 flex flex-wrap items-center gap-4">
               <Link
                 href={slide.ctaPrimary.href}
-                className="group inline-flex items-center gap-3 px-6 py-3.5 bg-gradient-to-r from-[#d8a45f] to-[#be8a48] hover:from-[#c29352] hover:to-[#aa783a] text-[#050808] font-bold text-xs sm:text-sm tracking-wider uppercase rounded-lg shadow-lg hover:shadow-xl transition-all duration-300"
+                className="group inline-flex items-center gap-3 px-6 py-3.5 bg-gradient-to-r from-[#d8a45f] to-[#be8a48] hover:from-[#c29352] hover:to-[#aa783a] text-[#050808] font-bold text-xs sm:text-base tracking-wider uppercase rounded-lg shadow-lg hover:shadow-xl transition-all duration-300"
               >
                 <Scale size={18} className="text-[#050808]" />
                 <span>{slide.ctaPrimary.label}</span>
@@ -141,7 +93,7 @@ export default function HeroBanner() {
 
               <Link
                 href={slide.ctaSecondary.href}
-                className="group inline-flex items-center gap-3 px-6 py-3.5 bg-transparent border border-[#cda872]/60 hover:border-[#cda872] text-white hover:text-[#cda872] font-semibold text-xs sm:text-sm tracking-wider uppercase rounded-lg transition-all duration-300"
+                className="group inline-flex items-center gap-3 px-6 py-3.5 bg-transparent border border-[#cda872]/60 hover:border-[#cda872] text-white hover:text-[#cda872] font-semibold text-xs sm:text-base tracking-wider uppercase rounded-lg transition-all duration-300"
               >
                 <span>{slide.ctaSecondary.label}</span>
                 <ArrowRight

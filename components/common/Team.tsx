@@ -5,8 +5,6 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import {
   Scale,
-  Landmark,
-  Gavel,
   Mail,
   Phone,
   UserPlus,
@@ -15,6 +13,7 @@ import {
   ChevronRight,
 } from "lucide-react";
 import { FaLinkedinIn } from "react-icons/fa";
+import { team, getIcon } from "@/data";
 
 // Swiper React components & Modules
 import { Swiper, SwiperSlide } from "swiper/react";
@@ -24,87 +23,6 @@ import { Autoplay, Pagination, Navigation } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/pagination";
 import "swiper/css/navigation";
-
-const teamMembers = [
-  {
-    id: 1,
-    name: "Sumona Aktar",
-    role: "SENIOR ADVOCATE",
-    description:
-      "Over 25 years of experience in criminal law and constitutional matters. Known for her strategic approach and courtroom expertise.",
-    icon: Scale,
-    image:
-      "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=800&auto=format&fit=crop",
-    linkedin: "#",
-    email: "mailto:sumona@example.com",
-    phone: "tel:+1234567890",
-  },
-  {
-    id: 2,
-    name: "Sumon Raza",
-    role: "MANAGING PARTNER",
-    description:
-      "Specializes in corporate law, mergers & acquisitions, and legal advisory for businesses. Trusted by leading companies nationwide.",
-    icon: Landmark,
-    image:
-      "https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=800&auto=format&fit=crop",
-    linkedin: "#",
-    email: "mailto:sumon@example.com",
-    phone: "tel:+1234567890",
-  },
-  {
-    id: 3,
-    name: "Sarah Rahman",
-    role: "ASSOCIATE ADVOCATE",
-    description:
-      "Expert in family law, divorce, and child custody cases. Passionate about helping families and protecting their rights.",
-    icon: Gavel,
-    image:
-      "https://images.unsplash.com/photo-1556157382-97eda2d62296?q=80&w=800&auto=format&fit=crop",
-    linkedin: "#",
-    email: "mailto:sarah@example.com",
-    phone: "tel:+1234567890",
-  },
-  {
-    id: 4,
-    name: "Sumona Aktar",
-    role: "SENIOR ADVOCATE",
-    description:
-      "Over 25 years of experience in criminal law and constitutional matters. Known for her strategic approach and courtroom expertise.",
-    icon: Scale,
-    image:
-      "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=800&auto=format&fit=crop",
-    linkedin: "#",
-    email: "mailto:sumona@example.com",
-    phone: "tel:+1234567890",
-  },
-  {
-    id: 5,
-    name: "Sumon Raza",
-    role: "MANAGING PARTNER",
-    description:
-      "Specializes in corporate law, mergers & acquisitions, and legal advisory for businesses. Trusted by leading companies nationwide.",
-    icon: Landmark,
-    image:
-      "https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=800&auto=format&fit=crop",
-    linkedin: "#",
-    email: "mailto:sumon@example.com",
-    phone: "tel:+1234567890",
-  },
-  {
-    id: 6,
-    name: "Sarah Rahman",
-    role: "ASSOCIATE ADVOCATE",
-    description:
-      "Expert in family law, divorce, and child custody cases. Passionate about helping families and protecting their rights.",
-    icon: Gavel,
-    image:
-      "https://images.unsplash.com/photo-1556157382-97eda2d62296?q=80&w=800&auto=format&fit=crop",
-    linkedin: "#",
-    email: "mailto:sarah@example.com",
-    phone: "tel:+1234567890",
-  },
-];
 
 export default function Team() {
   return (
@@ -138,30 +56,28 @@ export default function Team() {
           className="text-center max-w-3xl mx-auto mb-10 space-y-3"
         >
           <div className="flex items-center justify-center gap-3">
-            <span className="w-8 h-[1px] bg-[#c5b08b]"></span>
-            <span className="text-xs font-bold tracking-[0.25em] text-[#c5b08b] uppercase">
-              OUR TEAM
+            <span className="w-15 h-[2px] bg-[#c5b08b]"></span>
+            <span className="text-base font-bold tracking-[0.25em] text-[#c5b08b] uppercase">
+              {team.tagline}
             </span>
-            <span className="w-8 h-[1px] bg-[#c5b08b]"></span>
+            <span className="w-15 h-[2px] bg-[#c5b08b]"></span>
           </div>
 
           <h2 className="text-4xl sm:text-5xl lg:text-6xl font-serif font-bold text-[#1a1a1a] leading-tight">
-            Meet Our <span className="text-[#c5b08b]">Legal</span> Experts
+            {team.title}
           </h2>
 
           <div className="flex justify-center items-center py-1">
             <Scale size={22} className="text-[#c5b08b]" strokeWidth={1.5} />
           </div>
 
-          <p className="text-gray-500 text-sm sm:text-base font-light leading-relaxed max-w-xl mx-auto">
-            Our team of experienced lawyers is committed to providing
-            exceptional legal solutions with integrity, dedication, and a
-            client-first approach.
+          <p className="text-gray-500 text-base sm:text-base font-light leading-relaxed max-w-xl mx-auto">
+            {team.description}
           </p>
         </motion.div>
 
         {/* Swiper Container */}
-        <div className="relative mb-14">
+        <div className="relative mb-8">
           {/* Arrows Control Container (Cards ke bilkul upar right side me) */}
           <div className="flex items-center justify-end gap-3 mb-6 pr-2">
             <button
@@ -203,10 +119,10 @@ export default function Team() {
               768: { slidesPerView: 2 },
               1024: { slidesPerView: 3 },
             }}
-            className="!pb-14"
+            className="!pb-8"
           >
-            {teamMembers.map((member, index) => {
-              const BadgeIcon = member.icon;
+            {team.members.map((member, index) => {
+              const BadgeIcon = getIcon(member.icon);
               return (
                 <SwiperSlide
                   key={`${member.id}-${index}`}
@@ -214,7 +130,10 @@ export default function Team() {
                 >
                   <div className="w-full bg-white rounded-2xl border border-gray-100 shadow-[0_10px_30px_rgba(0,0,0,0.04)] overflow-hidden flex flex-col justify-between hover:shadow-[0_15px_40px_rgba(197,176,139,0.15)] transition-all duration-300">
                     {/* Image Container */}
-                    <div className="relative w-full h-[280px] sm:h-[300px] bg-gray-100 shrink-0">
+                    <Link
+                      href={`/team/${member.slug}`}
+                      className="relative w-full h-[280px] sm:h-[300px] bg-gray-100 shrink-0 block"
+                    >
                       <Image
                         src={member.image}
                         alt={member.name}
@@ -227,13 +146,18 @@ export default function Team() {
                       <div className="absolute -bottom-6 left-1/2 -translate-x-1/2 w-13 h-13 sm:w-14 sm:h-14 rounded-full bg-[#faf7f2] border-2 border-[#c5b08b]/40 shadow-md flex items-center justify-center text-[#c5b08b] z-10">
                         <BadgeIcon size={22} strokeWidth={1.5} />
                       </div>
-                    </div>
+                    </Link>
 
                     {/* Card Content */}
                     <div className="pt-10 pb-8 px-6 sm:px-8 text-center flex flex-col items-center flex-grow justify-between">
                       <div>
                         <h3 className="text-2xl font-serif font-bold text-[#1a1a1a]">
-                          {member.name}
+                          <Link
+                            href={`/team/${member.slug}`}
+                            className="hover:text-[#c5b08b] transition-colors"
+                          >
+                            {member.name}
+                          </Link>
                         </h3>
 
                         <p className="text-xs font-bold tracking-[0.15em] text-[#c5b08b] uppercase mt-1 mb-3">
@@ -242,7 +166,7 @@ export default function Team() {
 
                         <div className="w-8 h-[1px] bg-[#c5b08b]/40 my-1 mx-auto" />
 
-                        <p className="text-gray-500 text-xs sm:text-sm font-light leading-relaxed my-4 max-w-xs">
+                        <p className="text-gray-500 text-xs sm:text-base font-light leading-relaxed my-4 max-w-xs">
                           {member.description}
                         </p>
                       </div>
@@ -288,12 +212,12 @@ export default function Team() {
           className="flex justify-center"
         >
           <Link
-            href="/careers"
+            href={team.cta.href}
             className="inline-flex items-center gap-4 px-4 py-3 bg-white border border-[#c5b08b]/80 hover:border-[#c5b08b] rounded-xl shadow-sm hover:shadow-md transition-all duration-300 group"
           >
             <UserPlus size={18} className="text-[#c5b08b]" />
             <span className="text-xs font-bold tracking-widest text-[#1a1a1a] uppercase group-hover:text-[#c5b08b] transition-colors">
-              JOIN OUR TEAM
+              {team.cta.label}
             </span>
             <ArrowRight
               size={16}

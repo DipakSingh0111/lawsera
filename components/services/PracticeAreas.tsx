@@ -1,5 +1,6 @@
 import React from "react";
 import Image from "next/image";
+import Link from "next/link";
 import {
   Gavel,
   Briefcase,
@@ -73,11 +74,19 @@ export default function PracticeAreas() {
                 key={index}
                 className="group relative bg-white rounded-2xl border border-gray-200/80 p-5 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between"
               >
+                {/* Absolute Link covering the entire card */}
+                <Link
+                  href={`/services/${item.title.toLowerCase().replace(/ /g, "-")}`}
+                  className="absolute inset-0 z-30"
+                >
+                  <span className="sr-only">View {item.title} details</span>
+                </Link>
+
                 <div>
                   {/* Top Image Container (Overflow Visible to show full icon) */}
                   <div className="relative w-full h-48 rounded-xl mb-10">
                     {/* Image Mask Wrapper */}
-                    <div className="relative w-full h-full rounded-xl overflow-hidden">
+                    <div className="relative w-full h-full rounded-xl overflow-hidden z-10">
                       <Image
                         src={item.image}
                         alt={item.title}
@@ -96,8 +105,8 @@ export default function PracticeAreas() {
                   </div>
 
                   {/* Content Area */}
-                  <div className="text-center px-2">
-                    <h3 className="text-2xl font-serif font-semibold text-[#111111] mb-2">
+                  <div className="text-center px-2 relative z-10">
+                    <h3 className="text-2xl font-serif font-semibold text-[#111111] mb-2 group-hover:text-[#cda872] transition-colors">
                       {item.title}
                     </h3>
 
@@ -108,24 +117,21 @@ export default function PracticeAreas() {
                       <span className="w-8 h-[1px] bg-[#c5a059]/40" />
                     </div>
 
-                    <p className="text-gray-600 text-sm leading-relaxed mb-6 font-normal">
+                    <p className="text-gray-600 text-base leading-relaxed mb-6 font-normal">
                       {item.description}
                     </p>
                   </div>
                 </div>
 
-                {/* Read More Link */}
-                <div className="text-center pb-2">
-                  <a
-                    href="#"
-                    className="inline-flex items-center gap-2 text-[#c5a059] font-medium text-sm hover:text-[#072d23] transition-colors group/link"
-                  >
+                {/* Read More Link (changed to span since whole card is clickable) */}
+                <div className="text-center pb-2 relative z-10">
+                  <span className="inline-flex items-center gap-2 text-[#c5a059] font-medium text-base group-hover:text-[#072d23] transition-colors group/link">
                     <span>Read More</span>
                     <ArrowRight
                       size={15}
                       className="group-hover/link:translate-x-1 transition-transform"
                     />
-                  </a>
+                  </span>
                 </div>
               </div>
             );

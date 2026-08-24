@@ -88,7 +88,7 @@ export default function FaqSection() {
                 We&apos;re Here to Help
               </h3>
               <div className="w-8 h-[1px] bg-[#c59a63] my-3" />
-              <p className="text-gray-300 text-xs sm:text-sm font-light leading-relaxed max-w-xs">
+              <p className="text-gray-300 text-xs sm:text-base font-light leading-relaxed max-w-xs">
                 Have a question or need legal assistance? Our team is ready to
                 support you.
               </p>
@@ -105,7 +105,7 @@ export default function FaqSection() {
                   <p className="text-[11px] font-medium tracking-wide text-gray-400">
                     Call Us
                   </p>
-                  <p className="text-sm sm:text-base font-semibold text-white mt-0.5">
+                  <p className="text-base sm:text-base font-semibold text-white mt-0.5">
                     +286 985 2156
                   </p>
                   <p className="text-[11px] text-gray-400 font-light mt-0.5">
@@ -125,7 +125,7 @@ export default function FaqSection() {
                   </p>
                   <a
                     href="mailto:info@example.com"
-                    className="text-sm sm:text-base font-semibold text-white hover:text-[#c59a63] transition-colors mt-0.5 block"
+                    className="text-base sm:text-base font-semibold text-white hover:text-[#c59a63] transition-colors mt-0.5 block"
                   >
                     info@example.com
                   </a>
@@ -144,7 +144,7 @@ export default function FaqSection() {
                   <p className="text-[11px] font-medium tracking-wide text-gray-400">
                     Office Address
                   </p>
-                  <p className="text-sm font-semibold text-white mt-0.5 leading-snug">
+                  <p className="text-base font-semibold text-white mt-0.5 leading-snug">
                     71 7th Ave, New York,
                     <br />
                     NY 10001, United States
@@ -188,7 +188,7 @@ export default function FaqSection() {
               <h2 className="text-4xl sm:text-5xl font-serif font-bold text-[#0f2a24] mt-2 mb-3">
                 Have Any Questions?
               </h2>
-              <p className="text-gray-600 text-sm sm:text-base font-normal max-w-2xl">
+              <p className="text-gray-600 text-base sm:text-base font-normal max-w-2xl">
                 Find answers to common questions about our services, processes,
                 and how we can help you.
               </p>
@@ -212,7 +212,7 @@ export default function FaqSection() {
                       className="w-full flex items-center justify-between p-5 text-left transition-colors"
                       aria-expanded={isOpen}
                     >
-                      <span className="text-sm sm:text-base font-serif font-bold text-[#111111] pr-4">
+                      <span className="text-base sm:text-base font-serif font-bold text-[#111111] pr-4">
                         {item.question}
                       </span>
                       <motion.span
@@ -240,7 +240,7 @@ export default function FaqSection() {
                             opacity: { duration: 0.25 },
                           }}
                         >
-                          <div className="px-5 pb-5 pt-1 text-xs sm:text-sm text-gray-600 font-light leading-relaxed border-t border-[#ebdcc8]/50">
+                          <div className="px-5 pb-5 pt-1 text-xs sm:text-base text-gray-600 font-light leading-relaxed border-t border-[#ebdcc8]/50">
                             {item.answer}
                           </div>
                         </motion.div>
@@ -259,7 +259,7 @@ export default function FaqSection() {
                 <Calendar size={20} />
               </div>
               <div>
-                <h4 className="text-sm font-serif font-bold text-[#111111]">
+                <h4 className="text-base font-serif font-bold text-[#111111]">
                   Still have questions?
                 </h4>
                 <p className="text-xs text-gray-600 font-light">

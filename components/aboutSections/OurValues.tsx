@@ -1,29 +1,4 @@
-import React from "react";
-import { Shield, ClipboardCheck, Trophy, Heart } from "lucide-react";
-
-const values = [
-  {
-    icon: Shield,
-    title: "Integrity",
-    description: "We uphold the highest standards of honesty and ethics.",
-  },
-  {
-    icon: ClipboardCheck,
-    title: "Dedication",
-    description: "We are committed to fighting for our clients like family.",
-  },
-  {
-    icon: Trophy,
-    title: "Excellence",
-    description: "We pursue excellence in everything we do.",
-  },
-  {
-    icon: Heart,
-    title: "Compassion",
-    description:
-      "We treat every client with respect, empathy and understanding.",
-  },
-];
+import { ourValues, getIcon } from "@/data";
 
 export default function OurValues() {
   return (
@@ -32,7 +7,7 @@ export default function OurValues() {
       <div
         className="absolute inset-0 bg-cover bg-center opacity-10 pointer-events-none"
         style={{
-          backgroundImage: `url('https://images.unsplash.com/photo-1589829545856-d10d557cf95f?q=80&w=1920&auto=format&fit=crop')`,
+          backgroundImage: `url('${ourValues.backgroundImage}')`,
         }}
       />
 
@@ -41,23 +16,24 @@ export default function OurValues() {
         <div className="flex items-center gap-3 mb-3">
           <span className="w-6 h-[1px] bg-[#c5a059]" />
           <span className="text-[#c5a059] text-[15px] uppercase tracking-[0.25em] font-semibold">
-            Our Values
+            {ourValues.tagline}
           </span>
           <span className="w-6 h-[1px] bg-[#c5a059]" />
         </div>
 
         {/* Main Heading */}
         <h2 className="text-3xl sm:text-5xl font-serif tracking-wide text-white mb-16">
-          The Principles That <span className="text-[#c5a059]">Guide Us</span>
+          {ourValues.title}{" "}
+          <span className="text-[#c5a059]">{ourValues.titleHighlight}</span>
         </h2>
 
         {/* Values Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 w-full divide-y sm:divide-y-0 lg:divide-x divide-[#c5a059]/30">
-          {values.map((item, index) => {
-            const IconComponent = item.icon;
+          {ourValues.items.map((item) => {
+            const IconComponent = getIcon(item.icon);
             return (
               <div
-                key={index}
+                key={item.title}
                 className="flex flex-col items-center px-6 py-8 sm:py-6"
               >
                 {/* Icon */}
@@ -71,7 +47,7 @@ export default function OurValues() {
                 </h3>
 
                 {/* Description */}
-                <p className="text-gray-300 text-sm leading-relaxed max-w-[220px]">
+                <p className="text-gray-300 text-base leading-relaxed max-w-[220px]">
                   {item.description}
                 </p>
               </div>

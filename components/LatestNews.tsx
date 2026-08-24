@@ -112,7 +112,7 @@ export default function LatestNews() {
             <div className="w-12 h-[1px] bg-[#c59a63]/50" />
           </div>
 
-          <p className="text-gray-600 text-sm sm:text-base font-light max-w-xl mx-auto leading-relaxed">
+          <p className="text-gray-600 text-base sm:text-base font-light max-w-xl mx-auto leading-relaxed">
             Stay updated with the latest legal news, important judgments, law
             reforms, and key developments.
           </p>
@@ -154,7 +154,7 @@ export default function LatestNews() {
                         </div>
                       ) : (
                         <>
-                          <span className="text-xs sm:text-sm font-black tracking-wider leading-none">
+                          <span className="text-xs sm:text-base font-black tracking-wider leading-none">
                             {article.logoText}
                           </span>
                           {article.logoSub && (
@@ -211,7 +211,7 @@ export default function LatestNews() {
           {/* Page 1 */}
           <button
             onClick={() => setCurrentPage(1)}
-            className={`w-10 h-10 rounded-xl font-medium text-sm transition-colors ${
+            className={`w-10 h-10 rounded-xl font-medium text-base transition-colors ${
               currentPage === 1
                 ? "bg-[#0f2a24] text-white"
                 : "bg-white border border-gray-200 text-gray-700 hover:border-[#c59a63]"
@@ -223,7 +223,7 @@ export default function LatestNews() {
           {/* Page 2 */}
           <button
             onClick={() => setCurrentPage(2)}
-            className={`w-10 h-10 rounded-xl font-medium text-sm transition-colors ${
+            className={`w-10 h-10 rounded-xl font-medium text-base transition-colors ${
               currentPage === 2
                 ? "bg-[#0f2a24] text-white"
                 : "bg-white border border-gray-200 text-gray-700 hover:border-[#c59a63]"
@@ -235,7 +235,7 @@ export default function LatestNews() {
           {/* Page 3 */}
           <button
             onClick={() => setCurrentPage(3)}
-            className={`w-10 h-10 rounded-xl font-medium text-sm transition-colors ${
+            className={`w-10 h-10 rounded-xl font-medium text-base transition-colors ${
               currentPage === 3
                 ? "bg-[#0f2a24] text-white"
                 : "bg-white border border-gray-200 text-gray-700 hover:border-[#c59a63]"
@@ -247,7 +247,7 @@ export default function LatestNews() {
           {/* Page 4 */}
           <button
             onClick={() => setCurrentPage(4)}
-            className={`w-10 h-10 rounded-xl font-medium text-sm transition-colors ${
+            className={`w-10 h-10 rounded-xl font-medium text-base transition-colors ${
               currentPage === 4
                 ? "bg-[#0f2a24] text-white"
                 : "bg-white border border-gray-200 text-gray-700 hover:border-[#c59a63]"
@@ -264,7 +264,7 @@ export default function LatestNews() {
           {/* Page 10 */}
           <button
             onClick={() => setCurrentPage(10)}
-            className={`w-10 h-10 rounded-xl font-medium text-sm transition-colors ${
+            className={`w-10 h-10 rounded-xl font-medium text-base transition-colors ${
               currentPage === 10
                 ? "bg-[#0f2a24] text-white"
                 : "bg-white border border-gray-200 text-gray-700 hover:border-[#c59a63]"
