@@ -1,4 +1,5 @@
 import React from "react";
+import lawseraData from "@/data/lawsera.json";
 import { Scale, ArrowRight } from "lucide-react";
 
 export default function LegalAssistanceBanner() {
@@ -29,9 +30,7 @@ export default function LegalAssistanceBanner() {
 
           {/* Heading & Subtitle */}
           <div className="flex flex-col items-center sm:items-start">
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-serif text-white tracking-wide mb-2">
-              Need Legal Assistance?
-            </h2>
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-serif text-white tracking-wide mb-2">{lawseraData.services.labels?.needLegalAssistance}</h2>
 
             {/* Gold Accent Divider Line */}
             <div className="w-12 h-[2px] bg-[#c5a059] mb-4" />
@@ -49,7 +48,7 @@ export default function LegalAssistanceBanner() {
             href="#contact"
             className="inline-flex items-center gap-3 border border-[#c5a059] text-[#c5a059] hover:bg-[#c5a059] hover:text-[#051a14] px-8 py-3.5 rounded-lg text-base tracking-widest font-semibold transition-all duration-300 group"
           >
-            <span>GET IN TOUCH</span>
+            <span>{lawseraData.ui.buttons.getInTouch.toUpperCase()}</span>
             <ArrowRight
               size={18}
               className="group-hover:translate-x-1 transition-transform"

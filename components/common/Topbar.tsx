@@ -23,7 +23,7 @@ const socialIconMap: Record<string, IconType> = {
 
 export default function Topbar() {
   return (
-    <div className="w-full bg-[#f1f5f5] border-t-4 border-b border-[#0d3b38] text-[#0d3b38] px-4 md:px-10 py-2.5 text-xs md:text-base font-sans">
+    <div className="w-full bg-[#f1f5f5] border-b border-[#0d3b38] text-[#0d3b38] px-4 md:px-10 py-2.5 text-xs md:text-base font-sans">
       <div className="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-4">
         {/* Left Section */}
         <div className="flex flex-wrap items-center gap-3 md:gap-5">
@@ -69,6 +69,8 @@ export default function Topbar() {
                 <a
                   key={link.platform}
                   href={link.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="hover:text-[#cda872] transition-colors"
                   aria-label={link.platform}
                 >

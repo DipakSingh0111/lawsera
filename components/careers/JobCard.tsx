@@ -56,7 +56,7 @@ export default function JobCard({ job }: JobCardProps) {
 
         <div className="flex justify-end mt-auto">
           <Link
-            href={`/careers/${job.id}`}
+            href={`/careers/${job.slug}`}
             className="px-5 py-2 border border-[#cda872] text-[#cda872] text-[11px] font-bold uppercase tracking-wider rounded-sm hover:bg-[#cda872] hover:text-white transition-colors"
           >
             APPLY NOW

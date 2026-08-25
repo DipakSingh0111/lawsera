@@ -1,0 +1,51 @@
+import { notFound } from "next/navigation";
+import fs from "fs";
+import path from "path";
+import EventDetailContent from "@/components/events/EventDetailContent";
+
+export default async function EventDetailPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const resolvedParams = await params;
+  
+  const filePath = path.join(process.cwd(), "data", "lawsera.json");
+  const lawseraData = JSON.parse(fs.readFileSync(filePath, "utf8"));
+
+  const event = lawseraData.events.items.find(
+    (item: any) => item.slug === resolvedParams.slug
+  );
+
+  if (!event) {
+    notFound();
+  }
+
+  return (
+    <main className="min-h-screen bg-[#fcfaf7]">
+      {/* Banner */}
+      <div className="relative bg-[#0a2f2c] pt-32 pb-24 overflow-hidden">
+        <div className="absolute inset-0 z-0 opacity-10 mix-blend-overlay pointer-events-none">
+          <div
+            className="absolute inset-0 bg-cover bg-center"
+            style={{ backgroundImage: `url(${event.image})` }}
+          />
+        </div>
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h1 className="text-4xl md:text-5xl lg:text-6xl font-serif font-bold text-white mb-6">
+            Events Detail
+          </h1>
+          <div className="flex items-center gap-2 text-sm text-gray-300 font-medium">
+            <span className="hover:text-[#c5a059] transition-colors cursor-pointer">Home</span>
+            <span>-</span>
+            <span className="hover:text-[#c5a059] transition-colors cursor-pointer">Events</span>
+            <span>-</span>
+            <span className="text-[#c5a059]">Events Detail</span>
+          </div>
+        </div>
+      </div>
+
+      <EventDetailContent event={event} />
+    </main>
+  );
+}

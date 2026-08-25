@@ -1,4 +1,5 @@
 import React from "react";
+import lawseraData from "@/data/lawsera.json";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -126,7 +127,7 @@ export default function PracticeAreas() {
                 {/* Read More Link (changed to span since whole card is clickable) */}
                 <div className="text-center pb-2 relative z-10">
                   <span className="inline-flex items-center gap-2 text-[#c5a059] font-medium text-base group-hover:text-[#072d23] transition-colors group/link">
-                    <span>Read More</span>
+                    <span>{lawseraData.ui.buttons.readMore}</span>
                     <ArrowRight
                       size={15}
                       className="group-hover/link:translate-x-1 transition-transform"

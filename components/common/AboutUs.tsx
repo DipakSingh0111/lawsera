@@ -16,162 +16,188 @@ export default function AboutUs({ ctaHref, ctaLabel }: AboutUsProps) {
   const label = ctaLabel ?? aboutUs.cta.label;
 
   return (
-    <section className="relative w-full bg-white text-[#222222] py-10 lg:py-16 overflow-hidden font-sans select-none">
-      {/* Background Watermark - Scale Icon */}
-      <div className="absolute right-[-4%] top-1/2 -translate-y-1/2 opacity-[0.05] pointer-events-none">
-        <Scale size={520} strokeWidth={0.4} className="text-[#c5b08b]" />
+    <section className="relative w-full bg-white text-ink py-14 lg:py-20 overflow-hidden font-sans select-none">
+      {/* Soft scale watermarks */}
+      <div className="absolute left-[-6%] top-1/2 -translate-y-1/2 opacity-[0.04] pointer-events-none hidden lg:block">
+        <Scale size={420} strokeWidth={0.4} className="text-gold" />
+      </div>
+      <div className="absolute right-[-5%] top-1/2 -translate-y-1/2 opacity-[0.05] pointer-events-none">
+        <Scale size={520} strokeWidth={0.4} className="text-gold" />
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-          {/* LEFT SIDE: Overlapping Dual Images with Badges */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 xl:gap-20 items-center">
+          {/* LEFT — image collage (matches reference) */}
           <motion.div
-            initial={{ opacity: 0, x: -50 }}
+            initial={{ opacity: 0, x: -40 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
+            transition={{ duration: 0.7, ease: "easeOut" }}
             className="relative flex justify-center lg:justify-start"
           >
-            <div className="relative w-full max-w-[520px] h-[480px] sm:h-[540px]">
-              {/* Back Main Image: Male & Female Lawyers */}
-              <div className="absolute top-0 left-0 w-[72%] h-[65%] rounded-2xl overflow-hidden shadow-xl">
+            <div className="relative w-full max-w-[500px] aspect-[4/5] sm:aspect-[5/6]">
+              {/* Thin gold geometric frame behind */}
+              <span
+                aria-hidden
+                className="absolute -left-3 top-6 bottom-16 w-px bg-gold/50 z-0"
+              />
+              <span
+                aria-hidden
+                className="absolute -left-3 top-6 w-10 h-px bg-gold/50 z-0"
+              />
+              <span
+                aria-hidden
+                className="absolute right-8 -top-3 left-10 h-px bg-gold/40 z-0"
+              />
+              <span
+                aria-hidden
+                className="absolute right-8 -top-3 w-px h-10 bg-gold/40 z-0"
+              />
+
+              {/* Main large image */}
+              <div className="absolute top-0 left-0 w-[84%] h-[72%] rounded-[22px] overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.14)] z-[1]">
                 <Image
                   src={aboutUs.mainImage}
                   alt={aboutUs.mainImageAlt}
                   fill
                   priority
-                  className="object-cover object-top"
+                  className="object-cover object-center"
+                  sizes="(max-width: 1024px) 80vw, 420px"
                 />
               </div>
 
-              {/* Front Overlapping */}
+              {/* Stats badge — top right of main image */}
               <motion.div
-                initial={{ opacity: 0, scale: 0.9 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: 0.3 }}
-                className="absolute bottom-0 right-0 w-[58%] h-[60%] rounded-2xl overflow-hidden shadow-2xl"
-                style={{ border: "6px solid #c5b08b" }}
-              >
-                <Image
-                  src={aboutUs.secondaryImage}
-                  alt={aboutUs.secondaryImageAlt}
-                  fill
-                  priority
-                  className="object-cover"
-                />
-              </motion.div>
-
-              {/* Floating Badge: 4356+ Satisfied Client */}
-              <motion.div
-                initial={{ opacity: 0, y: -20 }}
+                initial={{ opacity: 0, y: -10 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: 0.5 }}
-                className="absolute top-[12%] right-[0%] sm:right-[9%] z-20 bg-white px-5 py-3.5 rounded-4xl shadow-2xl flex items-center gap-3"
-                style={{ border: "1px solid rgba(197,176,139,0.35)" }}
+                transition={{ duration: 0.45, delay: 0.3 }}
+                className="absolute top-[7%] right-0 z-30 flex items-center gap-3 bg-[#faf8f4] pl-3.5 pr-5 py-2.5 rounded-full shadow-[0_12px_32px_rgba(0,0,0,0.12)] border border-[#e8dfd0]"
               >
-                <div className="text-[#c5b08b] flex-shrink-0">
-                  <Scale size={28} strokeWidth={1.5} />
-                </div>
-                <div>
-                  <p className="text-xl font-bold text-[#111111] leading-none tracking-tight">
+                <Scale
+                  size={22}
+                  strokeWidth={1.35}
+                  className="text-[#c5a059] shrink-0"
+                />
+                <div className="leading-none">
+                  <p className="text-[22px] sm:text-2xl font-serif font-bold text-[#1a1512]">
                     {aboutUs.badge.value}
                   </p>
-                  <p className="text-[11px] text-gray-500 font-medium mt-0.5 whitespace-nowrap">
+                  <p className="text-[12px] text-[#5c6570] font-medium mt-1">
                     {aboutUs.badge.label}
                   </p>
                 </div>
               </motion.div>
 
-              {/* Play Video Button */}
-              <motion.div
-                whileHover={{ scale: 1.1 }}
+              {/* Secondary image — bottom right, gold border */}
+              <div className="absolute bottom-20 right-0 w-[58%] h-[48%] rounded-[20px] overflow-hidden z-[2] border-[3px] border-[#c5a059] shadow-[0_16px_40px_rgba(0,0,0,0.12)]">
+                <Image
+                  src={aboutUs.secondaryImage}
+                  alt={aboutUs.secondaryImageAlt}
+                  fill
+                  priority
+                  className="object-cover object-center"
+                  sizes="(max-width: 1024px) 55vw, 280px"
+                />
+              </div>
+
+              {/* Play button — sits on bottom-left corner of secondary */}
+              <motion.button
+                type="button"
+                aria-label="Play Video"
+                whileHover={{ scale: 1.06 }}
                 transition={{ duration: 0.2 }}
-                className="absolute z-30"
-                style={{ bottom: "30%", left: "36%" }}
+                className="absolute z-40 left-[34%] bottom-[22%] w-[58px] h-[58px] sm:w-[64px] sm:h-[64px] rounded-full bg-[#f3eee6] shadow-[0_10px_28px_rgba(0,0,0,0.16)] flex items-center justify-center cursor-pointer"
               >
-                <button
-                  type="button"
-                  aria-label="Play Video"
-                  className="w-14 h-14 rounded-full bg-white shadow-2xl flex items-center justify-center cursor-pointer"
-                  style={{ border: "4px solid rgba(197,176,139,0.25)" }}
-                >
-                  <div className="w-10 h-10 rounded-full bg-[#f5f0e8] flex items-center justify-center">
-                    <Play
-                      size={16}
-                      className="fill-current ml-0.5 text-[#111111]"
-                    />
-                  </div>
-                </button>
-              </motion.div>
+                <span className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white flex items-center justify-center shadow-sm">
+                  <Play
+                    size={15}
+                    className="fill-[#1a1512] text-[#1a1512] ml-0.5"
+                  />
+                </span>
+              </motion.button>
             </div>
           </motion.div>
 
-          {/* RIGHT SIDE: Text Content & 2x2 Grid Features */}
+          {/* RIGHT — content */}
           <motion.div
-            initial={{ opacity: 0, x: 50 }}
+            initial={{ opacity: 0, x: 40 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
-            className="space-y-6"
+            transition={{ duration: 0.7, ease: "easeOut" }}
+            className="space-y-5 lg:space-y-6"
           >
-            {/* Tagline */}
-            <div className="flex items-center gap-3">
-              <span className="w-10 h-[3px] bg-[#c5b08b]" />
-              <span className="text-[15px] font-bold tracking-widest text-[#c5b08b] uppercase">
-                {aboutUs.tagline}
-              </span>
-              <span className="w-10 h-[3px] bg-[#c5b08b]" />
+            {/* Tagline + short line with center diamond */}
+            <div className="space-y-3">
+              <span className="ls-tagline">{aboutUs.tagline}</span>
+              <div className="flex items-center gap-2">
+                <span className="w-8 h-px bg-gold" />
+                <span className="ls-ornament-diamond" />
+                <span className="w-8 h-px bg-gold" />
+              </div>
             </div>
 
             {/* Title */}
-            <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-serif font-bold text-[#111111] leading-[1.2] tracking-tight">
-              {aboutUs.titleLine1} <br />
+            <h2 className="ls-title max-w-xl">
+              {aboutUs.titleLine1}
+              <br />
               {aboutUs.titleLine2}{" "}
-              <span className="text-[#c5b08b] font-normal italic">
+              <span className="ls-title-highlight">
                 {aboutUs.titleHighlight}
               </span>
             </h2>
 
-            {/* Description Paragraph */}
-            <p className="text-gray-500 text-base leading-relaxed max-w-lg font-light">
+            {/* Description */}
+            <p className="ls-desc max-w-lg text-[#6b7280]">
               {aboutUs.description}
             </p>
 
-            {/* 2x2 Features Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-y-7 gap-x-8 pt-2">
-              {aboutUs.features.map((feature) => {
-                const Icon = getIcon(feature.icon);
-                return (
-                  <div key={feature.title} className="flex items-start gap-4">
-                    <div className="text-[#c5b08b] pt-0.5 flex-shrink-0">
-                      <Icon size={24} strokeWidth={1.5} />
+            {/* 2×2 features with cross dividers */}
+            <div className="pt-2 sm:pt-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2">
+                {aboutUs.features.map((feature, index) => {
+                  const Icon = getIcon(feature.icon);
+                  const isLeft = index % 2 === 0;
+                  const isTop = index < 2;
+
+                  return (
+                    <div
+                      key={feature.title}
+                      className={[
+                        "flex items-start gap-3.5 py-5 sm:py-6",
+                        isLeft ? "sm:pr-6 lg:pr-8" : "sm:pl-6 lg:pl-8",
+                        isTop ? "sm:border-b sm:border-gray-200" : "",
+                        isLeft ? "sm:border-r sm:border-gray-200" : "",
+                      ].join(" ")}
+                    >
+                      <span className="text-gold shrink-0 mt-0.5">
+                        <Icon size={26} strokeWidth={1.35} />
+                      </span>
+                      <div className="min-w-0">
+                        <h3 className="font-serif font-bold text-[17px] sm:text-[18px] text-ink leading-snug mb-1.5">
+                          {feature.title}
+                        </h3>
+                        <p className="text-[13px] sm:text-sm text-[#6b7280] font-normal leading-relaxed">
+                          {feature.description}
+                        </p>
+                      </div>
                     </div>
-                    <div>
-                      <h3 className="font-serif font-bold text-[15px] text-[#111111] mb-1">
-                        {feature.title}
-                      </h3>
-                      <p className="text-xs text-gray-400 leading-relaxed">
-                        {feature.description}
-                      </p>
-                    </div>
-                  </div>
-                );
-              })}
+                  );
+                })}
+              </div>
             </div>
 
-            {/* Learn More Button */}
-            <div className="pt-4">
+            {/* LEARN MORE pill CTA */}
+            <div className="pt-2">
               <Link
                 href={href}
-                className="inline-flex items-center gap-4 pl-7 pr-2 py-2 border border-gray-300 rounded-full hover:border-[#c5b08b] transition-all duration-300 group shadow-sm hover:shadow-md"
+                className="inline-flex items-center gap-4 pl-7 pr-1.5 py-1.5 bg-white border border-gray-300 rounded-full hover:border-gold transition-all duration-300 group shadow-sm hover:shadow-md"
               >
-                <span className="text-xs font-bold tracking-widest text-[#111111] uppercase group-hover:text-[#c5b08b] transition-colors">
+                <span className="text-[12px] font-bold tracking-[0.18em] text-ink uppercase group-hover:text-gold transition-colors">
                   {label}
                 </span>
-                <span className="w-9 h-9 rounded-full bg-[#c5b08b] text-white flex items-center justify-center group-hover:bg-[#a89470] transition-colors flex-shrink-0">
-                  <ArrowRight size={14} />
+                <span className="w-10 h-10 rounded-full bg-gold text-white flex items-center justify-center group-hover:bg-gold-hover transition-colors shrink-0">
+                  <ArrowRight size={15} />
                 </span>
               </Link>
             </div>

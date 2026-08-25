@@ -9,7 +9,7 @@ export default function ConsultationHeader() {
     <div className="flex flex-col items-center text-center mb-10 px-4">
       {/* Tagline & Diamond Divider */}
       <div className="flex flex-col items-center mb-4">
-        <div className="text-[#cda872] uppercase tracking-[0.2em] text-[13px] font-bold mb-2">
+        <div className="ls-tagline mb-2">
           {consultation.tagline}
         </div>
         <div className="flex items-center gap-2 w-16 justify-center">

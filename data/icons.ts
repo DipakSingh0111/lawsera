@@ -33,11 +33,11 @@ import {
   FaHeartbeat,
   FaFileContract,
   FaGraduationCap,
-  FaTwitter,
   FaFacebookF,
   FaLinkedinIn,
   FaInstagram,
 } from "react-icons/fa";
+import { FaXTwitter } from "react-icons/fa6";
 
 export type IconComponent = ComponentType<
   SVGProps<SVGSVGElement> & {
@@ -78,7 +78,7 @@ export const iconMap = {
   faHome: FaHome,
   faUserInjured: FaUserInjured,
   faHeartbeat: FaHeartbeat,
-  twitter: FaTwitter,
+  twitter: FaXTwitter,
   facebook: FaFacebookF,
   linkedin: FaLinkedinIn,
   instagram: FaInstagram,

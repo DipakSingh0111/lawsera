@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import lawseraData from "@/data/lawsera.json";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
@@ -95,15 +96,11 @@ export default function LatestNews() {
           {/* Subtitle with Balance Icon */}
           <div className="flex items-center justify-center gap-2 mb-2">
             <Scale size={20} className="text-[#c59a63]" strokeWidth={1.5} />
-            <span className="text-[16px] font-bold tracking-[0.2em] text-[#c59a63] uppercase">
-              NEWS & UPDATES
-            </span>
+            <span className="ls-tagline">{lawseraData.news.labels?.newsAndUpdates}</span>
           </div>
 
           {/* Main Title */}
-          <h2 className="text-2xl sm:text-5xl lg:text-5xl font-serif font-bold text-[#0f2a24] tracking-tight">
-            Latest Legal News & Updates
-          </h2>
+          <h2 className="text-2xl sm:text-5xl lg:text-5xl font-serif font-bold text-[#0f2a24] tracking-tight">{lawseraData.news.labels?.latestLegalNews}</h2>
 
           {/* Decorative Gold Line */}
           <div className="flex items-center justify-center gap-2 my-4">
@@ -189,7 +186,7 @@ export default function LatestNews() {
                   href={article.link}
                   className="inline-flex items-center gap-2 text-xs font-bold text-[#c59a63] uppercase tracking-wider hover:gap-3 transition-all"
                 >
-                  <span>Read More</span>
+                  <span>{lawseraData.ui.buttons.readMore}</span>
                   <ArrowRight size={14} />
                 </Link>
               </div>

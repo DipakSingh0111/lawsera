@@ -1,62 +1,46 @@
 "use client";
 
 import Image from "next/image";
+import lawseraData from "@/data/lawsera.json";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { Calendar, Clock, ArrowRight, PenTool } from "lucide-react";
+import { Calendar, Clock, ArrowRight } from "lucide-react";
 import { blog } from "@/data";
+import SectionHeader from "@/components/ui/SectionHeader";
 
 export default function Blog() {
   return (
-    <section className="relative w-full bg-[#fdfbf7] text-[#111827] py-10 lg:py-18 font-sans select-none overflow-hidden">
+    <section className="relative w-full bg-cream text-ink py-10 lg:py-18 font-sans select-none overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Top Header */}
-        <div className="flex flex-col items-center text-center max-w-3xl mx-auto mb-16 space-y-3">
-          {/* Subtitle / Tagline */}
-          <div className="flex items-center justify-center gap-3">
-            <span className="w-8 h-[2px] bg-[#c5b08b]"></span>
-            <PenTool size={16} className="text-[#c5b08b]" />
-            <span className="text-xs font-bold tracking-[0.25em] text-[#c5b08b] uppercase">
-              {blog.tagline}
-            </span>
-            <span className="w-8 h-[2px] bg-[#c5b08b]"></span>
-          </div>
-
-          {/* Heading */}
-          <motion.h2
+        <div className="w-full mb-16">
+          <motion.div
             initial={{ opacity: 0, y: -20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold text-[#0f172a] tracking-tight"
+            className="mb-8"
           >
-            {blog.title}
-          </motion.h2>
+            <SectionHeader
+              tagline={blog.tagline}
+              title={blog.title}
+              description={blog.description}
+              align="center"
+              size="lg"
+            />
+          </motion.div>
 
-          {/* Golden Diamond Divider */}
-          <div className="flex justify-center items-center py-1">
-            <span className="w-8 h-[2px] bg-[#c5b08b]"></span>
-            <div className="w-2 h-2 border border-[#c5b08b] rotate-45 bg-[#c5b08b]"></div>
-            <span className="w-8 h-[2px] bg-[#c5b08b]"></span>
-          </div>
-
-          {/* Description & View All Button Row */}
-          <div className="w-full flex flex-col sm:flex-row items-center justify-between gap-6 pt-2">
-            <p className="text-gray-500 text-xs sm:text-base font-light leading-relaxed max-w-xl text-center sm:text-left">
-              {blog.description}
-            </p>
-
-            {/* View All Blogs Pill Button */}
+          <div className="flex justify-center lg:justify-end">
             <Link
               href={blog.viewAllHref}
-              className="inline-flex items-center gap-3 px-6 py-2.5 border border-[#c5b08b]/80 rounded-full hover:border-[#c5b08b] hover:bg-[#c5b08b]/10 transition-all duration-300 group flex-shrink-0"
+              className="inline-flex items-center gap-3 px-6 py-2.5 border border-gold/80 rounded-full hover:border-gold hover:bg-gold/10 transition-all duration-300 group flex-shrink-0"
             >
-              <span className="text-xs font-bold tracking-widest text-[#c5b08b] uppercase">
+              <span className="text-xs font-bold tracking-widest text-gold uppercase">
                 {blog.viewAllLabel}
               </span>
               <ArrowRight
                 size={14}
-                className="text-[#c5b08b] group-hover:translate-x-1 transition-transform"
+                className="text-gold group-hover:translate-x-1 transition-transform"
               />
             </Link>
           </div>
@@ -102,7 +86,7 @@ export default function Blog() {
 
                   {/* Title */}
                   <h3 className="text-xl font-serif font-bold text-[#0f172a] group-hover:text-[#be8a48] transition-colors leading-snug">
-                    <Link href={`/blog/${post.slug}`}>{post.title}</Link>
+                    <Link href={`/blogs/${post.slug}`}>{post.title}</Link>
                   </h3>
 
                   {/* Excerpt */}
@@ -111,14 +95,13 @@ export default function Blog() {
                   </p>
                 </div>
               </div>
-
               {/* Read More Action */}
               <div className="px-6 pb-6 pt-2">
                 <Link
-                  href={`/blog/${post.slug}`}
+                  href={`/blogs/${post.slug}`}
                   className="inline-flex items-center gap-2 text-xs font-bold tracking-wider text-[#be8a48] uppercase hover:text-[#9e6f32] transition-colors"
                 >
-                  <span>READ MORE</span>
+                  <span>{lawseraData.ui.buttons.readMore.toUpperCase()}</span>
                   <ArrowRight
                     size={14}
                     className="group-hover:translate-x-1 transition-transform"

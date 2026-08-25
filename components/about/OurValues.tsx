@@ -19,7 +19,7 @@ export default function OurValues() {
         <div className="text-center max-w-3xl mx-auto mb-14 lg:mb-16">
           <div className="flex items-center justify-center gap-3 mb-4">
             <span className="w-8 h-[1px] bg-[#cda872]" />
-            <span className="text-xs font-bold tracking-[0.2em] text-[#cda872] uppercase">
+            <span className="ls-tagline">
               {ourValues.tagline}
             </span>
             <span className="w-8 h-[1px] bg-[#cda872]" />

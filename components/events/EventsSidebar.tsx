@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import lawseraData from "@/data/lawsera.json";
 import { Calendar, Clock, ArrowRight } from "lucide-react";
 import { events } from "@/data";
 
@@ -11,7 +12,7 @@ export default function EventsSidebar() {
       <div className="bg-white border border-gray-100 shadow-[0_2px_15px_rgba(0,0,0,0.03)] rounded-md overflow-hidden flex flex-col h-full">
         <div className="bg-[#0a2f2c] text-white p-6 flex items-center gap-3">
           <Calendar size={24} className="shrink-0" />
-          <h3 className="text-xl font-serif font-bold">Upcoming Events</h3>
+          <h3 className="text-xl font-serif font-bold">{lawseraData.events.labels?.upcomingEvents}</h3>
         </div>
 
         <div className="p-6 flex flex-col flex-1">
@@ -50,40 +51,26 @@ export default function EventsSidebar() {
           <Link
             href="/events"
             className="mt-8 flex items-center justify-center gap-2 w-full py-3.5 bg-[#cd853f] text-white text-[11px] font-bold uppercase tracking-wider rounded-sm hover:bg-[#b87635] transition-colors"
-          >
-            VIEW ALL EVENTS
-            <ArrowRight size={14} />
+          >{lawseraData.events.labels?.viewAllEvents}<ArrowRight size={14} />
           </Link>
         </div>
       </div>
 
       {/* Have an Event in Mind? Widget */}
       <div className="bg-[#faf8f5] border border-[#e8dfd1] rounded-md p-8 text-center">
-        <h3 className="text-[22px] font-serif font-bold text-[#0a2f2c] mb-4">
-          Have an Event in Mind?
-        </h3>
-        <p className="text-[14px] text-gray-600 font-light leading-relaxed mb-6">
-          Partner with Lawsera to organize legal seminars, webinars, or
-          workshops.
-        </p>
+        <h3 className="text-[22px] font-serif font-bold text-[#0a2f2c] mb-4">{lawseraData.events.labels?.haveEventInMind}</h3>
+        <p className="text-[14px] text-gray-600 font-light leading-relaxed mb-6">{lawseraData.events.labels?.partnerWithUs}</p>
         <Link
           href="/contact"
           className="inline-flex items-center justify-center gap-2 w-full py-3 border border-[#0a2f2c] text-[#0a2f2c] text-[11px] font-bold uppercase tracking-wider rounded-sm hover:bg-[#0a2f2c] hover:text-white transition-colors"
-        >
-          CONTACT US
-          <ArrowRight size={14} />
+        >{lawseraData.events.labels?.contactUs}<ArrowRight size={14} />
         </Link>
       </div>
 
       {/* Stay Updated Widget */}
       <div className="bg-white border border-gray-100 shadow-[0_2px_15px_rgba(0,0,0,0.03)] rounded-md p-8">
-        <h3 className="text-[22px] font-serif font-bold text-[#0a2f2c] mb-4">
-          Stay Updated
-        </h3>
-        <p className="text-[14px] text-gray-600 font-light leading-relaxed mb-6">
-          Subscribe to our newsletter to get the latest updates about our
-          events.
-        </p>
+        <h3 className="text-[22px] font-serif font-bold text-[#0a2f2c] mb-4">{lawseraData.events.labels?.stayUpdated}</h3>
+        <p className="text-[14px] text-gray-600 font-light leading-relaxed mb-6">{lawseraData.events.labels?.subscribeNewsletter}</p>
         <form className="space-y-4" onSubmit={(e) => e.preventDefault()}>
           <input
             type="email"

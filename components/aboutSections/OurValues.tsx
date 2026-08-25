@@ -15,7 +15,7 @@ export default function OurValues() {
         {/* Section Header Tag */}
         <div className="flex items-center gap-3 mb-3">
           <span className="w-6 h-[1px] bg-[#c5a059]" />
-          <span className="text-[#c5a059] text-[15px] uppercase tracking-[0.25em] font-semibold">
+          <span className="ls-tagline">
             {ourValues.tagline}
           </span>
           <span className="w-6 h-[1px] bg-[#c5a059]" />

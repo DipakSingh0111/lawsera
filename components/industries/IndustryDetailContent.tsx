@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import lawseraData from "@/data/lawsera.json";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import type { IndustryItem } from "@/data";
@@ -18,7 +19,7 @@ export default function IndustryDetailContent({ industry }: { industry: Industry
           
           {/* Left: About Text */}
           <div className="flex flex-col justify-center pr-4">
-            <span className="text-[#c5a059] font-bold text-xs tracking-[0.15em] uppercase mb-3 block">
+            <span className="ls-tagline mb-3 block">
               {about.tagline}
             </span>
             <h2 className="text-3xl md:text-[34px] font-serif font-bold text-[#0a2f2c] mb-5 leading-tight">
@@ -69,7 +70,7 @@ export default function IndustryDetailContent({ industry }: { industry: Industry
           
           {/* Left: Services Intro */}
           <div className="lg:sticky lg:top-8">
-            <span className="text-[#c5a059] font-bold text-xs tracking-[0.15em] uppercase mb-3 block">
+            <span className="ls-tagline mb-3 block">
               {services.tagline}
             </span>
             <h2 className="text-3xl md:text-[34px] font-serif font-bold text-[#0a2f2c] mb-5 leading-tight">
@@ -81,8 +82,7 @@ export default function IndustryDetailContent({ industry }: { industry: Industry
             <Link
               href="/contact"
               className="inline-flex items-center gap-3 bg-[#0a1f1c] text-white px-7 py-3 rounded text-[13px] font-semibold hover:bg-[#c5a059] transition-colors"
-            >
-              Get in Touch <ArrowRight size={16} />
+            >{lawseraData.ui.buttons.getInTouch}<ArrowRight size={16} />
             </Link>
           </div>
 
@@ -125,7 +125,7 @@ export default function IndustryDetailContent({ industry }: { industry: Industry
 
             {/* Right: Content & Grid */}
             <div>
-              <span className="text-[#c5a059] font-bold text-xs tracking-[0.15em] uppercase mb-3 block">
+              <span className="ls-tagline mb-3 block">
                 {partner.tagline}
               </span>
               <h2 className="text-3xl md:text-[34px] font-serif font-bold text-[#0a1f1c] mb-5 leading-tight">

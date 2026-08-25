@@ -20,7 +20,7 @@ export default function WhyChooseUs() {
           >
             <div className="flex items-center gap-3">
               <span className="w-8 h-[2px] bg-[#cda872]" />
-              <span className="text-[15px] font-bold tracking-[0.2em] text-[#cda872] uppercase">
+              <span className="ls-tagline">
                 {whyChooseUs.tagline}
               </span>
             </div>

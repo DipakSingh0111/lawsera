@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import lawseraData from "@/data/lawsera.json";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -102,9 +103,7 @@ export default function FaqSection() {
                   <Phone size={16} />
                 </div>
                 <div>
-                  <p className="text-[11px] font-medium tracking-wide text-gray-400">
-                    Call Us
-                  </p>
+                  <p className="text-[11px] font-medium tracking-wide text-gray-400">{lawseraData.ui.contactWidget.callUs}</p>
                   <p className="text-base sm:text-base font-semibold text-white mt-0.5">
                     +286 985 2156
                   </p>
@@ -120,18 +119,14 @@ export default function FaqSection() {
                   <Mail size={16} />
                 </div>
                 <div>
-                  <p className="text-[11px] font-medium tracking-wide text-gray-400">
-                    Email Us
-                  </p>
+                  <p className="text-[11px] font-medium tracking-wide text-gray-400">{lawseraData.ui.contactWidget.emailUs}</p>
                   <a
                     href="mailto:info@example.com"
                     className="text-base sm:text-base font-semibold text-white hover:text-[#c59a63] transition-colors mt-0.5 block"
                   >
                     info@example.com
                   </a>
-                  <p className="text-[11px] text-gray-400 font-light mt-0.5">
-                    We reply within 24 hours
-                  </p>
+                  <p className="text-[11px] text-gray-400 font-light mt-0.5">{lawseraData.ui.contactWidget.weReplyWithin}</p>
                 </div>
               </div>
 
@@ -141,9 +136,7 @@ export default function FaqSection() {
                   <MapPin size={16} />
                 </div>
                 <div>
-                  <p className="text-[11px] font-medium tracking-wide text-gray-400">
-                    Office Address
-                  </p>
+                  <p className="text-[11px] font-medium tracking-wide text-gray-400">{lawseraData.ui.contactWidget.officeAddress}</p>
                   <p className="text-base font-semibold text-white mt-0.5 leading-snug">
                     71 7th Ave, New York,
                     <br />
@@ -182,7 +175,7 @@ export default function FaqSection() {
           <div>
             {/* Header */}
             <div className="mb-8">
-              <p className="text-xs font-semibold tracking-wider text-[#c59a63] uppercase">
+              <p className="ls-tagline">
                 Frequently Asked Questions
               </p>
               <h2 className="text-4xl sm:text-5xl font-serif font-bold text-[#0f2a24] mt-2 mb-3">
@@ -272,7 +265,7 @@ export default function FaqSection() {
               href="/contact"
               className="inline-flex items-center gap-2 px-6 py-3 bg-[#0f2a24] text-white rounded-xl text-xs font-semibold tracking-wider uppercase hover:bg-[#153b33] transition-colors shrink-0 shadow-sm group"
             >
-              <span className="text-[#c59a63]">BOOK A CONSULTATION</span>
+              <span className="text-[#c59a63]">{lawseraData.ui.buttons.bookConsultation}</span>
               <ArrowRight
                 size={14}
                 className="text-[#c59a63] group-hover:translate-x-1 transition-transform"

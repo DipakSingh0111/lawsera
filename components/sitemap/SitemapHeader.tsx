@@ -11,7 +11,7 @@ export default function SitemapHeader() {
       <div className="flex flex-col items-center mb-4">
         <div className="flex items-center gap-4 justify-center">
           <div className="h-[1px] bg-[#cda872] w-8"></div>
-          <div className="text-[#cda872] uppercase tracking-[0.2em] text-[13px] font-bold">
+          <div className="ls-tagline">
             {sitemap.tagline}
           </div>
           <div className="h-[1px] bg-[#cda872] w-8"></div>

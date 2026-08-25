@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import lawseraData from "@/data/lawsera.json";
 import Image from "next/image";
 import { Phone, Mail, MapPin, ArrowRight } from "lucide-react";
 import {
@@ -195,6 +196,8 @@ export default function Footer() {
                   <a
                     key={link.platform}
                     href={link.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="w-9 h-9 rounded-full bg-[#163834] hover:bg-[#cda872] flex items-center justify-center text-gray-300 hover:text-white transition-colors"
                     aria-label={link.platform}
                   >
@@ -219,16 +222,16 @@ export default function Footer() {
               Support
             </Link>
             <Link
-              href="/terms-and-conditions"
+              href="/terms"
               className="hover:text-white transition-colors"
             >
-              Terms & Conditions
+              {lawseraData.ui.footerLinks.termsConditions}
             </Link>
             <Link
               href="/privacy"
               className="hover:text-white transition-colors"
             >
-              Privacy and Policy
+              {lawseraData.ui.footerLinks.privacyPolicy}
             </Link>
           </div>
         </div>

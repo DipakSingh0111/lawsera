@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import lawseraData from "@/data/lawsera.json";
 import Link from "next/link";
 import { Calendar, User, Clock, ArrowRight } from "lucide-react";
 import type { LegalUpdateItem } from "@/data";
@@ -11,9 +12,9 @@ interface LegalCardProps {
 
 export default function LegalCard({ post }: LegalCardProps) {
   return (
-    <article className="flex flex-col sm:flex-row bg-white border border-gray-100 shadow-[0_2px_15px_rgba(0,0,0,0.03)] rounded-md overflow-hidden group hover:shadow-md transition-shadow duration-300 h-full sm:max-h-[300px]">
+    <article className="flex flex-col sm:flex-row bg-white border border-gray-100 shadow-[0_2px_15px_rgba(0,0,0,0.03)] rounded-md overflow-hidden group hover:shadow-md transition-shadow duration-300">
       {/* Left Image */}
-      <div className="relative w-full sm:w-[280px] h-[220px] sm:h-full shrink-0 overflow-hidden">
+      <div className="relative w-full sm:w-[280px] h-[220px] sm:h-auto sm:min-h-[280px] shrink-0 overflow-hidden">
         <Image
           src={post.image}
           alt={post.title}
@@ -58,9 +59,7 @@ export default function LegalCard({ post }: LegalCardProps) {
           <Link
             href={`/legal-updates/${post.slug}`}
             className="inline-flex items-center gap-2 text-[11px] font-bold text-[#0a2f2c] uppercase tracking-wider hover:text-[#cda872] transition-colors"
-          >
-            READ MORE
-            <ArrowRight
+          >{lawseraData.ui.buttons.readMore.toUpperCase()}<ArrowRight
               size={14}
               className="text-[#0a2f2c] group-hover:text-[#cda872] transition-colors"
             />

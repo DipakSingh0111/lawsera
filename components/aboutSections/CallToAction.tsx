@@ -19,7 +19,7 @@ export default function CallToAction() {
           {/* Subtitle Accent */}
           <div className="flex items-center gap-3 mb-4">
             <span className="w-8 h-[2px] bg-[#0d1f19]" />
-            <span className="text-[#0d1f19] text-xs uppercase tracking-[0.2em] font-bold">
+            <span className="ls-tagline text-ink">
               {callToAction.tagline}
             </span>
           </div>

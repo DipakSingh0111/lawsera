@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import lawseraData from "@/data/lawsera.json";
 import Link from "next/link";
 import { Clock, MapPin, ArrowRight } from "lucide-react";
 import type { EventItem } from "@/data";
@@ -66,9 +67,7 @@ export default function EventCard({ event, viewMode }: EventCardProps) {
             <Link
               href={`/events/${event.slug}`}
               className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#0a2f2c] text-white text-[11px] font-bold uppercase tracking-wider rounded-sm hover:bg-[#0d3b38] transition-colors"
-            >
-              VIEW DETAILS
-              <ArrowRight size={14} />
+            >{lawseraData.ui.buttons.viewDetails.toUpperCase()}<ArrowRight size={14} />
             </Link>
           </div>
         </div>
@@ -127,9 +126,7 @@ export default function EventCard({ event, viewMode }: EventCardProps) {
           <Link
             href={`/events/${event.slug}`}
             className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#0a2f2c] text-white text-[11px] font-bold uppercase tracking-wider rounded-sm hover:bg-[#0d3b38] transition-colors"
-          >
-            VIEW DETAILS
-            <ArrowRight size={14} />
+          >{lawseraData.ui.buttons.viewDetails.toUpperCase()}<ArrowRight size={14} />
           </Link>
         </div>
       </div>

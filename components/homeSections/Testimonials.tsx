@@ -50,12 +50,12 @@ export default function Testimonials({
                   className="space-y-2"
                 >
                   <div className="flex items-center gap-2">
-                    <span className="text-xs font-bold tracking-widest text-[#cda872] uppercase">
+                    <span className="ls-tagline">
                       {testimonials.funFactsTagline}
                     </span>
                     <span className="w-6 h-[1px] bg-[#cda872]"></span>
                   </div>
-                  <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold text-white leading-tight">
+                  <h2 className="text-3xl sm:text-4xl lg:text-6xl font-serif font-bold text-white leading-tight">
                     {testimonials.funFactsTitle}{" "}
                     <span className="text-[#cda872] italic font-normal">
                       {testimonials.funFactsTitleHighlight}
@@ -74,7 +74,7 @@ export default function Testimonials({
                     href={testimonials.funFactsCta.href}
                     className="inline-flex items-center gap-3 pl-6 pr-2 py-2 border border-[#cda872]/60 rounded-full hover:border-[#cda872] transition-all duration-300 group"
                   >
-                    <span className="text-xs font-bold tracking-widest text-white uppercase group-hover:text-[#cda872] transition-colors">
+                    <span className="whitespace-nowrap text-xs font-bold tracking-widest text-white uppercase group-hover:text-[#cda872] transition-colors">
                       {testimonials.funFactsCta.label}
                     </span>
                     <span className="w-8 h-8 rounded-full bg-[#cda872] text-[#0c1010] flex items-center justify-center group-hover:bg-[#be9862] transition-colors">
@@ -143,7 +143,7 @@ export default function Testimonials({
           <div className="flex items-center justify-center gap-3">
             <span className="w-10 h-[1px] bg-[#cda872]"></span>
             <Scale size={20} className="text-[#cda872]" strokeWidth={1.5} />
-            <span className="text-xs sm:text-base font-bold tracking-[0.25em] text-[#cda872] uppercase">
+            <span className="ls-tagline">
               {testimonials.tagline}
             </span>
             <span className="w-10 h-[1px] bg-[#cda872]"></span>
@@ -225,7 +225,7 @@ export default function Testimonials({
                       <h3 className="text-lg font-serif font-bold text-[#111111] leading-tight">
                         {item.name}
                       </h3>
-                      <p className="text-[11px] font-bold tracking-widest text-[#cda872] uppercase mt-0.5 mb-2">
+                      <p className="ls-tagline mt-0.5 mb-2">
                         {item.role}
                       </p>
                       <div className="flex items-center gap-0.5 text-[#cda872]">

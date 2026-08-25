@@ -53,7 +53,7 @@ export default function AwardsRecognitionContent() {
                   className="text-[#c5a059] flex-shrink-0"
                   strokeWidth={1.75}
                 />
-                <span className="text-[11px] sm:text-xs font-bold tracking-[0.22em] text-[#c5a059] uppercase whitespace-nowrap">
+                <span className="ls-tagline whitespace-nowrap">
                   {intro.tagline}
                 </span>
                 <span className="w-10 h-[1px] bg-[#c5a059]" />

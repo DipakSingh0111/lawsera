@@ -1,10 +1,12 @@
 "use client";
 
 import Image from "next/image";
+import lawseraData from "@/data/lawsera.json";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { services, getIcon } from "@/data";
+import SectionHeader from "@/components/ui/SectionHeader";
 
 export default function Services() {
   return (
@@ -36,36 +38,21 @@ export default function Services() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7, ease: "easeOut" }}
-          className="text-center max-w-3xl mx-auto mb-16 space-y-3"
+          className="mb-16"
         >
-          {/* Subtitle / Tagline */}
-          <div className="flex items-center justify-center gap-3">
-            <span className="w-8 h-[1px] bg-[#cda872]"></span>
-            <span className="text-xs font-semibold tracking-[0.25em] text-[#cda872] uppercase">
-              {services.tagline}
-            </span>
-            <span className="w-8 h-[1px] bg-[#cda872]"></span>
-          </div>
-
-          {/* Heading */}
-          <h2 className="text-4xl sm:text-5xl lg:text-6xl font-serif font-normal leading-tight">
-            {services.title} <br />
-            <span className="text-[#cda872] italic font-serif">
-              {services.titleHighlight}
-            </span>
-          </h2>
-
-          {/* Golden Diamond Divider */}
-          <div className="flex justify-center items-center py-2 gap-2">
-            <span className="w-15 h-[2px] bg-[#cda872] "></span>
-            <div className="w-2 h-2 border border-[#cda872] rotate-45 bg-[#cda872]/20"></div>
-            <span className="w-15 h-[2px] bg-[#cda872]"></span>
-          </div>
-
-          {/* Description */}
-          <p className="text-gray-400 text-base sm:text-base font-light leading-relaxed max-w-2xl mx-auto">
-            {services.description}
-          </p>
+          <SectionHeader
+            tagline={services.tagline}
+            title={
+              <>
+                {services.title} <br />
+                <span className="ls-title-highlight">{services.titleHighlight}</span>
+              </>
+            }
+            description={services.description}
+            align="center"
+            size="lg"
+            tone="dark"
+          />
         </motion.div>
 
         {/* 3x2 Cards Grid */}
@@ -124,7 +111,7 @@ export default function Services() {
                 {/* Learn More Link (changed to span since whole card is clickable) */}
                 <div className="relative z-10 pt-6 pl-21">
                   <span className="inline-flex items-center gap-2 text-xs font-semibold text-[#cda872] group-hover:text-white transition-colors">
-                    <span>Learn More</span>
+                    <span>{lawseraData.ui.buttons.learnMore}</span>
                     <ArrowRight
                       size={14}
                       className="group-hover:translate-x-1 transition-transform"

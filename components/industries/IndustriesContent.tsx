@@ -15,7 +15,7 @@ export default function IndustriesContent() {
         <div className="text-center max-w-3xl mx-auto mb-16">
           <div className="flex items-center justify-center gap-2 mb-4">
             <ScaleIcon size={22} className="text-[#c5a059]" />
-            <span className="text-[#c5a059] font-bold text-[15px] tracking-[0.15em] uppercase">
+            <span className="ls-tagline">
               {industries.tagline}
             </span>
           </div>

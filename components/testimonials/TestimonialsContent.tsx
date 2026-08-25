@@ -45,7 +45,7 @@ export default function TestimonialsContent() {
           {/* Subtitle */}
           <div className="flex items-center gap-4 mb-4">
             <div className="w-12 h-[1px] bg-[#cda872]"></div>
-            <div className="flex items-center gap-2 text-[#cda872] uppercase tracking-[0.2em] text-xs font-bold">
+            <div className="flex items-center gap-2 ls-tagline">
               {IconComponent && <IconComponent size={16} />}
               {testimonials.tagline}
             </div>

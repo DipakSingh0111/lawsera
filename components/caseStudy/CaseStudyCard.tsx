@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import lawseraData from "@/data/lawsera.json";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import type { CaseStudyItem } from "@/data";
@@ -39,9 +40,7 @@ export default function CaseStudyCard({ item, viewMode }: CaseStudyCardProps) {
           <Link
             href={`/case-study/${item.slug}`}
             className="inline-flex items-center gap-2 text-xs font-bold text-[#111111] uppercase tracking-wider hover:text-[#cda872] transition-colors"
-          >
-            Read More
-            <ArrowRight size={14} className="text-[#cda872]" />
+          >{lawseraData.ui.buttons.readMore}<ArrowRight size={14} className="text-[#cda872]" />
           </Link>
         </div>
       </div>
@@ -76,9 +75,7 @@ export default function CaseStudyCard({ item, viewMode }: CaseStudyCardProps) {
         <Link
           href={`/case-study/${item.slug}`}
           className="inline-flex items-center gap-2 text-xs font-bold text-[#111111] uppercase tracking-wider hover:text-[#cda872] transition-colors mt-auto"
-        >
-          Read More
-          <ArrowRight size={14} className="text-[#cda872]" />
+        >{lawseraData.ui.buttons.readMore}<ArrowRight size={14} className="text-[#cda872]" />
         </Link>
       </div>
     </div>

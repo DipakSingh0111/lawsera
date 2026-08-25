@@ -15,6 +15,7 @@ const nextConfig: NextConfig = {
         protocol: "https",
         hostname: "f.hubspotusercontent20.net",
       },
+     
     ],
   },
 };

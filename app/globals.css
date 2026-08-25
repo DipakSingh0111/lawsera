@@ -5,6 +5,24 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-serif: var(--font-lawsera-serif), ui-serif, Georgia, "Times New Roman",
+    serif;
+
+  /* Theme from section-header reference */
+  --color-brand: #0e1716;
+  --color-brand-deep: #0d3b38;
+  --color-gold: #c5a059;
+  --color-gold-hover: #b08d45;
+  --color-ink: #0e1716;
+  --color-muted: #6b7280;
+  --color-body: #4b5563;
+  --color-cream: #f7f5f2;
+  --color-surface: #f1f5f5;
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #0e1716;
 }
 
 html {
@@ -14,8 +32,69 @@ html {
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
   overscroll-behavior: none;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─────────────────────────────────────────────
+   Lawsera typography (screenshot theme)
+   Tagline → Title → Icon divider → Description
+   ───────────────────────────────────────────── */
+
+@layer components {
+  .ls-tagline {
+    @apply text-[13px] font-bold tracking-[0.25em] text-gold uppercase font-sans leading-none;
+  }
+
+  .ls-title {
+    @apply text-3xl sm:text-4xl lg:text-[44px] font-serif font-bold text-ink leading-[1.2] tracking-tight;
+  }
+
+  .ls-title-lg {
+    @apply text-4xl sm:text-5xl lg:text-[56px] font-serif font-bold text-ink leading-[1.15] tracking-tight;
+  }
+
+  .ls-title-md {
+    @apply text-2xl sm:text-3xl font-serif font-bold text-ink leading-snug;
+  }
+
+  .ls-card-title {
+    @apply text-xl sm:text-2xl font-serif font-bold text-ink leading-snug;
+  }
+
+  .ls-card-title-sm {
+    @apply text-base sm:text-lg font-serif font-bold text-ink leading-snug;
+  }
+
+  /* Gold emphasis word inside titles (e.g. "Legal") */
+  .ls-title-highlight {
+    @apply text-gold not-italic font-bold;
+  }
+
+  .ls-desc {
+    @apply text-base text-body font-normal leading-[1.7] font-sans;
+  }
+
+  .ls-desc-sm {
+    @apply text-sm text-muted font-normal leading-relaxed font-sans;
+  }
+
+  .ls-title-on-dark {
+    @apply text-3xl sm:text-4xl lg:text-[44px] font-serif font-bold text-white leading-tight tracking-tight;
+  }
+
+  .ls-desc-on-dark {
+    @apply text-base text-white/80 font-normal leading-[1.7] font-sans;
+  }
+
+  /* Tagline ornament: line + diamond */
+  .ls-ornament-line {
+    @apply h-px w-10 sm:w-14 bg-gold;
+  }
+
+  .ls-ornament-diamond {
+    @apply w-1.5 h-1.5 bg-gold rotate-45 shrink-0;
+  }
 }

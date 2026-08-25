@@ -21,7 +21,7 @@ export default function CallToAction() {
           <div className="lg:col-span-5 space-y-6">
             <div className="flex items-center gap-3">
               <span className="w-8 h-[2px] bg-[#0a2f2c]" />
-              <span className="text-xs font-bold tracking-[0.2em] text-[#0a2f2c] uppercase">
+              <span className="ls-tagline text-ink">
                 {callToAction.tagline}
               </span>
             </div>

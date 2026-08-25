@@ -40,10 +40,7 @@ export default function Process() {
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
           <div className="inline-flex flex-col items-center mb-5">
-            <span
-              className="font-serif text-lg sm:text-xl tracking-wide"
-              style={{ color: GOLD }}
-            >
+            <span className="ls-tagline">
               {processData.tagline}
             </span>
             {/* Gold underline with centered dot */}

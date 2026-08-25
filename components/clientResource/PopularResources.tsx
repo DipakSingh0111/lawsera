@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import lawseraData from "@/data/lawsera.json";
 import { ArrowRight } from "lucide-react";
 import { clientResource, getIcon } from "@/data";
 
@@ -33,9 +34,7 @@ export default function PopularResources() {
             <Link
               href="#"
               className="inline-flex items-center gap-2 text-[#d87d2b] text-[13px] font-bold hover:text-[#b86b24] transition-colors"
-            >
-              Read More
-              <ArrowRight size={16} />
+            >{lawseraData.ui.buttons.readMore}<ArrowRight size={16} />
             </Link>
           </div>
         );

@@ -15,7 +15,7 @@ export default function OfficesContent() {
           
           {/* Subtitle */}
           <div className="flex flex-col items-center mb-4">
-            <div className="text-[#cda872] uppercase tracking-[0.2em] text-xs font-bold mb-2">
+            <div className="ls-tagline mb-2">
               {offices.tagline}
             </div>
             {/* Diamond Divider */}

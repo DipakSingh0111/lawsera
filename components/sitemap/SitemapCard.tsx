@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import lawseraData from "@/data/lawsera.json";
 import { ArrowRight } from "lucide-react";
 import { SitemapCategory } from "@/data";
 import { getIcon } from "@/data";
@@ -49,9 +50,7 @@ export default function SitemapCard({ category }: SitemapCardProps) {
         <Link
           href="#"
           className="inline-flex items-center gap-2 text-[#d87d2b] text-[13px] font-bold hover:text-[#b86b24] transition-colors group"
-        >
-          View All Pages
-          <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
+        >{lawseraData.ui.buttons.viewAllPages}<ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
         </Link>
       </div>
 

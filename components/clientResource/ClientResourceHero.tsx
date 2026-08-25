@@ -18,7 +18,7 @@ export default function ClientResourceHero() {
             {/* Tagline */}
             <div className="flex items-center gap-4 mb-6">
               <div className="w-10 h-[1px] bg-[#cda872]"></div>
-              <div className="flex items-center gap-2 text-[#cda872] uppercase tracking-[0.2em] text-xs font-bold">
+              <div className="flex items-center gap-2 ls-tagline">
                 {ScaleIcon && <ScaleIcon size={16} />}
                 {clientResource.tagline}
               </div>

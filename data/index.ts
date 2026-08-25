@@ -59,6 +59,64 @@ export type SocialData = {
   links: SocialLink[];
 };
 
+/* ---------- UI Config ---------- */
+
+export type UIButtons = {
+  readMore: string;
+  viewAll: string;
+  viewDetails: string;
+  getInTouch: string;
+  submit: string;
+  register: string;
+  bookConsultation: string;
+  learnMore: string;
+  viewDirections: string;
+  viewAllPages: string;
+  applyNow: string;
+  sendMessage: string;
+  requestConsultation: string;
+};
+
+export type UIForms = {
+  fullName: string;
+  emailAddress: string;
+  phoneNumber: string;
+  practiceArea: string;
+  selectPracticeArea: string;
+  preferredDate: string;
+  preferredTime: string;
+  selectTime: string;
+  briefDescription: string;
+  iAgreeTo: string;
+  privacyPolicy: string;
+  allowInfoUse: string;
+  numberOfSeats: string;
+  yourInfoSafe: string;
+  yourInfoSafeMessage: string;
+};
+
+export type UIContactWidget = {
+  needHelp: string;
+  needHelpDesc: string;
+  callUs: string;
+  mailUs: string;
+  emailUs: string;
+  officeAddress: string;
+  weReplyWithin: string;
+};
+
+export type UIFooterLinks = {
+  termsConditions: string;
+  privacyPolicy: string;
+};
+
+export type UIConfig = {
+  buttons: UIButtons;
+  forms: UIForms;
+  contactWidget: UIContactWidget;
+  footerLinks: UIFooterLinks;
+};
+
 /* ---------- Hero ---------- */
 
 export type HeroSlide = {
@@ -213,6 +271,9 @@ export type TeamMember = {
 export type TeamData = {
   tagline: string;
   title: string;
+  titleBefore?: string;
+  titleHighlight?: string;
+  titleAfter?: string;
   description: string;
   cta: CtaLink;
   detailBannerTitle: string;
@@ -277,6 +338,8 @@ export type BlogPost = {
   description: string;
   image: string;
   slug: string;
+  author?: string;
+  details?: BlogDetails;
 };
 
 export type BlogData = {
@@ -290,6 +353,22 @@ export type BlogData = {
 
 /* ---------- Publications ---------- */
 
+export type PublicationSection = {
+  heading: string;
+  content?: string;
+  listItems?: {
+    title: string;
+    description: string;
+  }[];
+};
+
+export type PublicationDetails = {
+  subCategory: string;
+  pdfSize: string;
+  subtitle: string;
+  sections: PublicationSection[];
+};
+
 export type PublicationItem = {
   id: number;
   category: string;
@@ -298,11 +377,13 @@ export type PublicationItem = {
   description: string;
   image: string;
   slug: string;
+  details?: PublicationDetails;
 };
 
 export type PublicationsData = {
   bannerTitle: string;
   items: PublicationItem[];
+  labels?: Record<string, string>;
 };
 
 /* ---------- Awards & Recognition ---------- */
@@ -356,6 +437,28 @@ export type AwardsRecognitionData = {
   };
 };
 
+export type BlogDetails = {
+  paragraphs1: string[];
+  quote: {
+    text: string;
+    author: string;
+  };
+  paragraphs2: string[];
+  commentsCount: string;
+};
+
+export type LegalUpdateDetails = {
+  introParagraph: string;
+  sections: {
+    title: string;
+    paragraphs?: string[];
+    listItems?: {
+      bold: string;
+      text: string;
+    }[];
+  }[];
+};
+
 export type LegalUpdateItem = {
   id: number;
   category: string;
@@ -366,6 +469,8 @@ export type LegalUpdateItem = {
   description: string;
   image: string;
   slug: string;
+  details?: BlogDetails;
+  legalDetails?: LegalUpdateDetails;
 };
 
 export type LegalPopularPost = {
@@ -389,6 +494,22 @@ export type LegalUpdateData = {
 
 /* ---------- Case Studies ---------- */
 
+export type CaseStudyDetails = {
+  overview: {
+    title: string;
+    description: string;
+  };
+  approach: {
+    title: string;
+    description: string;
+    items: string[];
+  };
+  result: {
+    title: string;
+    paragraphs: string[];
+  };
+};
+
 export type CaseStudyItem = {
   id: number;
   category: string;
@@ -396,6 +517,7 @@ export type CaseStudyItem = {
   description: string;
   image: string;
   slug: string;
+  details?: CaseStudyDetails;
 };
 
 export type CaseStudiesData = {
@@ -403,6 +525,35 @@ export type CaseStudiesData = {
 };
 
 /* ---------- Events ---------- */
+
+export type EventFeature = {
+  icon: string;
+  title: string;
+  subtitle: string;
+};
+
+export type EventSpeaker = {
+  image: string;
+  name: string;
+  title: string;
+  description: string;
+};
+
+export type EventAgendaItem = {
+  time: string;
+  title: string;
+  description: string;
+};
+
+export type EventDetails = {
+  dayStr: string;
+  timeStr: string;
+  locationDetails: string;
+  about: string;
+  features: EventFeature[];
+  speakers: EventSpeaker[];
+  agenda: EventAgendaItem[];
+};
 
 export type EventItem = {
   id: number;
@@ -416,6 +567,7 @@ export type EventItem = {
   description: string;
   image: string;
   slug: string;
+  details?: EventDetails;
 };
 
 export type UpcomingEvent = {
@@ -431,19 +583,34 @@ export type EventsData = {
   categories: string[];
   items: EventItem[];
   upcomingEvents: UpcomingEvent[];
+  labels?: Record<string, string>;
 };
 
 /* ---------- Careers ---------- */
 
 export type JobItem = {
   id: number;
+  slug: string;
   title: string;
+  badge: string;
   icon: string;
   department: string;
   experience: string;
   location: string;
   type: string;
   description: string;
+  summary: string;
+  jobDescription: string;
+  responsibilities: string[];
+  qualifications: string[];
+  offers: string[];
+};
+
+export type CareerApplicationForm = {
+  title: string;
+  locations: string[];
+  experienceOptions: string[];
+  submitLabel: string;
 };
 
 export type CareerCTA = {
@@ -466,6 +633,7 @@ export type CareersData = {
   titleLine2: string;
   description: string;
   jobs: JobItem[];
+  applicationForm: CareerApplicationForm;
   cta: CareerCTA;
   features: CareerFeature[];
 };
@@ -682,13 +850,14 @@ export type PagesData = {
 /* ---------- Root ---------- */
 
 export type LawseraData = {
+  ui: UIConfig;
   navbar: NavbarData;
-  contact: ContactData;
+  contact: ContactData & { labels?: Record<string, string> };
   social: SocialData;
   hero: HeroData;
   aboutUs: AboutUsData;
-  services: ServicesData;
-  team: TeamData;
+  services: ServicesData & { labels?: Record<string, string> };
+  team: TeamData & { labels?: Record<string, string> };
   testimonials: TestimonialsData;
   process: ProcessData;
   blog: BlogData;
@@ -711,6 +880,9 @@ export type LawseraData = {
   terms: TermsData;
   sitemap: SitemapData;
   industries: IndustriesData;
+  news: {
+    labels: Record<string, string>;
+  };
 };
 
 /** Typed site content from `lawsera.json` */
@@ -752,6 +924,14 @@ export function getTeamMemberBySlug(slug: string): TeamMember | undefined {
 
 export function getAllTeamSlugs(): string[] {
   return team.members.map((member) => member.slug);
+}
+
+export function getJobBySlug(slug: string): JobItem | undefined {
+  return careers.jobs.find((job) => job.slug === slug);
+}
+
+export function getAllJobSlugs(): string[] {
+  return careers.jobs.map((job) => job.slug);
 }
 
 export default site;

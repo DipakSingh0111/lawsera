@@ -1,6 +1,7 @@
 "use client";
 
 import { Landmark } from "lucide-react";
+import lawseraData from "@/data/lawsera.json";
 
 export default function MapSection() {
   return (
@@ -8,9 +9,7 @@ export default function MapSection() {
       {/* Left Text */}
       <div className="lg:col-span-4">
         <div className="flex flex-col gap-1.5 mb-2">
-          <span className="text-[11px] font-bold tracking-[0.2em] text-[#0f2a24] uppercase">
-            VISIT OUR OFFICE
-          </span>
+          <span className="ls-tagline text-ink">{lawseraData.contact.labels?.visitOurOffice}</span>
           <div className="flex items-center w-20">
             <span className="flex-1 h-[1.5px] bg-[#0f2a24]"></span>
             <div className="w-1.5 h-1.5 mx-1 bg-[#0f2a24] rotate-45"></div>
@@ -18,9 +17,8 @@ export default function MapSection() {
           </div>
         </div>
 
-        <h3 className="text-3xl sm:text-4xl font-serif font-bold text-[#0f2a24]">
-          We'd Love to <br />
-          <span className="text-[#c59a63] italic font-normal">Meet You</span>
+        <h3 className="text-3xl sm:text-4xl font-serif font-bold text-[#0f2a24]">{lawseraData.contact.labels?.weLoveTo}<br />
+          <span className="text-[#c59a63] italic font-normal">{lawseraData.contact.labels?.meetYou}</span>
         </h3>
 
         <p className="text-gray-500 text-xs sm:text-base font-light leading-relaxed mt-3 max-w-sm">

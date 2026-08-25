@@ -1,17 +1,18 @@
 import Image from "next/image";
+import lawseraData from "@/data/lawsera.json";
 import type { ReactNode } from "react";
 import { MapPin, Phone, Mail } from "lucide-react";
 import {
-  FaTwitter,
+  FaXTwitter,
   FaFacebookF,
   FaLinkedinIn,
   FaInstagram,
-} from "react-icons/fa";
+} from "react-icons/fa6";
 import type { TeamMember } from "@/data";
 import { getIcon } from "@/data";
 
 const socialIconMap = {
-  twitter: FaTwitter,
+  twitter: FaXTwitter,
   facebook: FaFacebookF,
   linkedin: FaLinkedinIn,
   instagram: FaInstagram,
@@ -128,9 +129,7 @@ export default function TeamDetailContent({ member }: TeamDetailContentProps) {
 
             {/* Practice Areas */}
             <div>
-              <h3 className="text-2xl sm:text-3xl font-serif font-bold text-[#111111]">
-                Practice Areas
-              </h3>
+              <h3 className="text-2xl sm:text-3xl font-serif font-bold text-[#111111]">{lawseraData.team.labels?.practiceAreas}</h3>
               <span className="mt-3 mb-6 block w-14 h-[2px] bg-[#cda872]" />
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-6">
                 {member.practiceAreas.map((area) => {

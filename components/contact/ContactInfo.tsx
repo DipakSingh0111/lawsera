@@ -1,6 +1,7 @@
 "use client";
 
 import { MapPin, Phone, Mail, Clock } from "lucide-react";
+import lawseraData from "@/data/lawsera.json";
 
 export default function ContactInfo() {
   return (
@@ -8,9 +9,7 @@ export default function ContactInfo() {
       {/* Title */}
       <div>
         <div className="flex flex-col gap-1.5 mb-2">
-          <span className="text-[11px] font-bold tracking-[0.2em] text-[#0f2a24] uppercase">
-            GET IN TOUCH
-          </span>
+          <span className="ls-tagline text-ink">{lawseraData.contact.labels?.getInTouch}</span>
           <div className="flex items-center w-16">
             <span className="flex-1 h-[1.5px] bg-[#0f2a24]"></span>
             <div className="w-1.5 h-1.5 mx-1 bg-[#0f2a24] rotate-45"></div>
@@ -18,9 +17,8 @@ export default function ContactInfo() {
           </div>
         </div>
 
-        <h2 className="text-4xl sm:text-5xl font-serif font-bold text-[#0f2a24] tracking-tight">
-          Let’s Discuss <br />
-          <span className="text-[#c59a63] italic font-normal">Your Case</span>
+        <h2 className="text-4xl sm:text-5xl font-serif font-bold text-[#0f2a24] tracking-tight">{lawseraData.contact.labels?.letsDiscuss}<br />
+          <span className="text-[#c59a63] italic font-normal">{lawseraData.contact.labels?.yourCase}</span>
         </h2>
 
         <p className="text-gray-500 text-xs sm:text-base font-light leading-relaxed mt-4 max-w-sm">
@@ -37,9 +35,7 @@ export default function ContactInfo() {
             <MapPin size={18} />
           </div>
           <div>
-            <h4 className="text-base font-serif font-bold text-[#111111]">
-              Our Office
-            </h4>
+            <h4 className="text-base font-serif font-bold text-[#111111]">{lawseraData.contact.labels?.ourOffice}</h4>
             <p className="text-xs text-gray-500 font-light mt-0.5">
               123 Justice Way, Suite 500 <br /> New York, NY 10001, USA
             </p>
@@ -52,9 +48,7 @@ export default function ContactInfo() {
             <Phone size={18} />
           </div>
           <div>
-            <h4 className="text-base font-serif font-bold text-[#111111]">
-              Call Us
-            </h4>
+            <h4 className="text-base font-serif font-bold text-[#111111]">{lawseraData.ui.contactWidget.callUs}</h4>
             <p className="text-xs text-gray-500 font-light mt-0.5">
               (123) 456-7890
             </p>
@@ -68,9 +62,7 @@ export default function ContactInfo() {
             <Mail size={18} />
           </div>
           <div>
-            <h4 className="text-base font-serif font-bold text-[#111111]">
-              Email Us
-            </h4>
+            <h4 className="text-base font-serif font-bold text-[#111111]">{lawseraData.ui.contactWidget.emailUs}</h4>
             <p className="text-xs text-gray-500 font-light mt-0.5">
               info@lawsera.com
             </p>
@@ -86,9 +78,7 @@ export default function ContactInfo() {
             <Clock size={18} />
           </div>
           <div>
-            <h4 className="text-base font-serif font-bold text-[#111111]">
-              Office Hours
-            </h4>
+            <h4 className="text-base font-serif font-bold text-[#111111]">{lawseraData.contact.labels?.officeHours}</h4>
             <p className="text-xs text-gray-500 font-light mt-0.5">
               Monday - Friday: 9:00 AM - 6:00 PM
             </p>

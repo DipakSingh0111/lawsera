@@ -4,7 +4,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import {
-  Scale,
   Mail,
   Phone,
   UserPlus,
@@ -14,6 +13,7 @@ import {
 } from "lucide-react";
 import { FaLinkedinIn } from "react-icons/fa";
 import { team, getIcon } from "@/data";
+import SectionHeader from "@/components/ui/SectionHeader";
 
 // Swiper React components & Modules
 import { Swiper, SwiperSlide } from "swiper/react";
@@ -26,7 +26,7 @@ import "swiper/css/navigation";
 
 export default function Team() {
   return (
-    <section className="relative w-full bg-[#fcfbf9] text-[#1a1a1a] py-12 lg:py-16 overflow-hidden font-sans select-none">
+    <section className="relative w-full bg-cream text-ink py-12 lg:py-16 overflow-hidden font-sans select-none">
       {/* Background Watermarks */}
       <div className="absolute left-[-5%] top-0 w-[350px] lg:w-[480px] h-[600px] opacity-[0.04] pointer-events-none z-0">
         <Image
@@ -53,48 +53,46 @@ export default function Team() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7, ease: "easeOut" }}
-          className="text-center max-w-3xl mx-auto mb-10 space-y-3"
+          className="mb-12 lg:mb-14"
         >
-          <div className="flex items-center justify-center gap-3">
-            <span className="w-15 h-[2px] bg-[#c5b08b]"></span>
-            <span className="text-base font-bold tracking-[0.25em] text-[#c5b08b] uppercase">
-              {team.tagline}
-            </span>
-            <span className="w-15 h-[2px] bg-[#c5b08b]"></span>
-          </div>
-
-          <h2 className="text-4xl sm:text-5xl lg:text-6xl font-serif font-bold text-[#1a1a1a] leading-tight">
-            {team.title}
-          </h2>
-
-          <div className="flex justify-center items-center py-1">
-            <Scale size={22} className="text-[#c5b08b]" strokeWidth={1.5} />
-          </div>
-
-          <p className="text-gray-500 text-base sm:text-base font-light leading-relaxed max-w-xl mx-auto">
-            {team.description}
-          </p>
+          <SectionHeader
+            tagline={team.tagline}
+            titleBefore={team.titleBefore}
+            titleHighlight={team.titleHighlight}
+            titleAfter={team.titleAfter}
+            align="center"
+            size="lg"
+            className="!max-w-full"
+          >
+            <div className="relative w-full flex flex-col lg:flex-row items-center justify-center mt-6">
+              {/* Centered Description */}
+              <p className="text-gray-500 text-center max-w-2xl leading-relaxed text-[15px]">
+                {team.description}
+              </p>
+              
+              {/* Arrow Controls on the right */}
+              <div className="flex items-center gap-3 mt-6 lg:mt-0 lg:absolute lg:right-0">
+                <button
+                  id="team-prev"
+                  aria-label="Previous Slide"
+                  className="w-10 h-10 rounded-full bg-white border border-gold/40 text-gold flex items-center justify-center shadow-sm hover:bg-gold hover:text-white transition-all duration-300"
+                >
+                  <ChevronLeft size={20} />
+                </button>
+                <button
+                  id="team-next"
+                  aria-label="Next Slide"
+                  className="w-10 h-10 rounded-full bg-white border border-gold/40 text-gold flex items-center justify-center shadow-sm hover:bg-gold hover:text-white transition-all duration-300"
+                >
+                  <ChevronRight size={20} />
+                </button>
+              </div>
+            </div>
+          </SectionHeader>
         </motion.div>
 
         {/* Swiper Container */}
         <div className="relative mb-8">
-          {/* Arrows Control Container (Cards ke bilkul upar right side me) */}
-          <div className="flex items-center justify-end gap-3 mb-6 pr-2">
-            <button
-              id="team-prev"
-              aria-label="Previous Slide"
-              className="w-10 h-10 rounded-full bg-white border border-[#c5b08b]/40 text-[#c5b08b] flex items-center justify-center shadow-sm hover:bg-[#c5b08b] hover:text-white transition-all duration-300"
-            >
-              <ChevronLeft size={20} />
-            </button>
-            <button
-              id="team-next"
-              aria-label="Next Slide"
-              className="w-10 h-10 rounded-full bg-white border border-[#c5b08b]/40 text-[#c5b08b] flex items-center justify-center shadow-sm hover:bg-[#c5b08b] hover:text-white transition-all duration-300"
-            >
-              <ChevronRight size={20} />
-            </button>
-          </div>
 
           <Swiper
             modules={[Autoplay, Pagination, Navigation]}
@@ -128,7 +126,7 @@ export default function Team() {
                   key={`${member.id}-${index}`}
                   className="!h-auto flex"
                 >
-                  <div className="w-full bg-white rounded-2xl border border-gray-100 shadow-[0_10px_30px_rgba(0,0,0,0.04)] overflow-hidden flex flex-col justify-between hover:shadow-[0_15px_40px_rgba(197,176,139,0.15)] transition-all duration-300">
+                  <div className="h-full w-full bg-white rounded-2xl border border-gray-100 shadow-[0_10px_30px_rgba(0,0,0,0.04)] overflow-hidden flex flex-col justify-between hover:shadow-[0_15px_40px_rgba(197,176,139,0.15)] transition-all duration-300">
                     {/* Image Container */}
                     <Link
                       href={`/team/${member.slug}`}
@@ -160,7 +158,7 @@ export default function Team() {
                           </Link>
                         </h3>
 
-                        <p className="text-xs font-bold tracking-[0.15em] text-[#c5b08b] uppercase mt-1 mb-3">
+                        <p className="ls-tagline mt-1 mb-3">
                           {member.role}
                         </p>
 

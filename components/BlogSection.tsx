@@ -33,7 +33,7 @@ export default function BlogSection() {
           <div className="flex items-center justify-center gap-3 mb-2">
             <span className="w-12 h-[2px] bg-[#c59a63]/40" />
             <Feather size={22} className="text-[#c59a63]" strokeWidth={1.5} />
-            <span className="text-[18px] font-bold tracking-[0.2em] text-[#c59a63] uppercase">
+            <span className="ls-tagline">
               {blog.tagline}
             </span>
             <span className="w-12 h-[2px] bg-[#c59a63]/40" />
@@ -111,7 +111,7 @@ export default function BlogSection() {
               {/* Read More Link */}
               <div className="px-6 pb-6 pt-0">
                 <Link
-                  href={`/blog/${post.slug}`}
+                  href={`/blogs/${post.slug}`}
                   className="inline-flex items-center gap-2 text-xs font-bold text-[#c59a63] uppercase tracking-wider hover:gap-3 transition-all"
                 >
                   <span>READ MORE</span>

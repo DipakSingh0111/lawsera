@@ -47,7 +47,7 @@ export default function HeroBanner() {
           <div className="lg:col-span-7 space-y-6">
             <div className="flex items-center gap-3">
               <span className="w-8 h-[2px] bg-[#cda872]" />
-              <span className="text-xs sm:text-base font-semibold tracking-[0.25em] text-[#cda872] uppercase">
+              <span className="ls-tagline">
                 {slide.tagline}
               </span>
             </div>

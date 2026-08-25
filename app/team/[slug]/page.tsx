@@ -3,7 +3,7 @@ import PageBanner, {
   type BreadcrumbItem,
 } from "@/components/common/PageBanner";
 import TeamDetailContent from "@/components/team/TeamDetailContent";
-import { team, getTeamMemberBySlug, getAllTeamSlugs } from "@/data";
+import { getTeamMemberBySlug, getAllTeamSlugs } from "@/data";
 
 type PageProps = {
   params: Promise<{ slug: string }>;

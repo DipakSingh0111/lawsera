@@ -6,39 +6,97 @@
       "href": "/"
     },
     "menuItems": [
-      { "label": "Home", "href": "/", "active": true },
-      { 
-        "label": "About Us", 
-        "href": "/about", 
+      {
+        "label": "Home",
+        "href": "/",
+        "active": true
+      },
+      {
+        "label": "About Us",
+        "href": "/about",
         "hasDropdown": true,
         "dropdownItems": [
-          { "label": "About", "href": "/about" },
-          { "label": "Our Approach", "href": "/our-approach" },
-          { "label": "Case Study", "href": "/case-study" },
-          { "label": "Our Team", "href": "/team" },
-          { "label": "Careers", "href": "/careers" },
-          { "label": "Awards & Recognition", "href": "/awards-recognition" },
-          {"label":"Partners", "href": "/partners"}
+          {
+            "label": "About",
+            "href": "/about"
+          },
+          {
+            "label": "Our Approach",
+            "href": "/our-approach"
+          },
+          {
+            "label": "Case Study",
+            "href": "/case-study"
+          },
+          {
+            "label": "Our Team",
+            "href": "/team"
+          },
+          {
+            "label": "Awards & Recognition",
+            "href": "/awards-recognition"
+          },
+          {
+            "label": "Partners",
+            "href": "/partners"
+          }
         ]
       },
-      { 
-        "label": "Services", 
-        "href": "/services", 
+      {
+        "label": "Services",
+        "href": "/services",
         "hasDropdown": true,
         "dropdownItems": [
-          { "label": "Faq's", "href": "/faqs" },
-          { "label": "Testimonials", "href": "/testimonials" },
-          { "label": "Office Locations", "href": "/offices" },
-          { "label": "Client Resource", "href": "/client-resource" },
-          { "label": "Industries", "href": "/industries" },
-          { "label": "Book Consultation", "href": "/book-consultation" },
-          { "label": "Publications", "href": "/publications" }
+          {
+            "label": "Faq's",
+            "href": "/faqs"
+          },
+          {
+            "label": "Testimonials",
+            "href": "/testimonials"
+          },
+          {
+            "label": "Office Locations",
+            "href": "/offices"
+          },
+          {
+            "label": "Client Resource",
+            "href": "/client-resource"
+          },
+          {
+            "label": "Industries",
+            "href": "/industries"
+          },
+          {
+            "label": "Book Consultation",
+            "href": "/book-consultation"
+          },
+          {
+            "label": "Publications",
+            "href": "/publications"
+          }
         ]
       },
-      { "label": "News & Media", "href": "/news" },
-      { "label": "Events", "href": "/events" },
-      { "label": "Blogs", "href": "/blogs" },
-      { "label": "Contact", "href": "/contact" }
+      {
+        "label": "News & Media",
+        "href": "/news"
+      },
+      {
+        "label": "Events",
+        "href": "/events"
+      },
+      {
+        "label": "Blogs",
+        "href": "/blogs"
+      },
+      {
+        "label": "Careers",
+        "href": "/careers"
+      },
+      {
+        "label": "Contact",
+        "href": "/contact"
+      }
     ],
     "cta": {
       "label": "FREE CONSULTATION",
@@ -50,19 +108,57 @@
     "phoneNumber": "+91 7346784879",
     "consultation": "Free Case Consultation",
     "availability": "Available 24/7",
-    "phones": ["(88) 574 7546 027", "(88) 574 7546 027"],
-    "emails": ["example@gmail.com", "example@gmail.com"],
-    "addressLines": ["4517 Washington Ave.", "Manchester, 95"],
+    "phones": [
+      "(88) 574 7546 027",
+      "(88) 574 7546 027"
+    ],
+    "emails": [
+      "example@gmail.com",
+      "example@gmail.com"
+    ],
+    "addressLines": [
+      "4517 Washington Ave.",
+      "Manchester, 95"
+    ],
     "ctaPhone": "(123) 456-7890",
-    "ctaPhoneHref": "tel:1234567890"
+    "ctaPhoneHref": "tel:1234567890",
+    "labels": {
+      "sendUsMessage": "Send Us a Message",
+      "getInTouch": "GET IN TOUCH",
+      "letsDiscuss": "Let’s Discuss",
+      "yourCase": "Your Case",
+      "fillOutForm": "Fill out the form, and our team will get back to you as soon as possible.",
+      "ourOffice": "Our Office",
+      "officeHours": "Office Hours",
+      "visitOurOffice": "VISIT OUR OFFICE",
+      "weLoveTo": "We'd Love to",
+      "meetYou": "Meet You",
+      "officeConvenientlyLocated": "Our office is conveniently located in the heart of the city. Stop by or schedule an appointment at your convenience."
+    }
   },
   "social": {
     "label": "FOLLOW US",
     "links": [
-      { "platform": "facebook", "url": "#", "icon": "facebook" },
-      { "platform": "twitter", "url": "#", "icon": "twitter" },
-      { "platform": "linkedin", "url": "#", "icon": "linkedin" },
-      { "platform": "behance", "url": "#", "icon": "behance" }
+      {
+        "platform": "facebook",
+        "url": "https://www.facebook.com/",
+        "icon": "facebook"
+      },
+      {
+        "platform": "twitter",
+        "url": "https://x.com/",
+        "icon": "twitter"
+      },
+      {
+        "platform": "linkedin",
+        "url": "https://www.linkedin.com/",
+        "icon": "linkedin"
+      },
+      {
+        "platform": "behance",
+        "url": "https://www.behance.net/",
+        "icon": "behance"
+      }
     ]
   },
   "hero": {
@@ -77,10 +173,16 @@
         "titleGold2": "Solutions.",
         "description": "We provide practical, result-driven legal solutions tailored to your unique needs and challenges.",
         "highlightText": "Your rights. Our priority.",
-        "bgImage": "/images/about_01.jpg",
-        "sideImage": "/images/banner.jpg",
-        "ctaPrimary": { "label": "FREE CONSULTATION", "href": "/contact" },
-        "ctaSecondary": { "label": "EXPLORE SERVICES", "href": "/services" }
+        "bgImage": "/images/Banner_01.jpg",
+        "sideImage": "/images/Banner_01.jpg",
+        "ctaPrimary": {
+          "label": "FREE CONSULTATION",
+          "href": "/contact"
+        },
+        "ctaSecondary": {
+          "label": "EXPLORE SERVICES",
+          "href": "/services"
+        }
       },
       {
         "id": 2,
@@ -92,10 +194,16 @@
         "titleGold2": "Results.",
         "description": "Navigating complex legal matters with integrity, compassion, and unmatched professional skill.",
         "highlightText": "Justice served. Excellence delivered.",
-        "bgImage": "/images/about_01.jpg",
-        "sideImage": "/images/banner.jpg",
-        "ctaPrimary": { "label": "FREE CONSULTATION", "href": "/contact" },
-        "ctaSecondary": { "label": "EXPLORE SERVICES", "href": "/services" }
+        "bgImage": "/images/Banner_02.jpg",
+        "sideImage": "/images/Banner_02.jpg",
+        "ctaPrimary": {
+          "label": "FREE CONSULTATION",
+          "href": "/contact"
+        },
+        "ctaSecondary": {
+          "label": "EXPLORE SERVICES",
+          "href": "/services"
+        }
       },
       {
         "id": 3,
@@ -107,10 +215,16 @@
         "titleGold2": "Future.",
         "description": "Comprehensive corporate and personal legal representation designed to shield your interests.",
         "highlightText": "Always by your side.",
-        "bgImage": "/images/about_01.jpg",
-        "sideImage": "/images/banner.jpg",
-        "ctaPrimary": { "label": "FREE CONSULTATION", "href": "/contact" },
-        "ctaSecondary": { "label": "EXPLORE SERVICES", "href": "/services" }
+        "bgImage": "/images/Banner_03.jpg",
+        "sideImage": "/images/Banner_03.jpg",
+        "ctaPrimary": {
+          "label": "FREE CONSULTATION",
+          "href": "/contact"
+        },
+        "ctaSecondary": {
+          "label": "EXPLORE SERVICES",
+          "href": "/services"
+        }
       }
     ]
   },
@@ -119,11 +233,11 @@
     "titleLine1": "Judges That Fights",
     "titleLine2": "For Your",
     "titleHighlight": "Freedom",
-    "description": "Unlock your brand's full potential with our all-encompassing solutions, crafted to elevate visibility, drive growth, and bolster your market position. Our strategies go beyond boosting brand",
-    "mainImage": "/images/about-lawyers.jpg",
-    "mainImageAlt": "Judges and Lawyers",
-    "secondaryImage": "/images/about-scales.jpg",
-    "secondaryImageAlt": "Legal Scales Close Up",
+    "description": "We are a dedicated legal team focused on protecting your rights with integrity, strategy, and clear communication. From investigation through resolution, we stand with you at every step.",
+    "mainImage": "/images/law_img_01.jpg",
+    "mainImageAlt": "Legal scales, gavel and law books",
+    "secondaryImage": "/images/law_img_02.jpg",
+    "secondaryImageAlt": "Law library desk with legal books",
     "badge": {
       "value": "4356+",
       "label": "Satisfied Client"
@@ -168,9 +282,9 @@
         "icon": "faGavel",
         "link": "/services/criminal-law",
         "slug": "criminal-law",
-        "bgImage": "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?q=80&w=800&auto=format&fit=crop",
+        "bgImage": "/images/law_img_03.jpg",
         "details": {
-          "mainImage": "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?q=80&w=1200&auto=format&fit=crop",
+          "mainImage": "/images/law_img_04.jpg",
           "paragraphs": [
             "Criminal law is a complex area of law that governs the prosecution of crimes. It encompasses a wide range of legal issues, including investigations, evidence analysis, bail applications, and courtroom defense. Individuals must be aware of the legal requirements and procedures that apply to their specific case to ensure they are protected under all applicable laws.",
             "Understanding the legal requirements and regulations that apply to your situation is essential for ensuring your freedom and protecting your interests. Consulting with an experienced criminal attorney can provide you with the guidance and expertise you need to navigate the complexities of criminal law."
@@ -197,9 +311,9 @@
         "icon": "faBriefcase",
         "link": "/services/corporate-law",
         "slug": "corporate-law",
-        "bgImage": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=800&auto=format&fit=crop",
+        "bgImage": "/images/law_img_05.jpg",
         "details": {
-          "mainImage": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=1200&auto=format&fit=crop",
+          "mainImage": "/images/law_img_06.jpg",
           "paragraphs": [
             "Corporate law is a complex area of law that governs the formation, organization, and operation of corporations. It encompasses a wide range of legal issues, including business formation, governance, financing, mergers and acquisitions, corporate compliance, intellectual property, contracts, and litigation. Businesses must be aware of the legal requirements and regulations that apply to their specific industry and ensure that they are in compliance with all applicable laws.",
             "Understanding the legal requirements and regulations that apply to your corporation is essential for ensuring its success and protecting your interests. Consulting with a corporate attorney can provide you with the guidance and expertise you need to navigate the complexities of corporate law. economic impacts of its activities. Many corporations are increasingly focused on CSR as a way to build."
@@ -226,9 +340,9 @@
         "icon": "faUsers",
         "link": "/services/family-law",
         "slug": "family-law",
-        "bgImage": "https://images.unsplash.com/photo-1511895426328-dc8714191300?q=80&w=800&auto=format&fit=crop",
+        "bgImage": "/images/law_img_07.jpg",
         "details": {
-          "mainImage": "https://images.unsplash.com/photo-1511895426328-dc8714191300?q=80&w=1200&auto=format&fit=crop",
+          "mainImage": "/images/law_img_08.jpg",
           "paragraphs": [
             "Family law is an emotionally driven and sensitive area of practice that addresses familial relationships and domestic matters. It covers divorce, child custody, alimony, child support, adoption, and domestic violence issues.",
             "Navigating these challenges requires not only legal knowledge but also compassion and empathy. A qualified family law attorney ensures that your rights are upheld and works toward achieving a fair and amicable resolution."
@@ -255,9 +369,9 @@
         "icon": "faHome",
         "link": "/services/real-estate-law",
         "slug": "real-estate-law",
-        "bgImage": "https://images.unsplash.com/photo-1560518883-ce09059eeffa?q=80&w=800&auto=format&fit=crop",
+        "bgImage": "/images/law_img_09.jpg",
         "details": {
-          "mainImage": "https://images.unsplash.com/photo-1560518883-ce09059eeffa?q=80&w=1200&auto=format&fit=crop",
+          "mainImage": "/images/law_img_10.jpg",
           "paragraphs": [
             "Real estate law involves regulations governing the buying, selling, and use of land and buildings. This legal domain covers commercial and residential transactions, zoning laws, property taxes, and lease negotiations.",
             "Whether you are purchasing your first home or managing a large commercial property portfolio, having a real estate attorney ensures that contracts are sound, titles are clear, and investments are secure."
@@ -284,9 +398,9 @@
         "icon": "faUserInjured",
         "link": "/services/personal-injury-law",
         "slug": "personal-injury-law",
-        "bgImage": "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?q=80&w=800&auto=format&fit=crop",
+        "bgImage": "/images/law_img_11.jpg",
         "details": {
-          "mainImage": "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?q=80&w=1200&auto=format&fit=crop",
+          "mainImage": "/images/law_img_12.jpg",
           "paragraphs": [
             "Personal injury law allows an injured person to go to civil court and get a legal remedy (damages) for all losses stemming from an accident or other incident.",
             "If you've been injured due to someone else's negligence, you need an attorney who will aggressively fight for your right to compensation for medical bills, lost wages, and pain and suffering."
@@ -313,9 +427,9 @@
         "icon": "faHeartbeat",
         "link": "/services/health-care-policy",
         "slug": "health-care-policy",
-        "bgImage": "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?q=80&w=800&auto=format&fit=crop",
+        "bgImage": "/images/law_img_13.jpg",
         "details": {
-          "mainImage": "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?q=80&w=1200&auto=format&fit=crop",
+          "mainImage": "/images/law_img_14.jpg",
           "paragraphs": [
             "Healthcare law is a vast and complex field that governs the operations of hospitals, medical professionals, insurance providers, and patients' rights.",
             "Our legal team provides counsel on regulatory compliance, risk management, medical malpractice defense, and policy formulation to healthcare entities across the nation."
@@ -335,13 +449,22 @@
           }
         }
       }
-    ]
+    ],
+    "labels": {
+      "needLegalAssistance": "Need Legal Assistance?"
+    }
   },
   "team": {
-    "tagline": "OUR EXPERTS",
-    "title": "Meet Our Professional Attorneys",
-    "description": "Our experienced legal team is dedicated to protecting your rights and delivering results.",
-    "cta": { "label": "VIEW ALL TEAM", "href": "/team" },
+    "tagline": "OUR TEAM",
+    "titleBefore": "Meet Our",
+    "titleHighlight": "Legal",
+    "titleAfter": "Experts",
+    "title": "Meet Our Legal Experts",
+    "description": "Our team of experienced lawyers is committed to providing exceptional legal solutions with integrity, dedication, and a client-first approach.",
+    "cta": {
+      "label": "VIEW ALL TEAM",
+      "href": "/team"
+    },
     "detailBannerTitle": "Team Detail",
     "members": [
       {
@@ -351,16 +474,32 @@
         "role": "Business Lawyer",
         "description": "Experienced business lawyer specializing in corporate transactions, commercial contracts, and strategic legal counsel for growing companies.",
         "icon": "briefcase",
-        "image": "https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=900&auto=format&fit=crop",
-        "linkedin": "https://linkedin.com",
+        "image": "/images/team_01.avif",
+        "linkedin": "https://www.linkedin.com/",
         "email": "mailto:michael.mitc@example.com",
         "phone": "tel:+12085550112",
         "summary": "Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem.",
         "social": [
-          { "platform": "twitter", "url": "#", "icon": "twitter" },
-          { "platform": "facebook", "url": "#", "icon": "facebook" },
-          { "platform": "linkedin", "url": "https://linkedin.com", "icon": "linkedin" },
-          { "platform": "instagram", "url": "#", "icon": "instagram" }
+          {
+            "platform": "twitter",
+            "url": "https://x.com/",
+            "icon": "twitter"
+          },
+          {
+            "platform": "facebook",
+            "url": "https://www.facebook.com/",
+            "icon": "facebook"
+          },
+          {
+            "platform": "linkedin",
+            "url": "https://www.linkedin.com/",
+            "icon": "linkedin"
+          },
+          {
+            "platform": "instagram",
+            "url": "https://www.instagram.com/",
+            "icon": "instagram"
+          }
         ],
         "contactInfo": {
           "address": "4140 Parker Rd. Allentown, New Mexico 31134",
@@ -372,12 +511,30 @@
           "Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt. Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet."
         ],
         "practiceAreas": [
-          { "title": "Family Law", "icon": "faUsers" },
-          { "title": "Industrial Law", "icon": "briefcase" },
-          { "title": "Business Law", "icon": "landmark" },
-          { "title": "Real Estate Law", "icon": "faHome" },
-          { "title": "Insurance Defence", "icon": "shield" },
-          { "title": "Employment Law", "icon": "users" }
+          {
+            "title": "Family Law",
+            "icon": "faUsers"
+          },
+          {
+            "title": "Industrial Law",
+            "icon": "briefcase"
+          },
+          {
+            "title": "Business Law",
+            "icon": "landmark"
+          },
+          {
+            "title": "Real Estate Law",
+            "icon": "faHome"
+          },
+          {
+            "title": "Insurance Defence",
+            "icon": "shield"
+          },
+          {
+            "title": "Employment Law",
+            "icon": "users"
+          }
         ]
       },
       {
@@ -387,16 +544,32 @@
         "role": "Senior Advocate",
         "description": "Over 25 years of experience in criminal law and constitutional matters. Known for her strategic approach and courtroom expertise.",
         "icon": "scale",
-        "image": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=900&auto=format&fit=crop",
-        "linkedin": "#",
+        "image": "/images/team_02.avif",
+        "linkedin": "https://www.linkedin.com/",
         "email": "mailto:sumona@example.com",
         "phone": "tel:+1234567890",
         "summary": "A highly respected senior advocate with deep expertise in criminal defense and constitutional litigation, delivering strategic counsel in complex high-stakes matters.",
         "social": [
-          { "platform": "twitter", "url": "#", "icon": "twitter" },
-          { "platform": "facebook", "url": "#", "icon": "facebook" },
-          { "platform": "linkedin", "url": "#", "icon": "linkedin" },
-          { "platform": "instagram", "url": "#", "icon": "instagram" }
+          {
+            "platform": "twitter",
+            "url": "https://x.com/",
+            "icon": "twitter"
+          },
+          {
+            "platform": "facebook",
+            "url": "https://www.facebook.com/",
+            "icon": "facebook"
+          },
+          {
+            "platform": "linkedin",
+            "url": "https://www.linkedin.com/",
+            "icon": "linkedin"
+          },
+          {
+            "platform": "instagram",
+            "url": "https://www.instagram.com/",
+            "icon": "instagram"
+          }
         ],
         "contactInfo": {
           "address": "4517 Washington Ave. Manchester, Kentucky 39495",
@@ -408,12 +581,30 @@
           "She believes in clear communication, ethical advocacy, and building strategies that protect her clients' rights at every stage of the legal process."
         ],
         "practiceAreas": [
-          { "title": "Criminal Law", "icon": "gavel" },
-          { "title": "Constitutional Law", "icon": "scale" },
-          { "title": "Family Law", "icon": "faUsers" },
-          { "title": "Business Law", "icon": "landmark" },
-          { "title": "Insurance Defence", "icon": "shield" },
-          { "title": "Employment Law", "icon": "users" }
+          {
+            "title": "Criminal Law",
+            "icon": "gavel"
+          },
+          {
+            "title": "Constitutional Law",
+            "icon": "scale"
+          },
+          {
+            "title": "Family Law",
+            "icon": "faUsers"
+          },
+          {
+            "title": "Business Law",
+            "icon": "landmark"
+          },
+          {
+            "title": "Insurance Defence",
+            "icon": "shield"
+          },
+          {
+            "title": "Employment Law",
+            "icon": "users"
+          }
         ]
       },
       {
@@ -423,16 +614,32 @@
         "role": "Managing Partner",
         "description": "Specializes in corporate law, mergers & acquisitions, and legal advisory for businesses. Trusted by leading companies nationwide.",
         "icon": "landmark",
-        "image": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=900&auto=format&fit=crop",
-        "linkedin": "#",
+        "image": "/images/team_01.avif",
+        "linkedin": "https://www.linkedin.com/",
         "email": "mailto:sumon@example.com",
         "phone": "tel:+1234567891",
         "summary": "Managing Partner focused on corporate growth, M&A transactions, and commercial advisory for enterprises navigating complex regulatory landscapes.",
         "social": [
-          { "platform": "twitter", "url": "#", "icon": "twitter" },
-          { "platform": "facebook", "url": "#", "icon": "facebook" },
-          { "platform": "linkedin", "url": "#", "icon": "linkedin" },
-          { "platform": "instagram", "url": "#", "icon": "instagram" }
+          {
+            "platform": "twitter",
+            "url": "https://x.com/",
+            "icon": "twitter"
+          },
+          {
+            "platform": "facebook",
+            "url": "https://www.facebook.com/",
+            "icon": "facebook"
+          },
+          {
+            "platform": "linkedin",
+            "url": "https://www.linkedin.com/",
+            "icon": "linkedin"
+          },
+          {
+            "platform": "instagram",
+            "url": "https://www.instagram.com/",
+            "icon": "instagram"
+          }
         ],
         "contactInfo": {
           "address": "8502 Preston Rd. Inglewood, Maine 98380",
@@ -444,12 +651,30 @@
           "His practical, business-minded approach helps clients close deals efficiently while managing risk and protecting long-term commercial interests."
         ],
         "practiceAreas": [
-          { "title": "Business Law", "icon": "landmark" },
-          { "title": "Industrial Law", "icon": "briefcase" },
-          { "title": "Real Estate Law", "icon": "faHome" },
-          { "title": "Employment Law", "icon": "users" },
-          { "title": "Insurance Defence", "icon": "shield" },
-          { "title": "Family Law", "icon": "faUsers" }
+          {
+            "title": "Business Law",
+            "icon": "landmark"
+          },
+          {
+            "title": "Industrial Law",
+            "icon": "briefcase"
+          },
+          {
+            "title": "Real Estate Law",
+            "icon": "faHome"
+          },
+          {
+            "title": "Employment Law",
+            "icon": "users"
+          },
+          {
+            "title": "Insurance Defence",
+            "icon": "shield"
+          },
+          {
+            "title": "Family Law",
+            "icon": "faUsers"
+          }
         ]
       },
       {
@@ -459,16 +684,32 @@
         "role": "Associate Advocate",
         "description": "Expert in family law, divorce, and child custody cases. Passionate about helping families and protecting their rights.",
         "icon": "gavel",
-        "image": "https://images.unsplash.com/photo-1556157382-97eda2d62296?q=80&w=900&auto=format&fit=crop",
-        "linkedin": "#",
+        "image": "/images/team_02.avif",
+        "linkedin": "https://www.linkedin.com/",
         "email": "mailto:sarah@example.com",
         "phone": "tel:+1234567892",
         "summary": "Compassionate associate advocate specializing in family law matters, committed to guiding clients through sensitive personal and legal challenges.",
         "social": [
-          { "platform": "twitter", "url": "#", "icon": "twitter" },
-          { "platform": "facebook", "url": "#", "icon": "facebook" },
-          { "platform": "linkedin", "url": "#", "icon": "linkedin" },
-          { "platform": "instagram", "url": "#", "icon": "instagram" }
+          {
+            "platform": "twitter",
+            "url": "https://x.com/",
+            "icon": "twitter"
+          },
+          {
+            "platform": "facebook",
+            "url": "https://www.facebook.com/",
+            "icon": "facebook"
+          },
+          {
+            "platform": "linkedin",
+            "url": "https://www.linkedin.com/",
+            "icon": "linkedin"
+          },
+          {
+            "platform": "instagram",
+            "url": "https://www.instagram.com/",
+            "icon": "instagram"
+          }
         ],
         "contactInfo": {
           "address": "2464 Royal Ln. Mesa, New Jersey 45463",
@@ -480,12 +721,30 @@
           "Clients value her empathy, clarity, and steady guidance through emotionally difficult proceedings."
         ],
         "practiceAreas": [
-          { "title": "Family Law", "icon": "faUsers" },
-          { "title": "Employment Law", "icon": "users" },
-          { "title": "Real Estate Law", "icon": "faHome" },
-          { "title": "Business Law", "icon": "landmark" },
-          { "title": "Insurance Defence", "icon": "shield" },
-          { "title": "Industrial Law", "icon": "briefcase" }
+          {
+            "title": "Family Law",
+            "icon": "faUsers"
+          },
+          {
+            "title": "Employment Law",
+            "icon": "users"
+          },
+          {
+            "title": "Real Estate Law",
+            "icon": "faHome"
+          },
+          {
+            "title": "Business Law",
+            "icon": "landmark"
+          },
+          {
+            "title": "Insurance Defence",
+            "icon": "shield"
+          },
+          {
+            "title": "Industrial Law",
+            "icon": "briefcase"
+          }
         ]
       },
       {
@@ -495,16 +754,32 @@
         "role": "Litigation Counsel",
         "description": "Seasoned litigator with a strong track record in commercial disputes, arbitration, and appellate advocacy.",
         "icon": "scale",
-        "image": "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=900&auto=format&fit=crop",
-        "linkedin": "#",
+        "image": "/images/team_01.avif",
+        "linkedin": "https://www.linkedin.com/",
         "email": "mailto:james@example.com",
         "phone": "tel:+1234567893",
         "summary": "Litigation counsel known for persuasive advocacy, thorough case preparation, and results-driven strategies in complex commercial disputes.",
         "social": [
-          { "platform": "twitter", "url": "#", "icon": "twitter" },
-          { "platform": "facebook", "url": "#", "icon": "facebook" },
-          { "platform": "linkedin", "url": "#", "icon": "linkedin" },
-          { "platform": "instagram", "url": "#", "icon": "instagram" }
+          {
+            "platform": "twitter",
+            "url": "https://x.com/",
+            "icon": "twitter"
+          },
+          {
+            "platform": "facebook",
+            "url": "https://www.facebook.com/",
+            "icon": "facebook"
+          },
+          {
+            "platform": "linkedin",
+            "url": "https://www.linkedin.com/",
+            "icon": "linkedin"
+          },
+          {
+            "platform": "instagram",
+            "url": "https://www.instagram.com/",
+            "icon": "instagram"
+          }
         ],
         "contactInfo": {
           "address": "2715 Ash Dr. San Jose, South Dakota 83475",
@@ -516,12 +791,30 @@
           "He combines sharp analysis with courtroom confidence to pursue favorable outcomes while keeping clients informed at every step."
         ],
         "practiceAreas": [
-          { "title": "Business Law", "icon": "landmark" },
-          { "title": "Industrial Law", "icon": "briefcase" },
-          { "title": "Insurance Defence", "icon": "shield" },
-          { "title": "Employment Law", "icon": "users" },
-          { "title": "Real Estate Law", "icon": "faHome" },
-          { "title": "Family Law", "icon": "faUsers" }
+          {
+            "title": "Business Law",
+            "icon": "landmark"
+          },
+          {
+            "title": "Industrial Law",
+            "icon": "briefcase"
+          },
+          {
+            "title": "Insurance Defence",
+            "icon": "shield"
+          },
+          {
+            "title": "Employment Law",
+            "icon": "users"
+          },
+          {
+            "title": "Real Estate Law",
+            "icon": "faHome"
+          },
+          {
+            "title": "Family Law",
+            "icon": "faUsers"
+          }
         ]
       },
       {
@@ -531,16 +824,32 @@
         "role": "Corporate Counsel",
         "description": "Advises startups and enterprises on compliance, contracts, and employment matters with a practical business focus.",
         "icon": "briefcase",
-        "image": "https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=900&auto=format&fit=crop",
-        "linkedin": "#",
+        "image": "/images/team_02.avif",
+        "linkedin": "https://www.linkedin.com/",
         "email": "mailto:emily@example.com",
         "phone": "tel:+1234567894",
         "summary": "Corporate counsel helping businesses stay compliant and protected through clear contracts, employment guidance, and commercial advice.",
         "social": [
-          { "platform": "twitter", "url": "#", "icon": "twitter" },
-          { "platform": "facebook", "url": "#", "icon": "facebook" },
-          { "platform": "linkedin", "url": "#", "icon": "linkedin" },
-          { "platform": "instagram", "url": "#", "icon": "instagram" }
+          {
+            "platform": "twitter",
+            "url": "https://x.com/",
+            "icon": "twitter"
+          },
+          {
+            "platform": "facebook",
+            "url": "https://www.facebook.com/",
+            "icon": "facebook"
+          },
+          {
+            "platform": "linkedin",
+            "url": "https://www.linkedin.com/",
+            "icon": "linkedin"
+          },
+          {
+            "platform": "instagram",
+            "url": "https://www.instagram.com/",
+            "icon": "instagram"
+          }
         ],
         "contactInfo": {
           "address": "1901 Thornridge Cir. Shiloh, Hawaii 81063",
@@ -552,36 +861,80 @@
           "Her approachable style and commercial awareness make her a trusted advisor for growing organizations."
         ],
         "practiceAreas": [
-          { "title": "Employment Law", "icon": "users" },
-          { "title": "Business Law", "icon": "landmark" },
-          { "title": "Family Law", "icon": "faUsers" },
-          { "title": "Real Estate Law", "icon": "faHome" },
-          { "title": "Industrial Law", "icon": "briefcase" },
-          { "title": "Insurance Defence", "icon": "shield" }
+          {
+            "title": "Employment Law",
+            "icon": "users"
+          },
+          {
+            "title": "Business Law",
+            "icon": "landmark"
+          },
+          {
+            "title": "Family Law",
+            "icon": "faUsers"
+          },
+          {
+            "title": "Real Estate Law",
+            "icon": "faHome"
+          },
+          {
+            "title": "Industrial Law",
+            "icon": "briefcase"
+          },
+          {
+            "title": "Insurance Defence",
+            "icon": "shield"
+          }
         ]
       }
-    ]
+    ],
+    "labels": {
+      "practiceAreas": "Practice Areas"
+    }
   },
   "testimonials": {
     "funFactsTagline": "Fun Facts",
     "funFactsTitle": "Hundreds of Customers Trust in Our",
     "funFactsTitleHighlight": "Expert Attorneys",
-    "funFactsCta": { "label": "LEARN MORE", "href": "/about" },
+    "funFactsCta": {
+      "label": "LEARN MORE",
+      "href": "/about"
+    },
     "tagline": "CLIENT TESTIMONIALS",
     "title": "What Our Clients Say",
     "description": "Real stories from real clients who trusted us and achieved the justice they deserved.",
     "stats": [
-      { "id": 1, "count": "879+", "label": "Successful Case", "icon": "scale" },
-      { "id": 2, "count": "650+", "label": "Satisfied Clients", "icon": "users" },
-      { "id": 3, "count": "650+", "label": "Expert Attorneys", "icon": "briefcase" },
-      { "id": 4, "count": "89+", "label": "Award Winning", "icon": "trophy" }
+      {
+        "id": 1,
+        "count": "879+",
+        "label": "Successful Case",
+        "icon": "scale"
+      },
+      {
+        "id": 2,
+        "count": "650+",
+        "label": "Satisfied Clients",
+        "icon": "users"
+      },
+      {
+        "id": 3,
+        "count": "650+",
+        "label": "Expert Attorneys",
+        "icon": "briefcase"
+      },
+      {
+        "id": 4,
+        "count": "89+",
+        "label": "Award Winning",
+        "icon": "trophy"
+      }
     ],
     "items": [
       {
         "id": 1,
         "name": "Teresa Hamilton",
         "role": "UI/UX DESIGNER",
-        "image": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=300&auto=format&fit=crop",
+        "image": "/images/law_img_15.jpg",
         "rating": 5,
         "quote": "I had been facing challenges with family law for months until I discovered abc. They not only resolved my issues effectively but also guided me on how to avoid similar problems in the future. Their team is highly skilled, patient, and always prioritizes customer satisfaction. I truly appreciate their support okay this is right for it and would highly recommend them to others."
       },
@@ -589,7 +942,7 @@
         "id": 2,
         "name": "Monks Millar",
         "role": "UI/UX DESIGNER",
-        "image": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=300&auto=format&fit=crop",
+        "image": "/images/law_img_16.jpg",
         "rating": 5,
         "quote": "I was struggling with family law for months before I found abc. They not only provided me with the solution I needed, but they also educated me on how to prevent the issue from happening again. Their team is incredibly knowledgeable and patient, and they always go the extra mile to ensure customer satisfaction. I am so grateful for their help and would recommend them to anyone."
       },
@@ -597,7 +950,7 @@
         "id": 3,
         "name": "Robert Fox",
         "role": "BUSINESS OWNER",
-        "image": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=300&auto=format&fit=crop",
+        "image": "/images/law_img_17.jpg",
         "rating": 5,
         "quote": "Exceptional corporate legal advice! Their proactive strategy and deep industry understanding helped protect our business assets seamlessly during a complex acquisition. Highly reliable and professional."
       },
@@ -605,7 +958,7 @@
         "id": 4,
         "name": "Eleanor Pena",
         "role": "FINANCIAL ANALYST",
-        "image": "https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=300&auto=format&fit=crop",
+        "image": "/images/law_img_18.jpg",
         "rating": 5,
         "quote": "The legal counsel provided was top notch. Clear communication, straightforward options, and a prompt resolution. I felt completely supported throughout the entire legal process."
       },
@@ -613,7 +966,7 @@
         "id": 5,
         "name": "Teresa Hamilton",
         "role": "UI/UX DESIGNER",
-        "image": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=300&auto=format&fit=crop",
+        "image": "/images/law_img_19.jpg",
         "rating": 5,
         "quote": "I had been facing challenges with family law for months until I discovered abc. They not only resolved my issues effectively but also guided me on how to avoid similar problems in the future. Their team is highly skilled, patient, and always prioritizes customer satisfaction. I truly appreciate their support okay this is right for it and would highly recommend them to others."
       },
@@ -621,7 +974,7 @@
         "id": 6,
         "name": "Monks Millar",
         "role": "UI/UX DESIGNER",
-        "image": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=300&auto=format&fit=crop",
+        "image": "/images/law_img_20.jpg",
         "rating": 5,
         "quote": "I was struggling with family law for months before I found abc. They not only provided me with the solution I needed, but they also educated me on how to prevent the issue from happening again. Their team is incredibly knowledgeable and patient, and they always go the extra mile to ensure customer satisfaction. I am so grateful for their help and would recommend them to anyone."
       },
@@ -629,7 +982,7 @@
         "id": 7,
         "name": "Robert Fox",
         "role": "BUSINESS OWNER",
-        "image": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=300&auto=format&fit=crop",
+        "image": "/images/law_img_21.jpg",
         "rating": 5,
         "quote": "Exceptional corporate legal advice! Their proactive strategy and deep industry understanding helped protect our business assets seamlessly during a complex acquisition. Highly reliable and professional."
       },
@@ -637,7 +990,7 @@
         "id": 8,
         "name": "Eleanor Pena",
         "role": "FINANCIAL ANALYST",
-        "image": "https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=300&auto=format&fit=crop",
+        "image": "/images/law_img_22.jpg",
         "rating": 5,
         "quote": "The legal counsel provided was top notch. Clear communication, straightforward options, and a prompt resolution. I felt completely supported throughout the entire legal process."
       }
@@ -692,8 +1045,23 @@
         "readTime": "6 Min Read",
         "title": "Important Things to Know Before Filing for Divorce",
         "description": "Filing for divorce is a significant decision that comes with legal, emotional, and financial considerations. Here's what you should know...",
-        "image": "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?q=80&w=800&auto=format&fit=crop",
-        "slug": "important-things-to-know-before-filing-divorce"
+        "image": "/images/law_img_23.jpg",
+        "slug": "important-things-to-know-before-filing-divorce",
+        "details": {
+          "paragraphs1": [
+            "Public defenders often work in the same court systems regularly, so they are well-acquainted with local judges, prosecutors, and court staff. This familiarity can help in strategizing a defense based on how cases are typically handled in a particular jurisdiction.",
+            "When facing legal challenges, having the right attorney by your side can make all the difference. We offer affordable legal services without compromising on the quality of representation."
+          ],
+          "quote": {
+            "text": "True justice means standing firm for those who need it most. It's not just about knowing the law—it's about believing in the power of fairness.",
+            "author": "Smith Miller"
+          },
+          "paragraphs2": [
+            "When legal challenges arise, finding trustworthy and affordable legal representation is crucial. Our firm provides top-tier defense services at a cost that won't break the bank, ensuring that everyone has access to experienced and dedicated attorneys.",
+            "With years of expertise and a deep understanding of the law, we are committed to defending your rights and achieving the best possible outcome. From criminal defense to civil litigation, our team approaches every case with a tailored strategy and personalized attention. Our commitment to you goes beyond the courtroom."
+          ],
+          "commentsCount": "03 Comments"
+        }
       },
       {
         "id": 2,
@@ -702,8 +1070,23 @@
         "readTime": "5 Min Read",
         "title": "How to Start a Business in India: Legal Essentials",
         "description": "Starting a business in India requires careful planning and compliance with legal requirements. Here are the key steps...",
-        "image": "https://images.unsplash.com/photo-1589578527966-fdac0f44566c?q=80&w=800&auto=format&fit=crop",
-        "slug": "how-to-start-a-business-in-india-legal-essentials"
+        "image": "/images/law_img_24.jpg",
+        "slug": "how-to-start-a-business-in-india-legal-essentials",
+        "details": {
+          "paragraphs1": [
+            "Public defenders often work in the same court systems regularly, so they are well-acquainted with local judges, prosecutors, and court staff. This familiarity can help in strategizing a defense based on how cases are typically handled in a particular jurisdiction.",
+            "When facing legal challenges, having the right attorney by your side can make all the difference. We offer affordable legal services without compromising on the quality of representation."
+          ],
+          "quote": {
+            "text": "True justice means standing firm for those who need it most. It's not just about knowing the law—it's about believing in the power of fairness.",
+            "author": "Smith Miller"
+          },
+          "paragraphs2": [
+            "When legal challenges arise, finding trustworthy and affordable legal representation is crucial. Our firm provides top-tier defense services at a cost that won't break the bank, ensuring that everyone has access to experienced and dedicated attorneys.",
+            "With years of expertise and a deep understanding of the law, we are committed to defending your rights and achieving the best possible outcome. From criminal defense to civil litigation, our team approaches every case with a tailored strategy and personalized attention. Our commitment to you goes beyond the courtroom."
+          ],
+          "commentsCount": "03 Comments"
+        }
       },
       {
         "id": 3,
@@ -712,8 +1095,23 @@
         "readTime": "4 Min Read",
         "title": "Essential Clauses Every Contract Must Have",
         "description": "A well-drafted contract protects your rights and prevents future disputes. Here are the essential clauses you should include...",
-        "image": "https://images.unsplash.com/photo-1450133064473-71024230f91b?q=80&w=800&auto=format&fit=crop",
-        "slug": "essential-clauses-every-contract-must-have"
+        "image": "/images/law_img_25.jpg",
+        "slug": "essential-clauses-every-contract-must-have",
+        "details": {
+          "paragraphs1": [
+            "Public defenders often work in the same court systems regularly, so they are well-acquainted with local judges, prosecutors, and court staff. This familiarity can help in strategizing a defense based on how cases are typically handled in a particular jurisdiction.",
+            "When facing legal challenges, having the right attorney by your side can make all the difference. We offer affordable legal services without compromising on the quality of representation."
+          ],
+          "quote": {
+            "text": "True justice means standing firm for those who need it most. It's not just about knowing the law—it's about believing in the power of fairness.",
+            "author": "Smith Miller"
+          },
+          "paragraphs2": [
+            "When legal challenges arise, finding trustworthy and affordable legal representation is crucial. Our firm provides top-tier defense services at a cost that won't break the bank, ensuring that everyone has access to experienced and dedicated attorneys.",
+            "With years of expertise and a deep understanding of the law, we are committed to defending your rights and achieving the best possible outcome. From criminal defense to civil litigation, our team approaches every case with a tailored strategy and personalized attention. Our commitment to you goes beyond the courtroom."
+          ],
+          "commentsCount": "03 Comments"
+        }
       }
     ]
   },
@@ -726,8 +1124,52 @@
         "title": "Overview of M&A laws in India",
         "date": "Aug 07, 2026",
         "description": "An overview of M&A framework in India, key legal developments and practical insights for businesses.",
-        "image": "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?q=80&w=800&auto=format&fit=crop",
-        "slug": "overview-of-ma-laws-in-india"
+        "image": "/images/law_img_26.jpg",
+        "slug": "overview-of-ma-laws-in-india",
+        "details": {
+          "subCategory": "Corporate / Mergers & Acquisitions",
+          "pdfSize": "512 KB",
+          "subtitle": "An overview of the legal framework governing mergers and acquisitions in India, key regulations, compliance requirements, and recent developments impacting deal-making.",
+          "sections": [
+            {
+              "heading": "Introduction",
+              "content": "Mergers and Acquisitions (M&A) continue to play a pivotal role in India's economic growth and corporate restructuring. The legal framework governing M&A transactions in India is multi-faceted, involving company law, competition law, securities regulations, foreign exchange laws, taxation, and sector-specific regulations."
+            },
+            {
+              "heading": "Key Legal Framework",
+              "listItems": [
+                {
+                  "title": "Companies Act, 2013",
+                  "description": "The primary legislation governing corporate mergers, amalgamations, and acquisitions in India."
+                },
+                {
+                  "title": "Competition Act, 2002",
+                  "description": "Regulates combinations and acquisitions that may have an appreciable adverse effect on competition."
+                },
+                {
+                  "title": "SEBI Regulations",
+                  "description": "Disclosure and compliance requirements for listed companies and substantial acquisitions."
+                },
+                {
+                  "title": "Foreign Exchange Management Act (FEMA)",
+                  "description": "Governs foreign investments and cross-border transactions."
+                },
+                {
+                  "title": "Taxation Laws",
+                  "description": "Provides the framework for tax implications arising from M&A transactions."
+                }
+              ]
+            },
+            {
+              "heading": "Recent Developments",
+              "content": "Recent amendments and policy updates aim to simplify procedures, improve transparency, and promote ease of doing business for M&A transactions in India."
+            },
+            {
+              "heading": "Conclusion",
+              "content": "A clear understanding of the legal landscape is essential for structuring successful M&A deals and mitigating regulatory risks."
+            }
+          ]
+        }
       },
       {
         "id": 2,
@@ -735,8 +1177,40 @@
         "title": "Data Confidentiality as a Corporate Governance Imperative Protecting the Company's Invisible Assets",
         "date": "Aug 07, 2026",
         "description": "Why data confidentiality is now central to corporate governance and how companies can protect invisible assets.",
-        "image": "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?q=80&w=800&auto=format&fit=crop",
-        "slug": "data-confidentiality-corporate-governance"
+        "image": "/images/law_img_01.jpg",
+        "slug": "data-confidentiality-corporate-governance",
+        "details": {
+          "subCategory": "Corporate / Mergers & Acquisitions",
+          "pdfSize": "512 KB",
+          "subtitle": "This is an in-depth analysis of data confidentiality as a corporate governance imperative protecting the company's invisible assets, covering the latest trends, legal implications, and best practices for modern businesses.",
+          "sections": [
+            {
+              "heading": "Introduction",
+              "content": "The landscape of publications is constantly evolving. In this publication, we explore the core concepts surrounding data confidentiality as a corporate governance imperative protecting the company's invisible assets and how organizations can adapt."
+            },
+            {
+              "heading": "Key Takeaways",
+              "listItems": [
+                {
+                  "title": "Strategic Planning",
+                  "description": "Understanding the immediate impact and long-term consequences of these regulations."
+                },
+                {
+                  "title": "Compliance Requirements",
+                  "description": "A step-by-step approach to ensuring full compliance with current laws."
+                },
+                {
+                  "title": "Risk Mitigation",
+                  "description": "Strategies to minimize legal risks and protect corporate assets."
+                }
+              ]
+            },
+            {
+              "heading": "Conclusion",
+              "content": "Staying ahead of regulatory changes is crucial. We recommend consulting with legal experts to ensure your business remains compliant and competitive."
+            }
+          ]
+        }
       },
       {
         "id": 3,
@@ -744,8 +1218,40 @@
         "title": "Recent Developments in Child Custody Laws",
         "date": "Aug 07, 2026",
         "description": "The recent amendments to child custody laws aim to prioritize the best interests of the child.",
-        "image": "https://images.unsplash.com/photo-1505664194779-8beaceb93744?q=80&w=800&auto=format&fit=crop",
-        "slug": "recent-developments-in-child-custody-laws"
+        "image": "/images/law_img_02.jpg",
+        "slug": "recent-developments-in-child-custody-laws",
+        "details": {
+          "subCategory": "Family Law / Child Custody",
+          "pdfSize": "512 KB",
+          "subtitle": "This is an in-depth analysis of recent developments in child custody laws, covering the latest trends, legal implications, and best practices for modern businesses.",
+          "sections": [
+            {
+              "heading": "Introduction",
+              "content": "The landscape of publications is constantly evolving. In this publication, we explore the core concepts surrounding recent developments in child custody laws and how organizations can adapt."
+            },
+            {
+              "heading": "Key Takeaways",
+              "listItems": [
+                {
+                  "title": "Strategic Planning",
+                  "description": "Understanding the immediate impact and long-term consequences of these regulations."
+                },
+                {
+                  "title": "Compliance Requirements",
+                  "description": "A step-by-step approach to ensuring full compliance with current laws."
+                },
+                {
+                  "title": "Risk Mitigation",
+                  "description": "Strategies to minimize legal risks and protect corporate assets."
+                }
+              ]
+            },
+            {
+              "heading": "Conclusion",
+              "content": "Staying ahead of regulatory changes is crucial. We recommend consulting with legal experts to ensure your business remains compliant and competitive."
+            }
+          ]
+        }
       },
       {
         "id": 4,
@@ -753,8 +1259,40 @@
         "title": "Understanding Intellectual Property Rights for Startups",
         "date": "Aug 07, 2026",
         "description": "A practical guide for startups on protecting trademarks, patents, copyrights, and trade secrets.",
-        "image": "https://images.unsplash.com/photo-1521791136064-7986c2920216?q=80&w=800&auto=format&fit=crop",
-        "slug": "understanding-ip-rights-for-startups"
+        "image": "/images/law_img_03.jpg",
+        "slug": "understanding-ip-rights-for-startups",
+        "details": {
+          "subCategory": "Intellectual Property / Startups",
+          "pdfSize": "512 KB",
+          "subtitle": "This is an in-depth analysis of understanding intellectual property rights for startups, covering the latest trends, legal implications, and best practices for modern businesses.",
+          "sections": [
+            {
+              "heading": "Introduction",
+              "content": "The landscape of publications is constantly evolving. In this publication, we explore the core concepts surrounding understanding intellectual property rights for startups and how organizations can adapt."
+            },
+            {
+              "heading": "Key Takeaways",
+              "listItems": [
+                {
+                  "title": "Strategic Planning",
+                  "description": "Understanding the immediate impact and long-term consequences of these regulations."
+                },
+                {
+                  "title": "Compliance Requirements",
+                  "description": "A step-by-step approach to ensuring full compliance with current laws."
+                },
+                {
+                  "title": "Risk Mitigation",
+                  "description": "Strategies to minimize legal risks and protect corporate assets."
+                }
+              ]
+            },
+            {
+              "heading": "Conclusion",
+              "content": "Staying ahead of regulatory changes is crucial. We recommend consulting with legal experts to ensure your business remains compliant and competitive."
+            }
+          ]
+        }
       },
       {
         "id": 5,
@@ -762,8 +1300,40 @@
         "title": "Navigating International Trade Compliance",
         "date": "Aug 07, 2026",
         "description": "Key compliance considerations for businesses engaged in cross-border trade and global supply chains.",
-        "image": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=800&auto=format&fit=crop",
-        "slug": "navigating-international-trade-compliance"
+        "image": "/images/law_img_04.jpg",
+        "slug": "navigating-international-trade-compliance",
+        "details": {
+          "subCategory": "International Trade / Compliance",
+          "pdfSize": "512 KB",
+          "subtitle": "This is an in-depth analysis of navigating international trade compliance, covering the latest trends, legal implications, and best practices for modern businesses.",
+          "sections": [
+            {
+              "heading": "Introduction",
+              "content": "The landscape of publications is constantly evolving. In this publication, we explore the core concepts surrounding navigating international trade compliance and how organizations can adapt."
+            },
+            {
+              "heading": "Key Takeaways",
+              "listItems": [
+                {
+                  "title": "Strategic Planning",
+                  "description": "Understanding the immediate impact and long-term consequences of these regulations."
+                },
+                {
+                  "title": "Compliance Requirements",
+                  "description": "A step-by-step approach to ensuring full compliance with current laws."
+                },
+                {
+                  "title": "Risk Mitigation",
+                  "description": "Strategies to minimize legal risks and protect corporate assets."
+                }
+              ]
+            },
+            {
+              "heading": "Conclusion",
+              "content": "Staying ahead of regulatory changes is crucial. We recommend consulting with legal experts to ensure your business remains compliant and competitive."
+            }
+          ]
+        }
       },
       {
         "id": 6,
@@ -771,10 +1341,50 @@
         "title": "Environmental Regulations and Corporate Responsibility",
         "date": "Aug 07, 2026",
         "description": "How evolving environmental regulations shape corporate responsibility and risk management strategies.",
-        "image": "https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=800&auto=format&fit=crop",
-        "slug": "environmental-regulations-corporate-responsibility"
+        "image": "/images/law_img_05.jpg",
+        "slug": "environmental-regulations-corporate-responsibility",
+        "details": {
+          "subCategory": "Environmental Law / Compliance",
+          "pdfSize": "512 KB",
+          "subtitle": "This is an in-depth analysis of environmental regulations and corporate responsibility, covering the latest trends, legal implications, and best practices for modern businesses.",
+          "sections": [
+            {
+              "heading": "Introduction",
+              "content": "The landscape of publications is constantly evolving. In this publication, we explore the core concepts surrounding environmental regulations and corporate responsibility and how organizations can adapt."
+            },
+            {
+              "heading": "Key Takeaways",
+              "listItems": [
+                {
+                  "title": "Strategic Planning",
+                  "description": "Understanding the immediate impact and long-term consequences of these regulations."
+                },
+                {
+                  "title": "Compliance Requirements",
+                  "description": "A step-by-step approach to ensuring full compliance with current laws."
+                },
+                {
+                  "title": "Risk Mitigation",
+                  "description": "Strategies to minimize legal risks and protect corporate assets."
+                }
+              ]
+            },
+            {
+              "heading": "Conclusion",
+              "content": "Staying ahead of regulatory changes is crucial. We recommend consulting with legal experts to ensure your business remains compliant and competitive."
+            }
+          ]
+        }
       }
-    ]
+    ],
+    "labels": {
+      "downloadPublication": "Download Publication",
+      "downloadPDF": "DOWNLOAD PDF",
+      "infoOnly": "This content is for informational purposes only.",
+      "relatedPublications": "Related Publications",
+      "viewAllPublications": "VIEW ALL PUBLICATIONS",
+      "pdfBadge": "PDF"
+    }
   },
   "awardsRecognition": {
     "bannerTitle": "Awards Recognition",
@@ -785,14 +1395,34 @@
       "paragraphs": [
         "At our firm, excellence isn't just a goal—it's a standard. Our awards and recognitions reflect our unwavering dedication to delivering exceptional legal services and achieving outstanding results for our clients."
       ],
-      "image": "https://f.hubspotusercontent20.net/hubfs/2635471/OLC-Awards-Thumbnail-1200x800.jpg",
+      "image": "/images/Banner_01.jpg",
       "imageAlt": "Legal awards trophy and law books"
     },
     "stats": [
-      { "id": 1, "value": "25+", "label": "Industry Awards & Honors", "icon": "trophy" },
-      { "id": 2, "value": "10+", "label": "Years of Consistent Recognition", "icon": "users" },
-      { "id": 3, "value": "6", "label": "Nationally Recognized Accreditations", "icon": "shield" },
-      { "id": 4, "value": "100%", "label": "Client Focused Commitment", "icon": "star" }
+      {
+        "id": 1,
+        "value": "25+",
+        "label": "Industry Awards & Honors",
+        "icon": "trophy"
+      },
+      {
+        "id": 2,
+        "value": "10+",
+        "label": "Years of Consistent Recognition",
+        "icon": "users"
+      },
+      {
+        "id": 3,
+        "value": "6",
+        "label": "Nationally Recognized Accreditations",
+        "icon": "shield"
+      },
+      {
+        "id": 4,
+        "value": "100%",
+        "label": "Client Focused Commitment",
+        "icon": "star"
+      }
     ],
     "recentAwards": {
       "title": "Recent Awards",
@@ -903,8 +1533,52 @@
         "readTime": "5 min read",
         "title": "New Child Custody Guidelines in Bangladesh: What You Need to Know",
         "description": "The recent amendments to child custody laws aim to prioritize the best interests of the child. Here's what parents need to know about the new guidelines.",
-        "image": "https://hls-global.in/wp-content/uploads/sites/7/2023/05/legal-newsletter-768x512.jpg",
-        "slug": "child-custody-guidelines"
+        "image": "/images/about-scales.jpg",
+        "slug": "child-custody-guidelines",
+        "legalDetails": {
+          "introParagraph": "Child custody matters can be emotionally challenging for everyone involved. To ensure that the best interests of the child remain the top priority, Bangladesh has introduced updated guidelines that bring more clarity and fairness to custody decisions.",
+          "sections": [
+            {
+              "title": "1. What Has Changed?",
+              "paragraphs": [
+                "The new guidelines emphasize the child's well-being above all else. Courts will now evaluate factors such as the child's emotional needs, stability, education, and the ability of each parent to provide a nurturing environment."
+              ]
+            },
+            {
+              "title": "2. Key Factors Considered by Courts",
+              "listItems": [
+                {
+                  "bold": "Child's Best Interests:",
+                  "text": " The primary consideration in all custody decisions."
+                },
+                {
+                  "bold": "Parental Involvement:",
+                  "text": " Encouraging both parents to remain actively involved."
+                },
+                {
+                  "bold": "Living Conditions:",
+                  "text": " Assessing the quality and stability of each parent's home."
+                },
+                {
+                  "bold": "Child's Preference:",
+                  "text": " For older children, their preferences may be considered."
+                }
+              ]
+            },
+            {
+              "title": "3. Joint Custody Encouraged",
+              "paragraphs": [
+                "Where possible, the courts now encourage joint custody arrangements to ensure children maintain strong relationships with both parents."
+              ]
+            },
+            {
+              "title": "4. How This Impacts Parents",
+              "paragraphs": [
+                "These updates aim to reduce conflicts and promote cooperative parenting. It's important for parents to understand their rights and responsibilities under the new guidelines and seek legal advice to navigate the process smoothly."
+              ]
+            }
+          ]
+        }
       },
       {
         "id": 2,
@@ -914,8 +1588,52 @@
         "readTime": "6 min read",
         "title": "Key Changes in Contract Law You Shouldn't Ignore in 2025",
         "description": "From digital contracts to new enforcement rules, 2025 brings important changes to contract law. Learn how these updates affect your business.",
-        "image": "https://hls-global.in/wp-content/uploads/sites/7/2023/05/legal-newsletter-768x512.jpg",
-        "slug": "contract-law-changes-2025"
+        "image": "/images/about-lawyers.jpg",
+        "slug": "contract-law-changes-2025",
+        "legalDetails": {
+          "introParagraph": "Child custody matters can be emotionally challenging for everyone involved. To ensure that the best interests of the child remain the top priority, Bangladesh has introduced updated guidelines that bring more clarity and fairness to custody decisions.",
+          "sections": [
+            {
+              "title": "1. What Has Changed?",
+              "paragraphs": [
+                "The new guidelines emphasize the child's well-being above all else. Courts will now evaluate factors such as the child's emotional needs, stability, education, and the ability of each parent to provide a nurturing environment."
+              ]
+            },
+            {
+              "title": "2. Key Factors Considered by Courts",
+              "listItems": [
+                {
+                  "bold": "Child's Best Interests:",
+                  "text": " The primary consideration in all custody decisions."
+                },
+                {
+                  "bold": "Parental Involvement:",
+                  "text": " Encouraging both parents to remain actively involved."
+                },
+                {
+                  "bold": "Living Conditions:",
+                  "text": " Assessing the quality and stability of each parent's home."
+                },
+                {
+                  "bold": "Child's Preference:",
+                  "text": " For older children, their preferences may be considered."
+                }
+              ]
+            },
+            {
+              "title": "3. Joint Custody Encouraged",
+              "paragraphs": [
+                "Where possible, the courts now encourage joint custody arrangements to ensure children maintain strong relationships with both parents."
+              ]
+            },
+            {
+              "title": "4. How This Impacts Parents",
+              "paragraphs": [
+                "These updates aim to reduce conflicts and promote cooperative parenting. It's important for parents to understand their rights and responsibilities under the new guidelines and seek legal advice to navigate the process smoothly."
+              ]
+            }
+          ]
+        }
       },
       {
         "id": 3,
@@ -925,8 +1643,52 @@
         "readTime": "4 min read",
         "title": "Supreme Court Ruling on Property Disputes: Key Takeaways",
         "description": "The latest Supreme Court ruling sets a significant precedent for property dispute cases. Here are the key takeaways and what they mean for you.",
-        "image": "https://hls-global.in/wp-content/uploads/sites/7/2023/05/legal-newsletter-768x512.jpg",
-        "slug": "supreme-court-property-disputes"
+        "image": "/images/service-bg.jpg",
+        "slug": "supreme-court-property-disputes",
+        "legalDetails": {
+          "introParagraph": "Child custody matters can be emotionally challenging for everyone involved. To ensure that the best interests of the child remain the top priority, Bangladesh has introduced updated guidelines that bring more clarity and fairness to custody decisions.",
+          "sections": [
+            {
+              "title": "1. What Has Changed?",
+              "paragraphs": [
+                "The new guidelines emphasize the child's well-being above all else. Courts will now evaluate factors such as the child's emotional needs, stability, education, and the ability of each parent to provide a nurturing environment."
+              ]
+            },
+            {
+              "title": "2. Key Factors Considered by Courts",
+              "listItems": [
+                {
+                  "bold": "Child's Best Interests:",
+                  "text": " The primary consideration in all custody decisions."
+                },
+                {
+                  "bold": "Parental Involvement:",
+                  "text": " Encouraging both parents to remain actively involved."
+                },
+                {
+                  "bold": "Living Conditions:",
+                  "text": " Assessing the quality and stability of each parent's home."
+                },
+                {
+                  "bold": "Child's Preference:",
+                  "text": " For older children, their preferences may be considered."
+                }
+              ]
+            },
+            {
+              "title": "3. Joint Custody Encouraged",
+              "paragraphs": [
+                "Where possible, the courts now encourage joint custody arrangements to ensure children maintain strong relationships with both parents."
+              ]
+            },
+            {
+              "title": "4. How This Impacts Parents",
+              "paragraphs": [
+                "These updates aim to reduce conflicts and promote cooperative parenting. It's important for parents to understand their rights and responsibilities under the new guidelines and seek legal advice to navigate the process smoothly."
+              ]
+            }
+          ]
+        }
       },
       {
         "id": 4,
@@ -936,8 +1698,52 @@
         "readTime": "7 min read",
         "title": "Data Protection Act 2025: What Businesses Must Comply With",
         "description": "Bangladesh's new Data Protection Act introduces strict compliance requirements. Find out how your business can stay compliant and avoid penalties.",
-        "image": "https://hls-global.in/wp-content/uploads/sites/7/2023/05/legal-newsletter-768x512.jpg",
-        "slug": "data-protection-act-2025"
+        "image": "/images/about-scales.jpg",
+        "slug": "data-protection-act-2025",
+        "legalDetails": {
+          "introParagraph": "Child custody matters can be emotionally challenging for everyone involved. To ensure that the best interests of the child remain the top priority, Bangladesh has introduced updated guidelines that bring more clarity and fairness to custody decisions.",
+          "sections": [
+            {
+              "title": "1. What Has Changed?",
+              "paragraphs": [
+                "The new guidelines emphasize the child's well-being above all else. Courts will now evaluate factors such as the child's emotional needs, stability, education, and the ability of each parent to provide a nurturing environment."
+              ]
+            },
+            {
+              "title": "2. Key Factors Considered by Courts",
+              "listItems": [
+                {
+                  "bold": "Child's Best Interests:",
+                  "text": " The primary consideration in all custody decisions."
+                },
+                {
+                  "bold": "Parental Involvement:",
+                  "text": " Encouraging both parents to remain actively involved."
+                },
+                {
+                  "bold": "Living Conditions:",
+                  "text": " Assessing the quality and stability of each parent's home."
+                },
+                {
+                  "bold": "Child's Preference:",
+                  "text": " For older children, their preferences may be considered."
+                }
+              ]
+            },
+            {
+              "title": "3. Joint Custody Encouraged",
+              "paragraphs": [
+                "Where possible, the courts now encourage joint custody arrangements to ensure children maintain strong relationships with both parents."
+              ]
+            },
+            {
+              "title": "4. How This Impacts Parents",
+              "paragraphs": [
+                "These updates aim to reduce conflicts and promote cooperative parenting. It's important for parents to understand their rights and responsibilities under the new guidelines and seek legal advice to navigate the process smoothly."
+              ]
+            }
+          ]
+        }
       },
       {
         "id": 5,
@@ -947,31 +1753,75 @@
         "readTime": "5 min read",
         "title": "New Labor Law Updates: Rights & Responsibilities of Employers",
         "description": "Understanding the latest labor law updates is essential for maintaining a fair and productive workplace.",
-        "image": "https://hls-global.in/wp-content/uploads/sites/7/2023/05/legal-newsletter-768x512.jpg",
-        "slug": "labor-law-updates"
+        "image": "/images/about-lawyers.jpg",
+        "slug": "labor-law-updates",
+        "legalDetails": {
+          "introParagraph": "Child custody matters can be emotionally challenging for everyone involved. To ensure that the best interests of the child remain the top priority, Bangladesh has introduced updated guidelines that bring more clarity and fairness to custody decisions.",
+          "sections": [
+            {
+              "title": "1. What Has Changed?",
+              "paragraphs": [
+                "The new guidelines emphasize the child's well-being above all else. Courts will now evaluate factors such as the child's emotional needs, stability, education, and the ability of each parent to provide a nurturing environment."
+              ]
+            },
+            {
+              "title": "2. Key Factors Considered by Courts",
+              "listItems": [
+                {
+                  "bold": "Child's Best Interests:",
+                  "text": " The primary consideration in all custody decisions."
+                },
+                {
+                  "bold": "Parental Involvement:",
+                  "text": " Encouraging both parents to remain actively involved."
+                },
+                {
+                  "bold": "Living Conditions:",
+                  "text": " Assessing the quality and stability of each parent's home."
+                },
+                {
+                  "bold": "Child's Preference:",
+                  "text": " For older children, their preferences may be considered."
+                }
+              ]
+            },
+            {
+              "title": "3. Joint Custody Encouraged",
+              "paragraphs": [
+                "Where possible, the courts now encourage joint custody arrangements to ensure children maintain strong relationships with both parents."
+              ]
+            },
+            {
+              "title": "4. How This Impacts Parents",
+              "paragraphs": [
+                "These updates aim to reduce conflicts and promote cooperative parenting. It's important for parents to understand their rights and responsibilities under the new guidelines and seek legal advice to navigate the process smoothly."
+              ]
+            }
+          ]
+        }
       }
     ],
     "popularPosts": [
       {
         "id": 1,
-        "title": "Divorce Laws in Bangladesh: A Complete Guide",
-        "date": "April 18, 2025",
-        "image": "https://hls-global.in/wp-content/uploads/sites/7/2023/05/legal-newsletter-768x512.jpg",
-        "slug": "divorce-laws-bangladesh"
+        "title": "New Child Custody Guidelines in Bangladesh: What You Need to Know",
+        "date": "May 20, 2025",
+        "image": "/images/about-scales.jpg",
+        "slug": "child-custody-guidelines"
       },
       {
         "id": 2,
-        "title": "How to Protect Your Business Legally",
-        "date": "April 12, 2025",
-        "image": "https://hls-global.in/wp-content/uploads/sites/7/2023/05/legal-newsletter-768x512.jpg",
-        "slug": "protect-business-legally"
+        "title": "Key Changes in Contract Law You Shouldn't Ignore in 2025",
+        "date": "May 15, 2025",
+        "image": "/images/about-lawyers.jpg",
+        "slug": "contract-law-changes-2025"
       },
       {
         "id": 3,
-        "title": "Understanding MoUs vs Contracts",
-        "date": "April 8, 2025",
-        "image": "https://hls-global.in/wp-content/uploads/sites/7/2023/05/legal-newsletter-768x512.jpg",
-        "slug": "mous-vs-contracts"
+        "title": "Supreme Court Ruling on Property Disputes: Key Takeaways",
+        "date": "May 10, 2025",
+        "image": "/images/service-bg.jpg",
+        "slug": "supreme-court-property-disputes"
       }
     ],
     "practiceAreas": [
@@ -983,20 +1833,45 @@
       "Employment Law",
       "Cyber Law",
       "Tax Law"
-    ]
+    ],
+    "labels": {
+      "subscribeToUpdates": "Subscribe to Legal Updates",
+      "getLatestInsights": "Get the latest legal insights and news straight to your inbox.",
+      "respectPrivacy": "We respect your privacy. Unsubscribe anytime.",
+      "practiceAreas": "Practice Areas",
+      "popularPosts": "Popular Posts",
+      "viewAllPosts": "VIEW ALL POSTS",
+      "relatedPosts": "Related Posts"
+    }
   },
   "aboutStats": [
-    { "icon": "users", "value": "20+", "label": "Years of Experience" },
-    { "icon": "scale", "value": "4356+", "label": "Satisfied Clients" },
-    { "icon": "gavel", "value": "98%", "label": "Success Rate" },
-    { "icon": "handshake", "value": "50+", "label": "Practice Areas" }
+    {
+      "icon": "users",
+      "value": "20+",
+      "label": "Years of Experience"
+    },
+    {
+      "icon": "scale",
+      "value": "4356+",
+      "label": "Satisfied Clients"
+    },
+    {
+      "icon": "gavel",
+      "value": "98%",
+      "label": "Success Rate"
+    },
+    {
+      "icon": "handshake",
+      "value": "50+",
+      "label": "Practice Areas"
+    }
   ],
   "whyChooseUs": {
     "tagline": "Why Choose Us",
     "title": "Your Case is Our",
     "titleHighlight": "Commitment",
     "description": "We combine deep legal expertise with a client-first approach, ensuring every case receives the focus, strategy, and advocacy it deserves from start to finish.",
-    "image": "https://images.unsplash.com/photo-1521791136064-7986c2920216?q=80&w=1200&auto=format&fit=crop",
+    "image": "/images/law_img_06.jpg",
     "imageAlt": "Professionals shaking hands",
     "points": [
       "Strategic legal solutions tailored to your needs",
@@ -1040,7 +1915,7 @@
     "tagline": "OUR VALUES",
     "title": "The Principles That",
     "titleHighlight": "Guide Us",
-    "backgroundImage": "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?q=80&w=1920&auto=format&fit=crop",
+    "backgroundImage": "/images/law_img_07.jpg",
     "items": [
       {
         "icon": "shield",
@@ -1072,7 +1947,7 @@
     "buttonLabel": "GET IN TOUCH",
     "buttonHref": "/contact",
     "phoneLabel": "Call Us Now",
-    "image": "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?q=80&w=1200&auto=format&fit=crop",
+    "image": "/images/law_img_08.jpg",
     "imageAlt": "Legal gavel and Lady Justice statue"
   },
   "footer": {
@@ -1081,30 +1956,75 @@
     "description": "Secure other greater pleasures, or else he endures pains to avoid worse pains selection",
     "workingHoursTitle": "Working Hours:",
     "workingHours": [
-      { "day": "Mon - Fri", "time": "9:00 AM - 5:00 PM" },
-      { "day": "Saturday", "time": "8:00 AM - 6:00 PM" },
-      { "day": "Sunday", "time": "Closed" }
+      {
+        "day": "Mon - Fri",
+        "time": "9:00 AM - 5:00 PM"
+      },
+      {
+        "day": "Saturday",
+        "time": "8:00 AM - 6:00 PM"
+      },
+      {
+        "day": "Sunday",
+        "time": "Closed"
+      }
     ],
     "newsletterTitle": "Subscribe To Our Newsletter To Get Latest Update",
     "newsletterPlaceholder": "Enter email",
     "newsletterButton": "Subscribe",
     "quickLinksTitle": "Quick Links",
     "quickLinks": [
-      { "label": "About Us", "href": "/about" },
-      { "label": "Case", "href": "/case" },
-      { "label": "Help & FAQs", "href": "/faqs" },
-      { "label": "Blog", "href": "/blogs" },
-      { "label": "Legal Updates", "href": "/legal-updates" },
-      { "label": "Contact", "href": "/contact" }
+      {
+        "label": "About Us",
+        "href": "/about"
+      },
+      {
+        "label": "Case",
+        "href": "/case"
+      },
+      {
+        "label": "Help & FAQs",
+        "href": "/faqs"
+      },
+      {
+        "label": "Blog",
+        "href": "/blogs"
+      },
+      {
+        "label": "Legal Updates",
+        "href": "/legal-updates"
+      },
+      {
+        "label": "Contact",
+        "href": "/contact"
+      }
     ],
     "servicesTitle": "Our Services",
     "serviceLinks": [
-      { "label": "Business Law", "href": "/services/business-law" },
-      { "label": "Family Law", "href": "/services/family-law" },
-      { "label": "Insurance Defence", "href": "/services/insurance-defence" },
-      { "label": "Industrial Law", "href": "/services/industrial-law" },
-      { "label": "Criminal Law", "href": "/services/criminal-law" },
-      { "label": "Sitemap", "href": "/sitemap" }
+      {
+        "label": "Business Law",
+        "href": "/services/business-law"
+      },
+      {
+        "label": "Family Law",
+        "href": "/services/family-law"
+      },
+      {
+        "label": "Insurance Defence",
+        "href": "/services/insurance-defence"
+      },
+      {
+        "label": "Industrial Law",
+        "href": "/services/industrial-law"
+      },
+      {
+        "label": "Criminal Law",
+        "href": "/services/criminal-law"
+      },
+      {
+        "label": "Sitemap",
+        "href": "/sitemap"
+      }
     ],
     "infoTitle": "Official Info",
     "copyright": "© 2024 Lawsera. All Rights Reserved."
@@ -1127,69 +2047,284 @@
         "category": "CORPORATE / M&A",
         "title": "Advised on Cross-Border Acquisition for a Global Tech Company",
         "description": "We advised a leading global technology company on its cross-border acquisition of a strategic business unit in Europe, handling due diligence, contract negotiations, regulatory approvals, and closing.",
-        "image": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=800&auto=format&fit=crop",
-        "slug": "cross-border-acquisition-global-tech"
+        "image": "/images/law_img_09.jpg",
+        "slug": "cross-border-acquisition-global-tech",
+        "details": {
+          "overview": {
+            "title": "Overview",
+            "description": "A complex case was being heard by jury court. Justice Denis Proulx in Ottawa. The plaintiff's injuries from an automobile accident presented challenging questions of causation and necessitated the consideration of intricate medical evidence. In a move to throw out the jury's verdict, the plaintiff's attorneys argued that the medical concerns were too remote/related for the jury, rather tending some of the medical testimony. Justice Proulx changed his mind and dismissed the jury, even though he had first struck down a request at the beginning of the trial. Recognizing that the evidence was to be complicated, he ruled this departure to allow the judge, rather than the general, to substitute case."
+          },
+          "approach": {
+            "title": "Approach:",
+            "description": "It took a lot of legal research to develop the appropriate strategy to address the lawsuit's unique concerns because they had not been thoroughly examined before. I made the decision to concentrate my reaction on making sure that the judge's authority to exclude a jury in a mandated, to guarantee that a trial by jury, discretion is essential. ",
+            "items": [
+              "Diversity investigation for topical beam.",
+              "Create a structure where participants will add their information.",
+              "Efforts without a focus.",
+              "Many contradicting opinions a vision document.",
+              "A deliverable for workshop participants."
+            ]
+          },
+          "result": {
+            "title": "Result:",
+            "paragraphs": [
+              "The hearing before Justice Proulx lasted for two days. He carefully considered his experience and issued comprehensive explanations for his decision, rejecting all of the insurer's objections. Regarding the insurer's trial lawyers' association's remark, Justice Proulx announced that non -taken of civil procedure were clear and offered adequate direction for legal discussion.",
+              "Therefore, Mr. Robson proposed that accepting the defendants' claim of ambiguity would be equivalent to rejecting core ideas that have been a part of our legal system.",
+              "The insurer filed an appeal with the Ontario Court of Appeal because they were unhappy with the ruling. Both the appeal and a request for permission to appeal to the Supreme Court of Canada were denied."
+            ]
+          }
+        }
       },
       {
         "id": 2,
         "category": "LITIGATION",
         "title": "Successfully Represented Client in High-Stakes Commercial Dispute",
         "description": "Our litigation team represented the client in a complex commercial dispute involving breach of contract and damages. We secured a favorable judgment, protecting the client's business interests.",
-        "image": "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?q=80&w=800&auto=format&fit=crop",
-        "slug": "high-stakes-commercial-dispute"
+        "image": "/images/law_img_10.jpg",
+        "slug": "high-stakes-commercial-dispute",
+        "details": {
+          "overview": {
+            "title": "Overview",
+            "description": "A complex case was being heard by jury court. Justice Denis Proulx in Ottawa. The plaintiff's injuries from an automobile accident presented challenging questions of causation and necessitated the consideration of intricate medical evidence. In a move to throw out the jury's verdict, the plaintiff's attorneys argued that the medical concerns were too remote/related for the jury, rather tending some of the medical testimony. Justice Proulx changed his mind and dismissed the jury, even though he had first struck down a request at the beginning of the trial. Recognizing that the evidence was to be complicated, he ruled this departure to allow the judge, rather than the general, to substitute case."
+          },
+          "approach": {
+            "title": "Approach:",
+            "description": "It took a lot of legal research to develop the appropriate strategy to address the lawsuit's unique concerns because they had not been thoroughly examined before. I made the decision to concentrate my reaction on making sure that the judge's authority to exclude a jury in a mandated, to guarantee that a trial by jury, discretion is essential.",
+            "items": [
+              "Diversity investigation for topical beam.",
+              "Create a structure where participants will add their information.",
+              "Efforts without a focus.",
+              "Many contradicting opinions a vision document.",
+              "A deliverable for workshop participants."
+            ]
+          },
+          "result": {
+            "title": "Result:",
+            "paragraphs": [
+              "The hearing before Justice Proulx lasted for two days. He carefully considered his experience and issued comprehensive explanations for his decision, rejecting all of the insurer's objections. Regarding the insurer's trial lawyers' association's remark, Justice Proulx announced that non -taken of civil procedure were clear and offered adequate direction for legal discussion.",
+              "Therefore, Mr. Robson proposed that accepting the defendants' claim of ambiguity would be equivalent to rejecting core ideas that have been a part of our legal system.",
+              "The insurer filed an appeal with the Ontario Court of Appeal because they were unhappy with the ruling. Both the appeal and a request for permission to appeal to the Supreme Court of Canada were denied."
+            ]
+          }
+        }
       },
       {
         "id": 3,
         "category": "REAL ESTATE",
         "title": "Assisted in Structuring and Closing a Commercial Real Estate Deal",
         "description": "We assisted our client in structuring, negotiating, and closing a complex commercial real estate transaction, ensuring compliance with all legal requirements and minimizing risks.",
-        "image": "https://images.unsplash.com/photo-1560518883-ce09059eeffa?q=80&w=800&auto=format&fit=crop",
-        "slug": "commercial-real-estate-deal"
+        "image": "/images/law_img_11.jpg",
+        "slug": "commercial-real-estate-deal",
+        "details": {
+          "overview": {
+            "title": "Overview",
+            "description": "A complex case was being heard by jury court. Justice Denis Proulx in Ottawa. The plaintiff's injuries from an automobile accident presented challenging questions of causation and necessitated the consideration of intricate medical evidence. In a move to throw out the jury's verdict, the plaintiff's attorneys argued that the medical concerns were too remote/related for the jury, rather tending some of the medical testimony. Justice Proulx changed his mind and dismissed the jury, even though he had first struck down a request at the beginning of the trial. Recognizing that the evidence was to be complicated, he ruled this departure to allow the judge, rather than the general, to substitute case."
+          },
+          "approach": {
+            "title": "Approach:",
+            "description": "It took a lot of legal research to develop the appropriate strategy to address the lawsuit's unique concerns because they had not been thoroughly examined before. I made the decision to concentrate my reaction on making sure that the judge's authority to exclude a jury in a mandated, to guarantee that a trial by jury, discretion is essential.",
+            "items": [
+              "Diversity investigation for topical beam.",
+              "Create a structure where participants will add their information.",
+              "Efforts without a focus.",
+              "Many contradicting opinions a vision document.",
+              "A deliverable for workshop participants."
+            ]
+          },
+          "result": {
+            "title": "Result:",
+            "paragraphs": [
+              "The hearing before Justice Proulx lasted for two days. He carefully considered his experience and issued comprehensive explanations for his decision, rejecting all of the insurer's objections. Regarding the insurer's trial lawyers' association's remark, Justice Proulx announced that non -taken of civil procedure were clear and offered adequate direction for legal discussion.",
+              "Therefore, Mr. Robson proposed that accepting the defendants' claim of ambiguity would be equivalent to rejecting core ideas that have been a part of our legal system.",
+              "The insurer filed an appeal with the Ontario Court of Appeal because they were unhappy with the ruling. Both the appeal and a request for permission to appeal to the Supreme Court of Canada were denied."
+            ]
+          }
+        }
       },
       {
         "id": 4,
         "category": "EMPLOYMENT LAW",
         "title": "Provided Legal Counsel on Workplace Policy and Compliance",
         "description": "We provided comprehensive legal counsel to update workplace policies, ensure compliance with labor laws, and mitigate potential employment liabilities.",
-        "image": "https://images.unsplash.com/photo-1589578527966-fdac0f44566c?q=80&w=800&auto=format&fit=crop",
-        "slug": "workplace-policy-and-compliance"
+        "image": "/images/law_img_12.jpg",
+        "slug": "workplace-policy-and-compliance",
+        "details": {
+          "overview": {
+            "title": "Overview",
+            "description": "A complex case was being heard by jury court. Justice Denis Proulx in Ottawa. The plaintiff's injuries from an automobile accident presented challenging questions of causation and necessitated the consideration of intricate medical evidence. In a move to throw out the jury's verdict, the plaintiff's attorneys argued that the medical concerns were too remote/related for the jury, rather tending some of the medical testimony. Justice Proulx changed his mind and dismissed the jury, even though he had first struck down a request at the beginning of the trial. Recognizing that the evidence was to be complicated, he ruled this departure to allow the judge, rather than the general, to substitute case."
+          },
+          "approach": {
+            "title": "Approach:",
+            "description": "It took a lot of legal research to develop the appropriate strategy to address the lawsuit's unique concerns because they had not been thoroughly examined before. I made the decision to concentrate my reaction on making sure that the judge's authority to exclude a jury in a mandated, to guarantee that a trial by jury, discretion is essential.",
+            "items": [
+              "Diversity investigation for topical beam.",
+              "Create a structure where participants will add their information.",
+              "Efforts without a focus.",
+              "Many contradicting opinions a vision document.",
+              "A deliverable for workshop participants."
+            ]
+          },
+          "result": {
+            "title": "Result:",
+            "paragraphs": [
+              "The hearing before Justice Proulx lasted for two days. He carefully considered his experience and issued comprehensive explanations for his decision, rejecting all of the insurer's objections. Regarding the insurer's trial lawyers' association's remark, Justice Proulx announced that non -taken of civil procedure were clear and offered adequate direction for legal discussion.",
+              "Therefore, Mr. Robson proposed that accepting the defendants' claim of ambiguity would be equivalent to rejecting core ideas that have been a part of our legal system.",
+              "The insurer filed an appeal with the Ontario Court of Appeal because they were unhappy with the ruling. Both the appeal and a request for permission to appeal to the Supreme Court of Canada were denied."
+            ]
+          }
+        }
       },
       {
         "id": 5,
         "category": "CORPORATE / M&A",
         "title": "Guided a Startup Through Series B Funding and IP Protection",
         "description": "Our team assisted a rapidly growing tech startup in securing their Series B funding round while establishing robust intellectual property protections globally.",
-        "image": "https://images.unsplash.com/photo-1589578527966-fdac0f44566c?q=80&w=800&auto=format&fit=crop",
-        "slug": "startup-series-b-funding"
+        "image": "/images/law_img_13.jpg",
+        "slug": "startup-series-b-funding",
+        "details": {
+          "overview": {
+            "title": "Overview",
+            "description": "A complex case was being heard by jury court. Justice Denis Proulx in Ottawa. The plaintiff's injuries from an automobile accident presented challenging questions of causation and necessitated the consideration of intricate medical evidence. In a move to throw out the jury's verdict, the plaintiff's attorneys argued that the medical concerns were too remote/related for the jury, rather tending some of the medical testimony. Justice Proulx changed his mind and dismissed the jury, even though he had first struck down a request at the beginning of the trial. Recognizing that the evidence was to be complicated, he ruled this departure to allow the judge, rather than the general, to substitute case."
+          },
+          "approach": {
+            "title": "Approach:",
+            "description": "It took a lot of legal research to develop the appropriate strategy to address the lawsuit's unique concerns because they had not been thoroughly examined before. I made the decision to concentrate my reaction on making sure that the judge's authority to exclude a jury in a mandated, to guarantee that a trial by jury, discretion is essential.",
+            "items": [
+              "Diversity investigation for topical beam.",
+              "Create a structure where participants will add their information.",
+              "Efforts without a focus.",
+              "Many contradicting opinions a vision document.",
+              "A deliverable for workshop participants."
+            ]
+          },
+          "result": {
+            "title": "Result:",
+            "paragraphs": [
+              "The hearing before Justice Proulx lasted for two days. He carefully considered his experience and issued comprehensive explanations for his decision, rejecting all of the insurer's objections. Regarding the insurer's trial lawyers' association's remark, Justice Proulx announced that non -taken of civil procedure were clear and offered adequate direction for legal discussion.",
+              "Therefore, Mr. Robson proposed that accepting the defendants' claim of ambiguity would be equivalent to rejecting core ideas that have been a part of our legal system.",
+              "The insurer filed an appeal with the Ontario Court of Appeal because they were unhappy with the ruling. Both the appeal and a request for permission to appeal to the Supreme Court of Canada were denied."
+            ]
+          }
+        }
       },
       {
         "id": 6,
         "category": "LITIGATION",
         "title": "Defended Multinational Corporation in Antitrust Class Action",
         "description": "We successfully defended a multinational corporation against a class-action antitrust lawsuit, resulting in a dismissal of all claims before trial.",
-        "image": "https://images.unsplash.com/photo-1521791136064-7986c2920216?q=80&w=800&auto=format&fit=crop",
-        "slug": "antitrust-class-action-defense"
+        "image": "/images/law_img_14.jpg",
+        "slug": "antitrust-class-action-defense",
+        "details": {
+          "overview": {
+            "title": "Overview",
+            "description": "A complex case was being heard by jury court. Justice Denis Proulx in Ottawa. The plaintiff's injuries from an automobile accident presented challenging questions of causation and necessitated the consideration of intricate medical evidence. In a move to throw out the jury's verdict, the plaintiff's attorneys argued that the medical concerns were too remote/related for the jury, rather tending some of the medical testimony. Justice Proulx changed his mind and dismissed the jury, even though he had first struck down a request at the beginning of the trial. Recognizing that the evidence was to be complicated, he ruled this departure to allow the judge, rather than the general, to substitute case."
+          },
+          "approach": {
+            "title": "Approach:",
+            "description": "It took a lot of legal research to develop the appropriate strategy to address the lawsuit's unique concerns because they had not been thoroughly examined before. I made the decision to concentrate my reaction on making sure that the judge's authority to exclude a jury in a mandated, to guarantee that a trial by jury, discretion is essential.",
+            "items": [
+              "Diversity investigation for topical beam.",
+              "Create a structure where participants will add their information.",
+              "Efforts without a focus.",
+              "Many contradicting opinions a vision document.",
+              "A deliverable for workshop participants."
+            ]
+          },
+          "result": {
+            "title": "Result:",
+            "paragraphs": [
+              "The hearing before Justice Proulx lasted for two days. He carefully considered his experience and issued comprehensive explanations for his decision, rejecting all of the insurer's objections. Regarding the insurer's trial lawyers' association's remark, Justice Proulx announced that non -taken of civil procedure were clear and offered adequate direction for legal discussion.",
+              "Therefore, Mr. Robson proposed that accepting the defendants' claim of ambiguity would be equivalent to rejecting core ideas that have been a part of our legal system.",
+              "The insurer filed an appeal with the Ontario Court of Appeal because they were unhappy with the ruling. Both the appeal and a request for permission to appeal to the Supreme Court of Canada were denied."
+            ]
+          }
+        }
       },
       {
         "id": 7,
         "category": "REAL ESTATE",
         "title": "Navigated Zoning Laws for Major Urban Development Project",
         "description": "We helped a real estate developer successfully navigate complex zoning and environmental regulations to secure approval for a multi-use urban project.",
-        "image": "https://images.unsplash.com/photo-1479839672679-a46483c0e7c8?q=80&w=800&auto=format&fit=crop",
-        "slug": "urban-development-zoning"
+        "image": "/images/law_img_15.jpg",
+        "slug": "urban-development-zoning",
+        "details": {
+          "overview": {
+            "title": "Overview",
+            "description": "A complex case was being heard by jury court. Justice Denis Proulx in Ottawa. The plaintiff's injuries from an automobile accident presented challenging questions of causation and necessitated the consideration of intricate medical evidence. In a move to throw out the jury's verdict, the plaintiff's attorneys argued that the medical concerns were too remote/related for the jury, rather tending some of the medical testimony. Justice Proulx changed his mind and dismissed the jury, even though he had first struck down a request at the beginning of the trial. Recognizing that the evidence was to be complicated, he ruled this departure to allow the judge, rather than the general, to substitute case."
+          },
+          "approach": {
+            "title": "Approach:",
+            "description": "It took a lot of legal research to develop the appropriate strategy to address the lawsuit's unique concerns because they had not been thoroughly examined before. I made the decision to concentrate my reaction on making sure that the judge's authority to exclude a jury in a mandated, to guarantee that a trial by jury, discretion is essential.",
+            "items": [
+              "Diversity investigation for topical beam.",
+              "Create a structure where participants will add their information.",
+              "Efforts without a focus.",
+              "Many contradicting opinions a vision document.",
+              "A deliverable for workshop participants."
+            ]
+          },
+          "result": {
+            "title": "Result:",
+            "paragraphs": [
+              "The hearing before Justice Proulx lasted for two days. He carefully considered his experience and issued comprehensive explanations for his decision, rejecting all of the insurer's objections. Regarding the insurer's trial lawyers' association's remark, Justice Proulx announced that non -taken of civil procedure were clear and offered adequate direction for legal discussion.",
+              "Therefore, Mr. Robson proposed that accepting the defendants' claim of ambiguity would be equivalent to rejecting core ideas that have been a part of our legal system.",
+              "The insurer filed an appeal with the Ontario Court of Appeal because they were unhappy with the ruling. Both the appeal and a request for permission to appeal to the Supreme Court of Canada were denied."
+            ]
+          }
+        }
       },
       {
         "id": 8,
         "category": "EMPLOYMENT LAW",
         "title": "Resolved Executive Compensation Dispute Through Mediation",
         "description": "Our attorneys facilitated a confidential mediation process to resolve a complex executive compensation and severance dispute, avoiding public litigation.",
-        "image": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=800&auto=format&fit=crop",
-        "slug": "executive-compensation-mediation"
+        "image": "/images/law_img_16.jpg",
+        "slug": "executive-compensation-mediation",
+        "details": {
+          "overview": {
+            "title": "Overview",
+            "description": "A complex case was being heard by jury court. Justice Denis Proulx in Ottawa. The plaintiff's injuries from an automobile accident presented challenging questions of causation and necessitated the consideration of intricate medical evidence. In a move to throw out the jury's verdict, the plaintiff's attorneys argued that the medical concerns were too remote/related for the jury, rather tending some of the medical testimony. Justice Proulx changed his mind and dismissed the jury, even though he had first struck down a request at the beginning of the trial. Recognizing that the evidence was to be complicated, he ruled this departure to allow the judge, rather than the general, to substitute case."
+          },
+          "approach": {
+            "title": "Approach:",
+            "description": "It took a lot of legal research to develop the appropriate strategy to address the lawsuit's unique concerns because they had not been thoroughly examined before. I made the decision to concentrate my reaction on making sure that the judge's authority to exclude a jury in a mandated, to guarantee that a trial by jury, discretion is essential.",
+            "items": [
+              "Diversity investigation for topical beam.",
+              "Create a structure where participants will add their information.",
+              "Efforts without a focus.",
+              "Many contradicting opinions a vision document.",
+              "A deliverable for workshop participants."
+            ]
+          },
+          "result": {
+            "title": "Result:",
+            "paragraphs": [
+              "The hearing before Justice Proulx lasted for two days. He carefully considered his experience and issued comprehensive explanations for his decision, rejecting all of the insurer's objections. Regarding the insurer's trial lawyers' association's remark, Justice Proulx announced that non -taken of civil procedure were clear and offered adequate direction for legal discussion.",
+              "Therefore, Mr. Robson proposed that accepting the defendants' claim of ambiguity would be equivalent to rejecting core ideas that have been a part of our legal system.",
+              "The insurer filed an appeal with the Ontario Court of Appeal because they were unhappy with the ruling. Both the appeal and a request for permission to appeal to the Supreme Court of Canada were denied."
+            ]
+          }
+        }
       }
-    ]
+    ],
+    "labels": {
+      "caseStudy": "CASE STUDY",
+      "noCaseStudiesFound": "No case studies found for this category.",
+      "viewCaseStudyPdf": "View Case Study PDF",
+      "theChallenge": "The Challenge",
+      "ourApproach": "Our Approach",
+      "theResult": "The Result",
+      "keyTakeaways": "Key Takeaways"
+    }
   },
   "events": {
-    "categories": ["All Events", "Seminars", "Webinars", "Workshops", "Conferences"],
+    "categories": [
+      "All Events",
+      "Seminars",
+      "Webinars",
+      "Workshops",
+      "Conferences"
+    ],
     "items": [
       {
         "id": 1,
@@ -1198,11 +2333,85 @@
         "dateMonth": "MAY",
         "dateYear": "2025",
         "time": "10:00 AM - 01:00 PM",
-        "location": "Dhaka, Bangladesh",
+        "location": "Delhi",
         "title": "Legal Awareness Seminar on Family Law",
         "description": "Join our expert lawyers in this seminar to understand your rights and legal remedies under family law.",
-        "image": "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?q=80&w=800&auto=format&fit=crop",
-        "slug": "legal-awareness-seminar"
+        "image": "/images/law_img_17.jpg",
+        "slug": "legal-awareness-seminar",
+        "details": {
+          "dayStr": "Wednesday",
+          "timeStr": "(GMT +6)",
+          "locationDetails": "LawsEra Conference Hall",
+          "about": "Family law affects everyone at some point in life. This seminar is designed to spread awareness about your legal rights and the remedies available under Bangladeshi family law. Our experienced lawyers will cover key topics and answer your questions.",
+          "features": [
+            {
+              "icon": "User",
+              "title": "Expert Speakers",
+              "subtitle": "Industry Professionals"
+            },
+            {
+              "icon": "MessageSquare",
+              "title": "Interactive Session",
+              "subtitle": "Q&A and Discussion"
+            },
+            {
+              "icon": "CheckSquare",
+              "title": "Useful Resources",
+              "subtitle": "Handouts & Materials"
+            },
+            {
+              "icon": "Users",
+              "title": "Networking",
+              "subtitle": "Connect with Peers"
+            }
+          ],
+          "speakers": [
+            {
+              "image": "/images/team_02.avif",
+              "name": "Adv. Raihanul Islam",
+              "title": "Senior Partner",
+              "description": "Specializes in family law with 15+ years of experience in divorce, custody, and property matters."
+            },
+            {
+              "image": "/images/team_01.avif",
+              "name": "Adv. Nusrat Jahan",
+              "title": "Associate Lawyer",
+              "description": "Expert in marriage registration, maintenance, and women's rights under family law."
+            }
+          ],
+          "agenda": [
+            {
+              "time": "10:00 AM - 10:15 AM",
+              "title": "Registration & Networking",
+              "description": "Welcome tea and participant registration."
+            },
+            {
+              "time": "10:15 AM - 11:00 AM",
+              "title": "Understanding Family Law in Bangladesh",
+              "description": "Overview of key family law concepts and legal rights."
+            },
+            {
+              "time": "11:00 AM - 11:45 AM",
+              "title": "Divorce, Custody & Maintenance",
+              "description": "Legal procedures, rights of spouses and children."
+            },
+            {
+              "time": "11:45 AM - 12:00 PM",
+              "title": "Tea Break",
+              "description": ""
+            },
+            {
+              "time": "12:00 PM - 12:45 PM",
+              "title": "Property Rights & Inheritance",
+              "description": "Rights to property and inheritance laws under family law."
+            },
+            {
+              "time": "12:45 PM - 01:00 PM",
+              "title": "Q&A Session",
+              "description": "Get your questions answered by our experts."
+            }
+          ]
+        }
       },
       {
         "id": 2,
@@ -1214,7 +2423,7 @@
         "location": "Online (Zoom)",
         "title": "Webinar on Business Law & Compliance",
         "description": "An interactive webinar for businesses to stay updated on legal compliance and regulatory changes.",
-        "image": "https://images.unsplash.com/photo-1555848960-6c78a0d4c810?q=80&w=800&auto=format&fit=crop",
+        "image": "/images/law_img_18.jpg",
         "slug": "business-law-webinar"
       },
       {
@@ -1224,10 +2433,10 @@
         "dateMonth": "JUN",
         "dateYear": "2025",
         "time": "11:00 AM - 02:00 PM",
-        "location": "Dhaka, Bangladesh",
+        "location": "Hyderabad",
         "title": "Workshop on Contract Drafting Skills",
         "description": "Hands-on workshop for law students and professionals to improve contract drafting and negotiation skills.",
-        "image": "https://images.unsplash.com/photo-1556761175-5973dc0f32b7?q=80&w=800&auto=format&fit=crop",
+        "image": "/images/law_img_19.jpg",
         "slug": "contract-drafting-workshop"
       },
       {
@@ -1237,10 +2446,10 @@
         "dateMonth": "JUL",
         "dateYear": "2025",
         "time": "09:00 AM - 05:00 PM",
-        "location": "Dhaka, Bangladesh",
+        "location": "Mumbai",
         "title": "Annual Legal Conference 2025",
         "description": "Bringing together legal experts, policymakers, and professionals to discuss emerging legal trends.",
-        "image": "https://images.unsplash.com/photo-1505373877841-8d25f7d46678?q=80&w=800&auto=format&fit=crop",
+        "image": "/images/law_img_20.jpg",
         "slug": "annual-legal-conference-2025"
       }
     ],
@@ -1269,7 +2478,19 @@
         "time": "11:00 AM - 02:00 PM",
         "slug": "contract-drafting-workshop"
       }
-    ]
+    ],
+    "labels": {
+      "registerNow": "REGISTER NOW",
+      "meetOurSpeakers": "Meet Our Speakers",
+      "registerForThisEvent": "Register for This Event",
+      "haveEventInMind": "Have an Event in Mind?",
+      "partnerWithUs": "Partner with Lawsera to organize legal seminars, webinars, or workshops.",
+      "contactUs": "CONTACT US",
+      "upcomingEvents": "Upcoming Events",
+      "viewAllEvents": "VIEW ALL EVENTS",
+      "stayUpdated": "Stay Updated",
+      "subscribeNewsletter": "Subscribe to our newsletter to get the latest updates about our events."
+    }
   },
   "careers": {
     "tagline": "CAREERS",
@@ -1279,51 +2500,165 @@
     "jobs": [
       {
         "id": 1,
+        "slug": "senior-associate-corporate-law",
         "title": "Senior Associate – Corporate Law",
+        "badge": "FULL-TIME POSITION",
         "icon": "briefcase",
         "department": "Corporate Law",
         "experience": "5+ Years Exp.",
         "location": "New York, NY",
         "type": "Full-time",
-        "description": "Handle complex corporate transactions, due diligence and advisory matters."
+        "description": "Handle complex corporate transactions, due diligence and advisory matters.",
+        "summary": "We are seeking an experienced Senior Associate to join our Corporate Law practice. The ideal candidate will have a strong background in mergers & acquisitions, corporate governance, and commercial transactions.",
+        "jobDescription": "As a Senior Associate in our Corporate Law practice, you will work closely with partners and clients on high-stakes transactions. You will lead deal teams, draft and negotiate complex agreements, and provide strategic counsel to corporations, private equity firms, and entrepreneurs. This role offers significant client exposure and a clear path to partnership for outstanding performers.",
+        "responsibilities": [
+          "Lead and manage corporate transactions including M&A, joint ventures, and financing deals",
+          "Draft, review, and negotiate a wide range of corporate and commercial agreements",
+          "Advise clients on corporate governance, compliance, and regulatory matters",
+          "Mentor junior associates and contribute to practice development",
+          "Build and maintain strong client relationships"
+        ],
+        "qualifications": [
+          "JD from an accredited law school",
+          "5+ years of experience in corporate law at a law firm or in-house",
+          "Admitted to practice in New York",
+          "Strong drafting, negotiation, and analytical skills",
+          "Excellent written and verbal communication abilities"
+        ],
+        "offers": [
+          "Competitive compensation and performance bonuses",
+          "Comprehensive health and wellness benefits",
+          "Professional development and CLE support",
+          "Collaborative culture with partnership track opportunities"
+        ]
       },
       {
         "id": 2,
+        "slug": "litigation-associate",
         "title": "Litigation Associate",
+        "badge": "FULL-TIME POSITION",
         "icon": "gavel",
         "department": "Litigation",
         "experience": "3-5 Years Exp.",
         "location": "Chicago, IL",
         "type": "Full-time",
-        "description": "Represent clients in a wide range of litigation matters in state and federal courts."
+        "description": "Represent clients in a wide range of litigation matters in state and federal courts.",
+        "summary": "We are looking for a skilled Litigation Associate to join our dispute resolution team. The ideal candidate thrives in high-pressure environments and has a proven track record in complex commercial litigation.",
+        "jobDescription": "As a Litigation Associate, you will handle all phases of litigation—from pleadings and discovery through trial and appeal. You will appear in court, take and defend depositions, and collaborate with partners on strategy for bet-the-company matters across commercial, employment, and regulatory disputes.",
+        "responsibilities": [
+          "Draft pleadings, motions, briefs, and discovery materials",
+          "Conduct legal research and develop case strategies",
+          "Take and defend depositions and manage discovery processes",
+          "Appear in state and federal court hearings",
+          "Coordinate with clients, experts, and opposing counsel"
+        ],
+        "qualifications": [
+          "JD from an accredited law school",
+          "3–5 years of litigation experience at a law firm",
+          "Admitted to practice in Illinois",
+          "Strong oral advocacy and writing skills",
+          "Ability to manage multiple matters under tight deadlines"
+        ],
+        "offers": [
+          "Competitive base salary and bonus structure",
+          "Health, dental, and vision coverage",
+          "Mentorship from experienced trial lawyers",
+          "Support for bar association and networking activities"
+        ]
       },
       {
         "id": 3,
+        "slug": "paralegal",
         "title": "Paralegal",
+        "badge": "FULL-TIME POSITION",
         "icon": "fileContract",
         "department": "Legal Support",
         "experience": "2+ Years Exp.",
         "location": "Los Angeles, CA",
         "type": "Full-time",
-        "description": "Assist attorneys in legal research, document preparation and case management."
+        "description": "Assist attorneys in legal research, document preparation and case management.",
+        "summary": "We are seeking an organized and detail-oriented Paralegal to support our attorneys across multiple practice areas. The ideal candidate is proactive, tech-savvy, and committed to delivering high-quality work.",
+        "jobDescription": "As a Paralegal, you will play a critical role in case preparation and client service. You will conduct research, prepare filings, organize document productions, and help attorneys stay ahead of deadlines. This is an excellent opportunity to grow within a collaborative legal team.",
+        "responsibilities": [
+          "Assist attorneys with legal research and case preparation",
+          "Draft correspondence, pleadings, and supporting documents",
+          "Organize and manage case files and document databases",
+          "Coordinate filings, hearings, and client communications",
+          "Support discovery, due diligence, and trial preparation"
+        ],
+        "qualifications": [
+          "Paralegal certificate or equivalent experience",
+          "2+ years of law firm or legal department experience",
+          "Strong attention to detail and organizational skills",
+          "Proficiency with Microsoft Office and legal research tools",
+          "Excellent written and verbal communication"
+        ],
+        "offers": [
+          "Competitive hourly or salary package",
+          "Health and wellness benefits",
+          "Paid time off and holiday schedule",
+          "Opportunities for skill development and advancement"
+        ]
       },
       {
         "id": 4,
+        "slug": "legal-intern",
         "title": "Legal Intern",
+        "badge": "INTERNSHIP POSITION",
         "icon": "user",
         "department": "Internship",
         "experience": "0-1 Year Exp.",
         "location": "Multiple Locations",
         "type": "Internship",
-        "description": "Gain hands-on experience and learn from experienced legal professionals."
+        "description": "Gain hands-on experience and learn from experienced legal professionals.",
+        "summary": "Our Legal Internship program offers law students meaningful exposure to real client work. Interns learn from experienced attorneys while contributing to live matters across practice groups.",
+        "jobDescription": "As a Legal Intern, you will support attorneys with research, drafting, and case preparation. You will attend client meetings and hearings when appropriate, receive structured feedback, and build practical skills that prepare you for a successful legal career.",
+        "responsibilities": [
+          "Conduct legal research and summarize findings",
+          "Assist with drafting memos, briefs, and correspondence",
+          "Support attorneys with case organization and filing",
+          "Observe client meetings, depositions, and court proceedings",
+          "Contribute to team projects and firm initiatives"
+        ],
+        "qualifications": [
+          "Currently enrolled in an accredited JD program",
+          "Strong academic record and writing samples",
+          "Interest in litigation, corporate, or related practice areas",
+          "Excellent research and analytical skills",
+          "Professional communication and reliability"
+        ],
+        "offers": [
+          "Hands-on mentoring from practicing attorneys",
+          "Exposure to multiple practice areas",
+          "Structured feedback and learning goals",
+          "Potential pathway to full-time opportunities"
+        ]
       }
     ],
+    "applicationForm": {
+      "title": "Apply for This Position",
+      "locations": [
+        "New York, NY",
+        "Chicago, IL",
+        "Los Angeles, CA",
+        "Denver, CO",
+        "Remote / Other"
+      ],
+      "experienceOptions": [
+        "0–1 Years",
+        "1–3 Years",
+        "3–5 Years",
+        "5–8 Years",
+        "8+ Years"
+      ],
+      "submitLabel": "SUBMIT APPLICATION"
+    },
     "cta": {
       "title": "Don't See the Right Role?",
       "description": "We're always looking for talented and motivated individuals. Send us your resume and we'll keep you in mind for future opportunities.",
       "buttonLabel": "SEND YOUR RESUME",
       "buttonHref": "/contact",
-      "image": "https://images.unsplash.com/photo-1589829085413-56de8ae18c73?q=80&w=600&auto=format&fit=crop"
+      "image": "/images/law_img_21.jpg"
     },
     "features": [
       {
@@ -1360,7 +2695,7 @@
         "address": "123 Justice Way, Suite 500\nNew York, NY 10001, USA",
         "phone": "(212) 555-7890",
         "email": "ny@lawsera.com",
-        "image": "https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?q=80&w=800&auto=format&fit=crop"
+        "image": "/images/law_img_22.jpg"
       },
       {
         "id": 2,
@@ -1369,7 +2704,7 @@
         "address": "200 N. LaSalle St., Suite 1500\nChicago, IL 60601, USA",
         "phone": "(312) 875-4100",
         "email": "chicago@lawsera.com",
-        "image": "https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?q=80&w=800&auto=format&fit=crop"
+        "image": "/images/law_img_23.jpg"
       },
       {
         "id": 3,
@@ -1378,7 +2713,7 @@
         "address": "555 S. Flower St., Suite 2700\nLos Angeles, CA 90071, USA",
         "phone": "(213) 785-6200",
         "email": "la@lawsera.com",
-        "image": "https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?q=80&w=800&auto=format&fit=crop"
+        "image": "/images/law_img_24.jpg"
       },
       {
         "id": 4,
@@ -1387,9 +2722,8 @@
         "address": "1625 Broadway, Suite 1600\nDenver, CO 80202, USA",
         "phone": "(303) 555-0145",
         "email": "denver@lawsera.com",
-        "image": "https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?q=80&w=800&auto=format&fit=crop"
+        "image": "/images/law_img_25.jpg"
       }
-      
     ]
   },
   "clientResource": {
@@ -1397,16 +2731,48 @@
     "titleLine1": "Helpful Resources",
     "titleLine2": "for Our Clients",
     "description": "We believe informed clients make confident decisions. Explore our guides, checklists, and tools designed to help you understand your legal rights and navigate the process with ease.",
-    "image": "https://images.unsplash.com/photo-1589829085413-56de8ae18c73?q=80&w=1000&auto=format&fit=crop",
+    "image": "/images/Banner_02.jpg",
     "topics": [
-      { "id": 1, "title": "Business Law", "icon": "briefcase" },
-      { "id": 2, "title": "Family Law", "icon": "users" },
-      { "id": 3, "title": "Real Estate", "icon": "home" },
-      { "id": 4, "title": "Criminal Law", "icon": "gavel" },
-      { "id": 5, "title": "Personal Injury", "icon": "shield" },
-      { "id": 6, "title": "Employment Law", "icon": "users" },
-      { "id": 7, "title": "Insurance Defence", "icon": "shield" },
-      { "id": 8, "title": "Healthcare", "icon": "activity" }
+      {
+        "id": 1,
+        "title": "Business Law",
+        "icon": "briefcase"
+      },
+      {
+        "id": 2,
+        "title": "Family Law",
+        "icon": "users"
+      },
+      {
+        "id": 3,
+        "title": "Real Estate",
+        "icon": "home"
+      },
+      {
+        "id": 4,
+        "title": "Criminal Law",
+        "icon": "gavel"
+      },
+      {
+        "id": 5,
+        "title": "Personal Injury",
+        "icon": "shield"
+      },
+      {
+        "id": 6,
+        "title": "Employment Law",
+        "icon": "users"
+      },
+      {
+        "id": 7,
+        "title": "Insurance Defence",
+        "icon": "shield"
+      },
+      {
+        "id": 8,
+        "title": "Healthcare",
+        "icon": "activity"
+      }
     ],
     "popularResources": [
       {
@@ -1447,10 +2813,26 @@
       }
     ],
     "downloads": [
-      { "id": 1, "title": "Power of Attorney Template", "icon": "fileText" },
-      { "id": 2, "title": "Demand Letter Template", "icon": "fileText" },
-      { "id": 3, "title": "Client Intake Form", "icon": "fileText" },
-      { "id": 4, "title": "Case Evaluation Form", "icon": "fileText" }
+      {
+        "id": 1,
+        "title": "Power of Attorney Template",
+        "icon": "fileText"
+      },
+      {
+        "id": 2,
+        "title": "Demand Letter Template",
+        "icon": "fileText"
+      },
+      {
+        "id": 3,
+        "title": "Client Intake Form",
+        "icon": "fileText"
+      },
+      {
+        "id": 4,
+        "title": "Case Evaluation Form",
+        "icon": "fileText"
+      }
     ]
   },
   "consultation": {
@@ -1589,10 +2971,22 @@
         "title": "Firm & Information",
         "icon": "landmark",
         "links": [
-          { "label": "Home", "href": "/" },
-          { "label": "About Us", "href": "/about" },
-          { "label": "Why Choose Us", "href": "/why-choose-us" },
-          { "label": "Our Approach", "href": "/our-approach" }
+          {
+            "label": "Home",
+            "href": "/"
+          },
+          {
+            "label": "About Us",
+            "href": "/about"
+          },
+          {
+            "label": "Why Choose Us",
+            "href": "/why-choose-us"
+          },
+          {
+            "label": "Our Approach",
+            "href": "/our-approach"
+          }
         ]
       },
       {
@@ -1600,10 +2994,22 @@
         "title": "Services & Expertise",
         "icon": "calendar",
         "links": [
-          { "label": "Services", "href": "/services" },
-          { "label": "Services Detail", "href": "/services/criminal-law" },
-          { "label": "Industries", "href": "#" },
-          { "label": "Industry Detail", "href": "#" }
+          {
+            "label": "Services",
+            "href": "/services"
+          },
+          {
+            "label": "Services Detail",
+            "href": "/services/criminal-law"
+          },
+          {
+            "label": "Industries",
+            "href": "#"
+          },
+          {
+            "label": "Industry Detail",
+            "href": "#"
+          }
         ]
       },
       {
@@ -1611,10 +3017,22 @@
         "title": "People & Team",
         "icon": "users",
         "links": [
-          { "label": "Our Team", "href": "/team" },
-          { "label": "Team Detail", "href": "/team/richard-feynman" },
-          { "label": "Careers", "href": "/careers" },
-          { "label": "Job Detail", "href": "/careers" }
+          {
+            "label": "Our Team",
+            "href": "/team"
+          },
+          {
+            "label": "Team Detail",
+            "href": "/team/richard-feynman"
+          },
+          {
+            "label": "Careers",
+            "href": "/careers"
+          },
+          {
+            "label": "Job Detail",
+            "href": "/careers/senior-associate-corporate-law"
+          }
         ]
       },
       {
@@ -1622,8 +3040,14 @@
         "title": "Cases & Results",
         "icon": "gavel",
         "links": [
-          { "label": "Case Studies / Representative Matters", "href": "/case-study" },
-          { "label": "Case Study Detail", "href": "/case-study/john-doe-vs-state" }
+          {
+            "label": "Case Studies / Representative Matters",
+            "href": "/case-study"
+          },
+          {
+            "label": "Case Study Detail",
+            "href": "/case-study/john-doe-vs-state"
+          }
         ]
       },
       {
@@ -1631,11 +3055,26 @@
         "title": "Insights & Resources",
         "icon": "fileText",
         "links": [
-          { "label": "Insights / Blog", "href": "/blogs" },
-          { "label": "Blog Detail", "href": "/blogs/legal-implications" },
-          { "label": "Legal Updates", "href": "#" },
-          { "label": "Legal Updates Detail", "href": "#" },
-          { "label": "Client Resources", "href": "/client-resource" }
+          {
+            "label": "Insights / Blog",
+            "href": "/blogs"
+          },
+          {
+            "label": "Blog Detail",
+            "href": "/blogs/legal-implications"
+          },
+          {
+            "label": "Legal Updates",
+            "href": "#"
+          },
+          {
+            "label": "Legal Updates Detail",
+            "href": "#"
+          },
+          {
+            "label": "Client Resources",
+            "href": "/client-resource"
+          }
         ]
       },
       {
@@ -1643,11 +3082,26 @@
         "title": "News & Events",
         "icon": "megaphone",
         "links": [
-          { "label": "News & Media", "href": "/news" },
-          { "label": "Events", "href": "/events" },
-          { "label": "Events Detail", "href": "/events" },
-          { "label": "Publications", "href": "/publications" },
-          { "label": "Publications Detail", "href": "/publications" }
+          {
+            "label": "News & Media",
+            "href": "/news"
+          },
+          {
+            "label": "Events",
+            "href": "/events"
+          },
+          {
+            "label": "Events Detail",
+            "href": "/events"
+          },
+          {
+            "label": "Publications",
+            "href": "/publications"
+          },
+          {
+            "label": "Publications Detail",
+            "href": "/publications"
+          }
         ]
       },
       {
@@ -1655,8 +3109,14 @@
         "title": "Recognition & Trust",
         "icon": "trophy",
         "links": [
-          { "label": "Awards & Recognition", "href": "/awards-recognition" },
-          { "label": "Testimonials", "href": "/testimonials" }
+          {
+            "label": "Awards & Recognition",
+            "href": "/awards-recognition"
+          },
+          {
+            "label": "Testimonials",
+            "href": "/testimonials"
+          }
         ]
       },
       {
@@ -1664,14 +3124,38 @@
         "title": "Other Pages",
         "icon": "shield",
         "links": [
-          { "label": "FAQs", "href": "/faqs" },
-          { "label": "Office Locations", "href": "/offices" },
-          { "label": "Contact Us", "href": "/contact" },
-          { "label": "Book Consultation", "href": "/book-consultation" },
-          { "label": "404 Page", "href": "/404-test-url" },
-          { "label": "Privacy Policy", "href": "/privacy" },
-          { "label": "Terms & Conditions", "href": "/terms-and-conditions" },
-          { "label": "Legal Disclaimer", "href": "#" }
+          {
+            "label": "FAQs",
+            "href": "/faqs"
+          },
+          {
+            "label": "Office Locations",
+            "href": "/offices"
+          },
+          {
+            "label": "Contact Us",
+            "href": "/contact"
+          },
+          {
+            "label": "Book Consultation",
+            "href": "/book-consultation"
+          },
+          {
+            "label": "404 Page",
+            "href": "/404-test-url"
+          },
+          {
+            "label": "Privacy Policy",
+            "href": "/privacy"
+          },
+          {
+            "label": "Terms & Conditions",
+            "href": "/terms-and-conditions"
+          },
+          {
+            "label": "Legal Disclaimer",
+            "href": "#"
+          }
         ]
       }
     ]
@@ -1686,7 +3170,7 @@
         "title": "Corporate & Commercial",
         "description": "End-to-end legal support for businesses at every stage of growth.",
         "icon": "faBuilding",
-        "image": "https://hls-global.in/wp-content/uploads/sites/7/2023/05/legal-newsletter-768x512.jpg",
+        "image": "/images/law_img_26.jpg",
         "link": "/industries/corporate-commercial",
         "slug": "corporate-commercial",
         "details": {
@@ -1697,7 +3181,7 @@
               "We work with businesses, from innovative startups to global enterprises, across every stage of growth. Our corporate and commercial team provides strategic legal counsel to navigate complex transactions, ensure compliance and help you achieve your business objectives with confidence.",
               "With a deep understanding of industry dynamics and commercial realities, we deliver pragmatic solutions that reduce risk, create opportunities and support sustainable success."
             ],
-            "image": "https://images.unsplash.com/photo-1556761175-5973dc0f32d7?q=80&w=800&auto=format&fit=crop",
+            "image": "/images/about-lawyers.jpg",
             "highlights": [
               "EXPERTISE THAT UNDERSTANDS BUSINESS.",
               "ADVICE THAT CREATES OPPORTUNITY.",
@@ -1740,12 +3224,24 @@
             "tagline": "WHY PARTNER WITH US",
             "title": "Your Goals. Our Legal Expertise.",
             "description": "We combine deep commercial insight with strong legal foundations to help businesses make confident decisions, solve complex challenges and achieve their ambitions.",
-            "image": "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?q=80&w=800&auto=format&fit=crop",
+            "image": "/images/about-scales.jpg",
             "features": [
-              { "number": "01", "title": "Practical Solutions" },
-              { "number": "02", "title": "Industry Experience" },
-              { "number": "03", "title": "Proactive Advisory" },
-              { "number": "04", "title": "Long-term Focus" }
+              {
+                "number": "01",
+                "title": "Practical Solutions"
+              },
+              {
+                "number": "02",
+                "title": "Industry Experience"
+              },
+              {
+                "number": "03",
+                "title": "Proactive Advisory"
+              },
+              {
+                "number": "04",
+                "title": "Long-term Focus"
+              }
             ]
           }
         }
@@ -1755,89 +3251,947 @@
         "title": "Banking & Financial Services",
         "description": "Regulatory compliance, risk management, and transactional advisory.",
         "icon": "faLandmark",
-        "image": "https://hls-global.in/wp-content/uploads/sites/7/2023/05/legal-newsletter-768x512.jpg",
-        "link": "/industries"
+        "image": "/images/law_img_01.jpg",
+        "link": "/industries/banking-financial-services",
+        "slug": "banking-financial-services",
+        "details": {
+          "about": {
+            "tagline": "ABOUT THE PRACTICE",
+            "title": "About Our Banking & Financial Services Practice",
+            "paragraphs": [
+              "We work with businesses, from innovative startups to global enterprises, across every stage of growth. Our corporate and commercial team provides strategic legal counsel to navigate complex transactions, ensure compliance and help you achieve your business objectives with confidence.",
+              "With a deep understanding of industry dynamics and commercial realities, we deliver pragmatic solutions that reduce risk, create opportunities and support sustainable success."
+            ],
+            "image": "/images/about-lawyers.jpg",
+            "highlights": [
+              "EXPERTISE THAT UNDERSTANDS BUSINESS.",
+              "ADVICE THAT CREATES OPPORTUNITY.",
+              "RESULTS THAT BUILD LONG-TERM VALUE."
+            ]
+          },
+          "services": {
+            "tagline": "OUR SERVICES",
+            "title": "End-to-End Legal Support for Your Business",
+            "description": "We provide a full spectrum of legal services tailored to the needs of corporate and commercial clients, helping you operate confidently, seize opportunities and stay ahead in an evolving market.",
+            "items": [
+              {
+                "number": "01",
+                "title": "Corporate Structuring & Formation",
+                "description": "Setting the right legal foundation for long-term success."
+              },
+              {
+                "number": "02",
+                "title": "Contracts & Commercial Agreements",
+                "description": "Drafting, reviewing and negotiating agreements that protect your interests."
+              },
+              {
+                "number": "03",
+                "title": "Mergers, Acquisitions & Restructuring",
+                "description": "Strategic support for complex transactions and business transformation."
+              },
+              {
+                "number": "04",
+                "title": "Regulatory Compliance",
+                "description": "Advising on evolving laws and compliance requirements."
+              },
+              {
+                "number": "05",
+                "title": "Corporate Governance",
+                "description": "Strengthening governance to build trust and drive sustainable growth."
+              }
+            ]
+          },
+          "partner": {
+            "tagline": "WHY PARTNER WITH US",
+            "title": "Your Goals. Our Legal Expertise.",
+            "description": "We combine deep commercial insight with strong legal foundations to help businesses make confident decisions, solve complex challenges and achieve their ambitions.",
+            "image": "/images/about-scales.jpg",
+            "features": [
+              {
+                "number": "01",
+                "title": "Practical Solutions"
+              },
+              {
+                "number": "02",
+                "title": "Industry Experience"
+              },
+              {
+                "number": "03",
+                "title": "Proactive Advisory"
+              },
+              {
+                "number": "04",
+                "title": "Long-term Focus"
+              }
+            ]
+          }
+        }
       },
       {
         "id": 3,
         "title": "E-Commerce & Retail",
         "description": "Legal solutions for digital businesses and retail enterprises.",
         "icon": "faShoppingCart",
-        "image": "https://hls-global.in/wp-content/uploads/sites/7/2023/05/legal-newsletter-768x512.jpg",
-        "link": "/industries"
+        "image": "/images/law_img_02.jpg",
+        "link": "/industries/e-commerce-retail",
+        "slug": "e-commerce-retail",
+        "details": {
+          "about": {
+            "tagline": "ABOUT THE PRACTICE",
+            "title": "About Our E-Commerce & Retail Practice",
+            "paragraphs": [
+              "We work with businesses, from innovative startups to global enterprises, across every stage of growth. Our corporate and commercial team provides strategic legal counsel to navigate complex transactions, ensure compliance and help you achieve your business objectives with confidence.",
+              "With a deep understanding of industry dynamics and commercial realities, we deliver pragmatic solutions that reduce risk, create opportunities and support sustainable success."
+            ],
+            "image": "/images/about-lawyers.jpg",
+            "highlights": [
+              "EXPERTISE THAT UNDERSTANDS BUSINESS.",
+              "ADVICE THAT CREATES OPPORTUNITY.",
+              "RESULTS THAT BUILD LONG-TERM VALUE."
+            ]
+          },
+          "services": {
+            "tagline": "OUR SERVICES",
+            "title": "End-to-End Legal Support for Your Business",
+            "description": "We provide a full spectrum of legal services tailored to the needs of corporate and commercial clients, helping you operate confidently, seize opportunities and stay ahead in an evolving market.",
+            "items": [
+              {
+                "number": "01",
+                "title": "Corporate Structuring & Formation",
+                "description": "Setting the right legal foundation for long-term success."
+              },
+              {
+                "number": "02",
+                "title": "Contracts & Commercial Agreements",
+                "description": "Drafting, reviewing and negotiating agreements that protect your interests."
+              },
+              {
+                "number": "03",
+                "title": "Mergers, Acquisitions & Restructuring",
+                "description": "Strategic support for complex transactions and business transformation."
+              },
+              {
+                "number": "04",
+                "title": "Regulatory Compliance",
+                "description": "Advising on evolving laws and compliance requirements."
+              },
+              {
+                "number": "05",
+                "title": "Corporate Governance",
+                "description": "Strengthening governance to build trust and drive sustainable growth."
+              }
+            ]
+          },
+          "partner": {
+            "tagline": "WHY PARTNER WITH US",
+            "title": "Your Goals. Our Legal Expertise.",
+            "description": "We combine deep commercial insight with strong legal foundations to help businesses make confident decisions, solve complex challenges and achieve their ambitions.",
+            "image": "/images/about-scales.jpg",
+            "features": [
+              {
+                "number": "01",
+                "title": "Practical Solutions"
+              },
+              {
+                "number": "02",
+                "title": "Industry Experience"
+              },
+              {
+                "number": "03",
+                "title": "Proactive Advisory"
+              },
+              {
+                "number": "04",
+                "title": "Long-term Focus"
+              }
+            ]
+          }
+        }
       },
       {
         "id": 4,
         "title": "Real Estate & Construction",
         "description": "Advisory across property transactions, development, and disputes.",
         "icon": "faHardHat",
-        "image": "https://hls-global.in/wp-content/uploads/sites/7/2023/05/legal-newsletter-768x512.jpg",
-        "link": "/industries"
+        "image": "/images/law_img_03.jpg",
+        "link": "/industries/real-estate-construction",
+        "slug": "real-estate-construction",
+        "details": {
+          "about": {
+            "tagline": "ABOUT THE PRACTICE",
+            "title": "About Our Real Estate & Construction Practice",
+            "paragraphs": [
+              "We work with businesses, from innovative startups to global enterprises, across every stage of growth. Our corporate and commercial team provides strategic legal counsel to navigate complex transactions, ensure compliance and help you achieve your business objectives with confidence.",
+              "With a deep understanding of industry dynamics and commercial realities, we deliver pragmatic solutions that reduce risk, create opportunities and support sustainable success."
+            ],
+            "image": "/images/about-lawyers.jpg",
+            "highlights": [
+              "EXPERTISE THAT UNDERSTANDS BUSINESS.",
+              "ADVICE THAT CREATES OPPORTUNITY.",
+              "RESULTS THAT BUILD LONG-TERM VALUE."
+            ]
+          },
+          "services": {
+            "tagline": "OUR SERVICES",
+            "title": "End-to-End Legal Support for Your Business",
+            "description": "We provide a full spectrum of legal services tailored to the needs of corporate and commercial clients, helping you operate confidently, seize opportunities and stay ahead in an evolving market.",
+            "items": [
+              {
+                "number": "01",
+                "title": "Corporate Structuring & Formation",
+                "description": "Setting the right legal foundation for long-term success."
+              },
+              {
+                "number": "02",
+                "title": "Contracts & Commercial Agreements",
+                "description": "Drafting, reviewing and negotiating agreements that protect your interests."
+              },
+              {
+                "number": "03",
+                "title": "Mergers, Acquisitions & Restructuring",
+                "description": "Strategic support for complex transactions and business transformation."
+              },
+              {
+                "number": "04",
+                "title": "Regulatory Compliance",
+                "description": "Advising on evolving laws and compliance requirements."
+              },
+              {
+                "number": "05",
+                "title": "Corporate Governance",
+                "description": "Strengthening governance to build trust and drive sustainable growth."
+              }
+            ]
+          },
+          "partner": {
+            "tagline": "WHY PARTNER WITH US",
+            "title": "Your Goals. Our Legal Expertise.",
+            "description": "We combine deep commercial insight with strong legal foundations to help businesses make confident decisions, solve complex challenges and achieve their ambitions.",
+            "image": "/images/about-scales.jpg",
+            "features": [
+              {
+                "number": "01",
+                "title": "Practical Solutions"
+              },
+              {
+                "number": "02",
+                "title": "Industry Experience"
+              },
+              {
+                "number": "03",
+                "title": "Proactive Advisory"
+              },
+              {
+                "number": "04",
+                "title": "Long-term Focus"
+              }
+            ]
+          }
+        }
       },
       {
         "id": 5,
         "title": "Healthcare & Life Sciences",
         "description": "Legal guidance for healthcare providers, pharma, and biotech companies.",
         "icon": "faHeartbeat",
-        "image": "https://hls-global.in/wp-content/uploads/sites/7/2023/05/legal-newsletter-768x512.jpg",
-        "link": "/industries"
+        "image": "/images/law_img_04.jpg",
+        "link": "/industries/healthcare-life-sciences",
+        "slug": "healthcare-life-sciences",
+        "details": {
+          "about": {
+            "tagline": "ABOUT THE PRACTICE",
+            "title": "About Our Healthcare & Life Sciences Practice",
+            "paragraphs": [
+              "We work with businesses, from innovative startups to global enterprises, across every stage of growth. Our corporate and commercial team provides strategic legal counsel to navigate complex transactions, ensure compliance and help you achieve your business objectives with confidence.",
+              "With a deep understanding of industry dynamics and commercial realities, we deliver pragmatic solutions that reduce risk, create opportunities and support sustainable success."
+            ],
+            "image": "/images/about-lawyers.jpg",
+            "highlights": [
+              "EXPERTISE THAT UNDERSTANDS BUSINESS.",
+              "ADVICE THAT CREATES OPPORTUNITY.",
+              "RESULTS THAT BUILD LONG-TERM VALUE."
+            ]
+          },
+          "services": {
+            "tagline": "OUR SERVICES",
+            "title": "End-to-End Legal Support for Your Business",
+            "description": "We provide a full spectrum of legal services tailored to the needs of corporate and commercial clients, helping you operate confidently, seize opportunities and stay ahead in an evolving market.",
+            "items": [
+              {
+                "number": "01",
+                "title": "Corporate Structuring & Formation",
+                "description": "Setting the right legal foundation for long-term success."
+              },
+              {
+                "number": "02",
+                "title": "Contracts & Commercial Agreements",
+                "description": "Drafting, reviewing and negotiating agreements that protect your interests."
+              },
+              {
+                "number": "03",
+                "title": "Mergers, Acquisitions & Restructuring",
+                "description": "Strategic support for complex transactions and business transformation."
+              },
+              {
+                "number": "04",
+                "title": "Regulatory Compliance",
+                "description": "Advising on evolving laws and compliance requirements."
+              },
+              {
+                "number": "05",
+                "title": "Corporate Governance",
+                "description": "Strengthening governance to build trust and drive sustainable growth."
+              }
+            ]
+          },
+          "partner": {
+            "tagline": "WHY PARTNER WITH US",
+            "title": "Your Goals. Our Legal Expertise.",
+            "description": "We combine deep commercial insight with strong legal foundations to help businesses make confident decisions, solve complex challenges and achieve their ambitions.",
+            "image": "/images/about-scales.jpg",
+            "features": [
+              {
+                "number": "01",
+                "title": "Practical Solutions"
+              },
+              {
+                "number": "02",
+                "title": "Industry Experience"
+              },
+              {
+                "number": "03",
+                "title": "Proactive Advisory"
+              },
+              {
+                "number": "04",
+                "title": "Long-term Focus"
+              }
+            ]
+          }
+        }
       },
       {
         "id": 6,
         "title": "Technology, Media & Telecommunications",
         "description": "IP protection, data privacy, contracts, and tech advisory.",
         "icon": "faLaptopCode",
-        "image": "https://hls-global.in/wp-content/uploads/sites/7/2023/05/legal-newsletter-768x512.jpg",
-        "link": "/industries"
+        "image": "/images/law_img_05.jpg",
+        "link": "/industries/technology-media-telecommunications",
+        "slug": "technology-media-telecommunications",
+        "details": {
+          "about": {
+            "tagline": "ABOUT THE PRACTICE",
+            "title": "About Our Technology, Media & Telecommunications Practice",
+            "paragraphs": [
+              "We work with businesses, from innovative startups to global enterprises, across every stage of growth. Our corporate and commercial team provides strategic legal counsel to navigate complex transactions, ensure compliance and help you achieve your business objectives with confidence.",
+              "With a deep understanding of industry dynamics and commercial realities, we deliver pragmatic solutions that reduce risk, create opportunities and support sustainable success."
+            ],
+            "image": "/images/about-lawyers.jpg",
+            "highlights": [
+              "EXPERTISE THAT UNDERSTANDS BUSINESS.",
+              "ADVICE THAT CREATES OPPORTUNITY.",
+              "RESULTS THAT BUILD LONG-TERM VALUE."
+            ]
+          },
+          "services": {
+            "tagline": "OUR SERVICES",
+            "title": "End-to-End Legal Support for Your Business",
+            "description": "We provide a full spectrum of legal services tailored to the needs of corporate and commercial clients, helping you operate confidently, seize opportunities and stay ahead in an evolving market.",
+            "items": [
+              {
+                "number": "01",
+                "title": "Corporate Structuring & Formation",
+                "description": "Setting the right legal foundation for long-term success."
+              },
+              {
+                "number": "02",
+                "title": "Contracts & Commercial Agreements",
+                "description": "Drafting, reviewing and negotiating agreements that protect your interests."
+              },
+              {
+                "number": "03",
+                "title": "Mergers, Acquisitions & Restructuring",
+                "description": "Strategic support for complex transactions and business transformation."
+              },
+              {
+                "number": "04",
+                "title": "Regulatory Compliance",
+                "description": "Advising on evolving laws and compliance requirements."
+              },
+              {
+                "number": "05",
+                "title": "Corporate Governance",
+                "description": "Strengthening governance to build trust and drive sustainable growth."
+              }
+            ]
+          },
+          "partner": {
+            "tagline": "WHY PARTNER WITH US",
+            "title": "Your Goals. Our Legal Expertise.",
+            "description": "We combine deep commercial insight with strong legal foundations to help businesses make confident decisions, solve complex challenges and achieve their ambitions.",
+            "image": "/images/about-scales.jpg",
+            "features": [
+              {
+                "number": "01",
+                "title": "Practical Solutions"
+              },
+              {
+                "number": "02",
+                "title": "Industry Experience"
+              },
+              {
+                "number": "03",
+                "title": "Proactive Advisory"
+              },
+              {
+                "number": "04",
+                "title": "Long-term Focus"
+              }
+            ]
+          }
+        }
       },
       {
         "id": 7,
         "title": "Education",
         "description": "Advisory for educational institutions, EdTech, and training organizations.",
         "icon": "faGraduationCap",
-        "image": "https://hls-global.in/wp-content/uploads/sites/7/2023/05/legal-newsletter-768x512.jpg",
-        "link": "/industries"
+        "image": "/images/law_img_06.jpg",
+        "link": "/industries/education",
+        "slug": "education",
+        "details": {
+          "about": {
+            "tagline": "ABOUT THE PRACTICE",
+            "title": "About Our Education Practice",
+            "paragraphs": [
+              "We work with businesses, from innovative startups to global enterprises, across every stage of growth. Our corporate and commercial team provides strategic legal counsel to navigate complex transactions, ensure compliance and help you achieve your business objectives with confidence.",
+              "With a deep understanding of industry dynamics and commercial realities, we deliver pragmatic solutions that reduce risk, create opportunities and support sustainable success."
+            ],
+            "image": "/images/about-lawyers.jpg",
+            "highlights": [
+              "EXPERTISE THAT UNDERSTANDS BUSINESS.",
+              "ADVICE THAT CREATES OPPORTUNITY.",
+              "RESULTS THAT BUILD LONG-TERM VALUE."
+            ]
+          },
+          "services": {
+            "tagline": "OUR SERVICES",
+            "title": "End-to-End Legal Support for Your Business",
+            "description": "We provide a full spectrum of legal services tailored to the needs of corporate and commercial clients, helping you operate confidently, seize opportunities and stay ahead in an evolving market.",
+            "items": [
+              {
+                "number": "01",
+                "title": "Corporate Structuring & Formation",
+                "description": "Setting the right legal foundation for long-term success."
+              },
+              {
+                "number": "02",
+                "title": "Contracts & Commercial Agreements",
+                "description": "Drafting, reviewing and negotiating agreements that protect your interests."
+              },
+              {
+                "number": "03",
+                "title": "Mergers, Acquisitions & Restructuring",
+                "description": "Strategic support for complex transactions and business transformation."
+              },
+              {
+                "number": "04",
+                "title": "Regulatory Compliance",
+                "description": "Advising on evolving laws and compliance requirements."
+              },
+              {
+                "number": "05",
+                "title": "Corporate Governance",
+                "description": "Strengthening governance to build trust and drive sustainable growth."
+              }
+            ]
+          },
+          "partner": {
+            "tagline": "WHY PARTNER WITH US",
+            "title": "Your Goals. Our Legal Expertise.",
+            "description": "We combine deep commercial insight with strong legal foundations to help businesses make confident decisions, solve complex challenges and achieve their ambitions.",
+            "image": "/images/about-scales.jpg",
+            "features": [
+              {
+                "number": "01",
+                "title": "Practical Solutions"
+              },
+              {
+                "number": "02",
+                "title": "Industry Experience"
+              },
+              {
+                "number": "03",
+                "title": "Proactive Advisory"
+              },
+              {
+                "number": "04",
+                "title": "Long-term Focus"
+              }
+            ]
+          }
+        }
       },
       {
         "id": 8,
         "title": "Startups & Entrepreneurs",
         "description": "From incorporation to funding – legal support at every step.",
         "icon": "faRocket",
-        "image": "https://hls-global.in/wp-content/uploads/sites/7/2023/05/legal-newsletter-768x512.jpg",
-        "link": "/industries"
+        "image": "/images/law_img_07.jpg",
+        "link": "/industries/startups-entrepreneurs",
+        "slug": "startups-entrepreneurs",
+        "details": {
+          "about": {
+            "tagline": "ABOUT THE PRACTICE",
+            "title": "About Our Startups & Entrepreneurs Practice",
+            "paragraphs": [
+              "We work with businesses, from innovative startups to global enterprises, across every stage of growth. Our corporate and commercial team provides strategic legal counsel to navigate complex transactions, ensure compliance and help you achieve your business objectives with confidence.",
+              "With a deep understanding of industry dynamics and commercial realities, we deliver pragmatic solutions that reduce risk, create opportunities and support sustainable success."
+            ],
+            "image": "/images/about-lawyers.jpg",
+            "highlights": [
+              "EXPERTISE THAT UNDERSTANDS BUSINESS.",
+              "ADVICE THAT CREATES OPPORTUNITY.",
+              "RESULTS THAT BUILD LONG-TERM VALUE."
+            ]
+          },
+          "services": {
+            "tagline": "OUR SERVICES",
+            "title": "End-to-End Legal Support for Your Business",
+            "description": "We provide a full spectrum of legal services tailored to the needs of corporate and commercial clients, helping you operate confidently, seize opportunities and stay ahead in an evolving market.",
+            "items": [
+              {
+                "number": "01",
+                "title": "Corporate Structuring & Formation",
+                "description": "Setting the right legal foundation for long-term success."
+              },
+              {
+                "number": "02",
+                "title": "Contracts & Commercial Agreements",
+                "description": "Drafting, reviewing and negotiating agreements that protect your interests."
+              },
+              {
+                "number": "03",
+                "title": "Mergers, Acquisitions & Restructuring",
+                "description": "Strategic support for complex transactions and business transformation."
+              },
+              {
+                "number": "04",
+                "title": "Regulatory Compliance",
+                "description": "Advising on evolving laws and compliance requirements."
+              },
+              {
+                "number": "05",
+                "title": "Corporate Governance",
+                "description": "Strengthening governance to build trust and drive sustainable growth."
+              }
+            ]
+          },
+          "partner": {
+            "tagline": "WHY PARTNER WITH US",
+            "title": "Your Goals. Our Legal Expertise.",
+            "description": "We combine deep commercial insight with strong legal foundations to help businesses make confident decisions, solve complex challenges and achieve their ambitions.",
+            "image": "/images/about-scales.jpg",
+            "features": [
+              {
+                "number": "01",
+                "title": "Practical Solutions"
+              },
+              {
+                "number": "02",
+                "title": "Industry Experience"
+              },
+              {
+                "number": "03",
+                "title": "Proactive Advisory"
+              },
+              {
+                "number": "04",
+                "title": "Long-term Focus"
+              }
+            ]
+          }
+        }
       },
       {
         "id": 9,
         "title": "Manufacturing",
         "description": "Supporting manufacturers with contracts, compliance, supply chain, and operational legal needs.",
         "icon": "faIndustry",
-        "image": "https://hls-global.in/wp-content/uploads/sites/7/2023/05/legal-newsletter-768x512.jpg",
-        "link": "/industries"
+        "image": "/images/law_img_08.jpg",
+        "link": "/industries/manufacturing",
+        "slug": "manufacturing",
+        "details": {
+          "about": {
+            "tagline": "ABOUT THE PRACTICE",
+            "title": "About Our Manufacturing Practice",
+            "paragraphs": [
+              "We work with businesses, from innovative startups to global enterprises, across every stage of growth. Our corporate and commercial team provides strategic legal counsel to navigate complex transactions, ensure compliance and help you achieve your business objectives with confidence.",
+              "With a deep understanding of industry dynamics and commercial realities, we deliver pragmatic solutions that reduce risk, create opportunities and support sustainable success."
+            ],
+            "image": "/images/about-lawyers.jpg",
+            "highlights": [
+              "EXPERTISE THAT UNDERSTANDS BUSINESS.",
+              "ADVICE THAT CREATES OPPORTUNITY.",
+              "RESULTS THAT BUILD LONG-TERM VALUE."
+            ]
+          },
+          "services": {
+            "tagline": "OUR SERVICES",
+            "title": "End-to-End Legal Support for Your Business",
+            "description": "We provide a full spectrum of legal services tailored to the needs of corporate and commercial clients, helping you operate confidently, seize opportunities and stay ahead in an evolving market.",
+            "items": [
+              {
+                "number": "01",
+                "title": "Corporate Structuring & Formation",
+                "description": "Setting the right legal foundation for long-term success."
+              },
+              {
+                "number": "02",
+                "title": "Contracts & Commercial Agreements",
+                "description": "Drafting, reviewing and negotiating agreements that protect your interests."
+              },
+              {
+                "number": "03",
+                "title": "Mergers, Acquisitions & Restructuring",
+                "description": "Strategic support for complex transactions and business transformation."
+              },
+              {
+                "number": "04",
+                "title": "Regulatory Compliance",
+                "description": "Advising on evolving laws and compliance requirements."
+              },
+              {
+                "number": "05",
+                "title": "Corporate Governance",
+                "description": "Strengthening governance to build trust and drive sustainable growth."
+              }
+            ]
+          },
+          "partner": {
+            "tagline": "WHY PARTNER WITH US",
+            "title": "Your Goals. Our Legal Expertise.",
+            "description": "We combine deep commercial insight with strong legal foundations to help businesses make confident decisions, solve complex challenges and achieve their ambitions.",
+            "image": "/images/about-scales.jpg",
+            "features": [
+              {
+                "number": "01",
+                "title": "Practical Solutions"
+              },
+              {
+                "number": "02",
+                "title": "Industry Experience"
+              },
+              {
+                "number": "03",
+                "title": "Proactive Advisory"
+              },
+              {
+                "number": "04",
+                "title": "Long-term Focus"
+              }
+            ]
+          }
+        }
       },
       {
         "id": 10,
         "title": "Government & Public Sector",
         "description": "Legal advisory on policy, contracts, regulations, and public procurement.",
         "icon": "faUniversity",
-        "image": "https://hls-global.in/wp-content/uploads/sites/7/2023/05/legal-newsletter-768x512.jpg",
-        "link": "/industries"
+        "image": "/images/law_img_09.jpg",
+        "link": "/industries/government-public-sector",
+        "slug": "government-public-sector",
+        "details": {
+          "about": {
+            "tagline": "ABOUT THE PRACTICE",
+            "title": "About Our Government & Public Sector Practice",
+            "paragraphs": [
+              "We work with businesses, from innovative startups to global enterprises, across every stage of growth. Our corporate and commercial team provides strategic legal counsel to navigate complex transactions, ensure compliance and help you achieve your business objectives with confidence.",
+              "With a deep understanding of industry dynamics and commercial realities, we deliver pragmatic solutions that reduce risk, create opportunities and support sustainable success."
+            ],
+            "image": "/images/about-lawyers.jpg",
+            "highlights": [
+              "EXPERTISE THAT UNDERSTANDS BUSINESS.",
+              "ADVICE THAT CREATES OPPORTUNITY.",
+              "RESULTS THAT BUILD LONG-TERM VALUE."
+            ]
+          },
+          "services": {
+            "tagline": "OUR SERVICES",
+            "title": "End-to-End Legal Support for Your Business",
+            "description": "We provide a full spectrum of legal services tailored to the needs of corporate and commercial clients, helping you operate confidently, seize opportunities and stay ahead in an evolving market.",
+            "items": [
+              {
+                "number": "01",
+                "title": "Corporate Structuring & Formation",
+                "description": "Setting the right legal foundation for long-term success."
+              },
+              {
+                "number": "02",
+                "title": "Contracts & Commercial Agreements",
+                "description": "Drafting, reviewing and negotiating agreements that protect your interests."
+              },
+              {
+                "number": "03",
+                "title": "Mergers, Acquisitions & Restructuring",
+                "description": "Strategic support for complex transactions and business transformation."
+              },
+              {
+                "number": "04",
+                "title": "Regulatory Compliance",
+                "description": "Advising on evolving laws and compliance requirements."
+              },
+              {
+                "number": "05",
+                "title": "Corporate Governance",
+                "description": "Strengthening governance to build trust and drive sustainable growth."
+              }
+            ]
+          },
+          "partner": {
+            "tagline": "WHY PARTNER WITH US",
+            "title": "Your Goals. Our Legal Expertise.",
+            "description": "We combine deep commercial insight with strong legal foundations to help businesses make confident decisions, solve complex challenges and achieve their ambitions.",
+            "image": "/images/about-scales.jpg",
+            "features": [
+              {
+                "number": "01",
+                "title": "Practical Solutions"
+              },
+              {
+                "number": "02",
+                "title": "Industry Experience"
+              },
+              {
+                "number": "03",
+                "title": "Proactive Advisory"
+              },
+              {
+                "number": "04",
+                "title": "Long-term Focus"
+              }
+            ]
+          }
+        }
       },
       {
         "id": 11,
         "title": "Litigation & Dispute Resolution",
         "description": "Strategic representation in arbitration, litigation, and alternative dispute resolution.",
         "icon": "faGavel",
-        "image": "https://hls-global.in/wp-content/uploads/sites/7/2023/05/legal-newsletter-768x512.jpg",
-        "link": "/industries"
+        "image": "/images/law_img_10.jpg",
+        "link": "/industries/litigation-dispute-resolution",
+        "slug": "litigation-dispute-resolution",
+        "details": {
+          "about": {
+            "tagline": "ABOUT THE PRACTICE",
+            "title": "About Our Litigation & Dispute Resolution Practice",
+            "paragraphs": [
+              "We work with businesses, from innovative startups to global enterprises, across every stage of growth. Our corporate and commercial team provides strategic legal counsel to navigate complex transactions, ensure compliance and help you achieve your business objectives with confidence.",
+              "With a deep understanding of industry dynamics and commercial realities, we deliver pragmatic solutions that reduce risk, create opportunities and support sustainable success."
+            ],
+            "image": "/images/about-lawyers.jpg",
+            "highlights": [
+              "EXPERTISE THAT UNDERSTANDS BUSINESS.",
+              "ADVICE THAT CREATES OPPORTUNITY.",
+              "RESULTS THAT BUILD LONG-TERM VALUE."
+            ]
+          },
+          "services": {
+            "tagline": "OUR SERVICES",
+            "title": "End-to-End Legal Support for Your Business",
+            "description": "We provide a full spectrum of legal services tailored to the needs of corporate and commercial clients, helping you operate confidently, seize opportunities and stay ahead in an evolving market.",
+            "items": [
+              {
+                "number": "01",
+                "title": "Corporate Structuring & Formation",
+                "description": "Setting the right legal foundation for long-term success."
+              },
+              {
+                "number": "02",
+                "title": "Contracts & Commercial Agreements",
+                "description": "Drafting, reviewing and negotiating agreements that protect your interests."
+              },
+              {
+                "number": "03",
+                "title": "Mergers, Acquisitions & Restructuring",
+                "description": "Strategic support for complex transactions and business transformation."
+              },
+              {
+                "number": "04",
+                "title": "Regulatory Compliance",
+                "description": "Advising on evolving laws and compliance requirements."
+              },
+              {
+                "number": "05",
+                "title": "Corporate Governance",
+                "description": "Strengthening governance to build trust and drive sustainable growth."
+              }
+            ]
+          },
+          "partner": {
+            "tagline": "WHY PARTNER WITH US",
+            "title": "Your Goals. Our Legal Expertise.",
+            "description": "We combine deep commercial insight with strong legal foundations to help businesses make confident decisions, solve complex challenges and achieve their ambitions.",
+            "image": "/images/about-scales.jpg",
+            "features": [
+              {
+                "number": "01",
+                "title": "Practical Solutions"
+              },
+              {
+                "number": "02",
+                "title": "Industry Experience"
+              },
+              {
+                "number": "03",
+                "title": "Proactive Advisory"
+              },
+              {
+                "number": "04",
+                "title": "Long-term Focus"
+              }
+            ]
+          }
+        }
       },
       {
         "id": 12,
         "title": "International Business & Cross-Border",
         "description": "Cross-border transactions, international compliance, and global legal advisory.",
         "icon": "faGlobe",
-        "image": "https://hls-global.in/wp-content/uploads/sites/7/2023/05/legal-newsletter-768x512.jpg",
-        "link": "/industries"
+        "image": "/images/law_img_11.jpg",
+        "link": "/industries/international-business-cross-border",
+        "slug": "international-business-cross-border",
+        "details": {
+          "about": {
+            "tagline": "ABOUT THE PRACTICE",
+            "title": "About Our International Business & Cross-Border Practice",
+            "paragraphs": [
+              "We work with businesses, from innovative startups to global enterprises, across every stage of growth. Our corporate and commercial team provides strategic legal counsel to navigate complex transactions, ensure compliance and help you achieve your business objectives with confidence.",
+              "With a deep understanding of industry dynamics and commercial realities, we deliver pragmatic solutions that reduce risk, create opportunities and support sustainable success."
+            ],
+            "image": "/images/about-lawyers.jpg",
+            "highlights": [
+              "EXPERTISE THAT UNDERSTANDS BUSINESS.",
+              "ADVICE THAT CREATES OPPORTUNITY.",
+              "RESULTS THAT BUILD LONG-TERM VALUE."
+            ]
+          },
+          "services": {
+            "tagline": "OUR SERVICES",
+            "title": "End-to-End Legal Support for Your Business",
+            "description": "We provide a full spectrum of legal services tailored to the needs of corporate and commercial clients, helping you operate confidently, seize opportunities and stay ahead in an evolving market.",
+            "items": [
+              {
+                "number": "01",
+                "title": "Corporate Structuring & Formation",
+                "description": "Setting the right legal foundation for long-term success."
+              },
+              {
+                "number": "02",
+                "title": "Contracts & Commercial Agreements",
+                "description": "Drafting, reviewing and negotiating agreements that protect your interests."
+              },
+              {
+                "number": "03",
+                "title": "Mergers, Acquisitions & Restructuring",
+                "description": "Strategic support for complex transactions and business transformation."
+              },
+              {
+                "number": "04",
+                "title": "Regulatory Compliance",
+                "description": "Advising on evolving laws and compliance requirements."
+              },
+              {
+                "number": "05",
+                "title": "Corporate Governance",
+                "description": "Strengthening governance to build trust and drive sustainable growth."
+              }
+            ]
+          },
+          "partner": {
+            "tagline": "WHY PARTNER WITH US",
+            "title": "Your Goals. Our Legal Expertise.",
+            "description": "We combine deep commercial insight with strong legal foundations to help businesses make confident decisions, solve complex challenges and achieve their ambitions.",
+            "image": "/images/about-scales.jpg",
+            "features": [
+              {
+                "number": "01",
+                "title": "Practical Solutions"
+              },
+              {
+                "number": "02",
+                "title": "Industry Experience"
+              },
+              {
+                "number": "03",
+                "title": "Proactive Advisory"
+              },
+              {
+                "number": "04",
+                "title": "Long-term Focus"
+              }
+            ]
+          }
+        }
       }
     ]
+  },
+  "_updatedAt": 1787642595897,
+  "ui": {
+    "buttons": {
+      "readMore": "Read More",
+      "viewAll": "VIEW ALL",
+      "viewDetails": "VIEW DETAILS",
+      "getInTouch": "Get in Touch",
+      "submit": "Submit Application",
+      "register": "REGISTER NOW",
+      "bookConsultation": "BOOK A CONSULTATION",
+      "learnMore": "Learn More",
+      "viewDirections": "VIEW DIRECTIONS",
+      "viewAllPages": "View All Pages",
+      "applyNow": "APPLY NOW",
+      "sendMessage": "SEND MESSAGE",
+      "requestConsultation": "REQUEST CONSULTATION"
+    },
+    "forms": {
+      "fullName": "Full Name",
+      "emailAddress": "Email Address",
+      "phoneNumber": "Phone Number",
+      "practiceArea": "Practice Area",
+      "selectPracticeArea": "Select practice area",
+      "preferredDate": "Preferred Date",
+      "preferredTime": "Preferred Time",
+      "selectTime": "Select time",
+      "briefDescription": "Briefly Describe Your Case",
+      "iAgreeTo": "I agree to the",
+      "privacyPolicy": "Privacy Policy",
+      "allowInfoUse": "and allow my information to be used for scheduling purposes.",
+      "numberOfSeats": "Number of Seats",
+      "yourInfoSafe": "Your information is safe with us. We will never share your details.",
+      "yourInfoSafeMessage": "Your information is safe with us. We respect your privacy."
+    },
+    "contactWidget": {
+      "needHelp": "Need Any Help?",
+      "needHelpDesc": "Need Any Help, Call Us 24/7 For Support",
+      "callUs": "Call Us",
+      "mailUs": "Mail Us",
+      "emailUs": "Email Us",
+      "officeAddress": "Office Address",
+      "weReplyWithin": "We reply within 24 hours"
+    },
+    "footerLinks": {
+      "termsConditions": "Terms & Conditions",
+      "privacyPolicy": "Privacy and Policy"
+    }
+  },
+  "news": {
+    "labels": {
+      "newsAndUpdates": "NEWS & UPDATES",
+      "latestLegalNews": "Latest Legal News & Updates",
+      "stayUpdatedDesc": "Stay updated with the latest legal news, important judgments, law reforms, and key developments."
+    }
   }
 }

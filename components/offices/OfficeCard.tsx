@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import lawseraData from "@/data/lawsera.json";
 import Link from "next/link";
 import { MapPin, Phone, Mail, ArrowRight } from "lucide-react";
 import type { OfficeLocation } from "@/data";
@@ -29,7 +30,7 @@ export default function OfficeCard({ office }: OfficeCardProps) {
         {/* Map Pin and City Name */}
         <div className="flex items-center gap-1.5 text-[#cda872] mb-3">
           <MapPin size={14} className="fill-current" />
-          <span className="text-[11px] font-bold tracking-[0.15em] uppercase">
+          <span className="ls-tagline">
             {office.city}
           </span>
         </div>
@@ -67,9 +68,7 @@ export default function OfficeCard({ office }: OfficeCardProps) {
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center gap-2 px-6 py-2.5 border border-[#cda872] text-[#cda872] text-[11px] font-bold uppercase tracking-wider rounded-sm hover:bg-[#cda872] hover:text-white transition-colors"
-          >
-            VIEW DIRECTIONS
-            <ArrowRight size={14} />
+          >{lawseraData.ui.buttons.viewDirections.toUpperCase()}<ArrowRight size={14} />
           </Link>
         </div>
 
