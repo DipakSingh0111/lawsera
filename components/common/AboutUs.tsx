@@ -4,20 +4,14 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { Scale, Play, ArrowRight } from "lucide-react";
-import { getIcon, site, SectionProps, AboutUsData } from "@/data";
+import { aboutUs, getIcon } from "@/data";
 
 type AboutUsProps = {
   ctaHref?: string;
   ctaLabel?: string;
 };
 
-export default function AboutUs({
-  data: data,
-  ctaHref,
-  ctaLabel,
-  className: className
-}: SectionProps<AboutUsData> & AboutUsProps) {
-  const aboutUs = data || site.aboutUs;
+export default function AboutUs({ ctaHref, ctaLabel }: AboutUsProps) {
   const href = ctaHref ?? aboutUs.cta.href;
   const label = ctaLabel ?? aboutUs.cta.label;
 
@@ -27,11 +21,11 @@ export default function AboutUs({
       <div className="absolute left-[-6%] top-1/2 -translate-y-1/2 opacity-[0.04] pointer-events-none hidden lg:block">
         <Scale size={420} strokeWidth={0.4} className="text-gold" />
       </div>
-      <div className="absolute right-[-5%] top-1/2 -translate-y-1/2 opacity-[0.05] pointer-events-none hidden lg:block">
+      <div className="absolute right-[-5%] top-1/2 -translate-y-1/2 opacity-[0.05] pointer-events-none">
         <Scale size={520} strokeWidth={0.4} className="text-gold" />
       </div>
 
-      <div className="ls-container relative z-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 xl:gap-20 items-center">
           {/* LEFT — image collage (matches reference) */}
           <motion.div
@@ -45,23 +39,22 @@ export default function AboutUs({
               {/* Thin gold geometric frame behind */}
               <span
                 aria-hidden
-                className="absolute -left-3 top-6 bottom-16 w-px bg-gold/50 z-0 hidden sm:block"
+                className="absolute -left-3 top-6 bottom-16 w-px bg-gold/50 z-0"
               />
               <span
                 aria-hidden
-                className="absolute -left-3 top-6 w-10 h-px bg-gold/50 z-0 hidden sm:block"
+                className="absolute -left-3 top-6 w-10 h-px bg-gold/50 z-0"
               />
               <span
                 aria-hidden
-                className="absolute right-8 -top-3 left-10 h-px bg-gold/40 z-0 hidden sm:block"
+                className="absolute right-8 -top-3 left-10 h-px bg-gold/40 z-0"
               />
               <span
                 aria-hidden
-                className="absolute right-8 -top-3 w-px h-10 bg-gold/40 z-0 hidden sm:block"
+                className="absolute right-8 -top-3 w-px h-10 bg-gold/40 z-0"
               />
-
               {/* Main large image */}
-              <div className="absolute top-0 left-0 w-full sm:w-[84%] h-[70%] sm:h-[72%] rounded-[18px] sm:rounded-[22px] overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.14)] z-[1]">
+              <div className="absolute top-0 left-0 w-[84%] h-[72%] rounded-[22px] overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.14)] z-[1]">
                 <Image
                   src={aboutUs.mainImage}
                   alt={aboutUs.mainImageAlt}
@@ -71,32 +64,31 @@ export default function AboutUs({
                   sizes="(max-width: 1024px) 80vw, 420px"
                 />
               </div>
-
               {/* Stats badge — top right of main image */}
               <motion.div
                 initial={{ opacity: 0, y: -10 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.45, delay: 0.3 }}
-                className="absolute top-[4%] right-2 sm:top-[7%] sm:right-0 z-30 flex items-center gap-2 sm:gap-3 bg-[#faf8f4] pl-2.5 pr-3 sm:pl-3.5 sm:pr-5 py-2 sm:py-2.5 rounded-full shadow-[0_12px_32px_rgba(0,0,0,0.12)] border border-[#e8dfd0] max-w-[70%] sm:max-w-none"
+                className="absolute top-[7%] right-0 z-30 flex items-center gap-3 bg-[#faf8f4] pl-3.5 pr-5 py-2.5 rounded-full shadow-[0_12px_32px_rgba(0,0,0,0.12)] border border-[#e8dfd0]"
               >
                 <Scale
-                  size={20}
+                  size={22}
                   strokeWidth={1.35}
                   className="text-[#c5a059] shrink-0"
                 />
-                <div className="leading-none min-w-0">
-                  <p className="text-lg sm:text-[22px] sm:text-2xl font-serif font-bold text-[#1a1512]">
+                <div className="leading-none">
+                  <p className="text-[22px] sm:text-2xl font-serif font-bold text-[#1a1512]">
                     {aboutUs.badge.value}
                   </p>
-                  <p className="text-[10px] sm:text-[12px] text-[#5c6570] font-medium mt-1 truncate">
+                  <p className="text-[12px] text-[#5c6570] font-medium mt-1">
                     {aboutUs.badge.label}
                   </p>
                 </div>
               </motion.div>
 
               {/* Secondary image — bottom right, gold border */}
-              <div className="absolute bottom-16 sm:bottom-20 right-0 w-[55%] sm:w-[58%] h-[42%] sm:h-[48%] rounded-[16px] sm:rounded-[20px] overflow-hidden z-[2] border-[3px] border-[#c5a059] shadow-[0_16px_40px_rgba(0,0,0,0.12)]">
+              <div className="absolute bottom-20 right-0 w-[58%] h-[48%] rounded-[20px] overflow-hidden z-[2] border-[3px] border-[#c5a059] shadow-[0_16px_40px_rgba(0,0,0,0.12)]">
                 <Image
                   src={aboutUs.secondaryImage}
                   alt={aboutUs.secondaryImageAlt}
@@ -113,11 +105,11 @@ export default function AboutUs({
                 aria-label="Play Video"
                 whileHover={{ scale: 1.06 }}
                 transition={{ duration: 0.2 }}
-                className="absolute z-40 left-[30%] sm:left-[34%] bottom-[20%] sm:bottom-[22%] w-[48px] h-[48px] sm:w-[64px] sm:h-[64px] rounded-full bg-[#f3eee6] shadow-[0_10px_28px_rgba(0,0,0,0.16)] flex items-center justify-center cursor-pointer"
+                className="absolute z-40 left-[34%] bottom-[22%] w-[58px] h-[58px] sm:w-[64px] sm:h-[64px] rounded-full bg-[#f3eee6] shadow-[0_10px_28px_rgba(0,0,0,0.16)] flex items-center justify-center cursor-pointer"
               >
-                <span className="w-8 h-8 sm:w-11 sm:h-11 rounded-full bg-white flex items-center justify-center shadow-sm">
+                <span className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white flex items-center justify-center shadow-sm">
                   <Play
-                    size={13}
+                    size={15}
                     className="fill-[#1a1512] text-[#1a1512] ml-0.5"
                   />
                 </span>
@@ -133,10 +125,14 @@ export default function AboutUs({
             transition={{ duration: 0.7, ease: "easeOut" }}
             className="space-y-5 lg:space-y-6"
           >
-            {/* Tagline */}
-            <div className="inline-flex flex-col items-start">
+            {/* Tagline + short line with center diamond */}
+            <div className="space-y-3">
               <span className="ls-tagline">{aboutUs.tagline}</span>
-              <span className="ls-tagline-divider !mx-0" />
+              <div className="flex items-center gap-2">
+                <span className="w-8 h-px bg-gold" />
+                <span className="ls-ornament-diamond" />
+                <span className="w-8 h-px bg-gold" />
+              </div>
             </div>
 
             {/* Title */}
@@ -157,7 +153,7 @@ export default function AboutUs({
             {/* 2×2 features with cross dividers */}
             <div className="pt-2 sm:pt-3">
               <div className="grid grid-cols-1 sm:grid-cols-2">
-                {aboutUs.features.map((feature: any, index: number) => {
+                {aboutUs.features.map((feature, index) => {
                   const Icon = getIcon(feature.icon);
                   const isLeft = index % 2 === 0;
                   const isTop = index < 2;
