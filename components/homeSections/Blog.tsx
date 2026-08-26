@@ -19,17 +19,21 @@ export default function Blog(
     <section className="relative w-full bg-cream text-ink py-10 lg:py-18 font-sans select-none overflow-hidden">
       <div className="ls-container relative z-10">
         {/* Top Header */}
-        <div className="w-full mb-16">
+        <div className="w-full mb-8 lg:mb-10">
           <motion.div
             initial={{ opacity: 0, y: -20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="mb-8"
+            className="mb-2 lg:mb-4"
           >
             <SectionHeader
               tagline={blog.tagline}
-              title={blog.title}
+              title={
+                <span className="whitespace-nowrap text-[28px] sm:text-4xl lg:text-[42px] tracking-tight block mt-2">
+                  {blog.title}
+                </span>
+              }
               description={blog.description}
               align="center"
               size="lg"

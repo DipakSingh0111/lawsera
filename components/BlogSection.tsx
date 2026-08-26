@@ -47,7 +47,7 @@ export default function BlogSection({
             <span className="w-12 h-[2px] bg-[#c59a63]/40" />
           </div>
           {/* Main Title */}
-          <h2 className="text-3xl sm:text-4xl lg:text-3xl font-serif font-bold text-[#0f2a24] tracking-tight">
+          <h2 className="text-1xl sm:text-3xl lg:text-[26px] font-serif font-bold text-[#0f2a24] tracking-tight sm:whitespace-nowrap">
             {blog.title}
           </h2>
           {/* Decorative Diamond Separator */}
