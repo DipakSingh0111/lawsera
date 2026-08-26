@@ -1,9 +1,10 @@
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
-import { Scale, Play, ArrowRight } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Scale, Play, ArrowRight, X } from "lucide-react";
 import { site, getIcon } from "@/data";
 
 type AboutUsProps = {
@@ -12,6 +13,7 @@ type AboutUsProps = {
 };
 
 export default function AboutUs({ ctaHref, ctaLabel }: AboutUsProps) {
+  const [isVideoOpen, setIsVideoOpen] = useState(false);
   const aboutUs = site.aboutUs;
   const href = ctaHref ?? aboutUs.cta.href;
   const label = ctaLabel ?? aboutUs.cta.label;
@@ -103,6 +105,7 @@ export default function AboutUs({ ctaHref, ctaLabel }: AboutUsProps) {
               {/* Play button — sits on bottom-left corner of secondary */}
               <motion.button
                 type="button"
+                onClick={() => setIsVideoOpen(true)}
                 aria-label="Play Video"
                 whileHover={{ scale: 1.06 }}
                 transition={{ duration: 0.2 }}
@@ -203,6 +206,42 @@ export default function AboutUs({ ctaHref, ctaLabel }: AboutUsProps) {
           </motion.div>
         </div>
       </div>
+
+      {/* Video Modal */}
+      <AnimatePresence>
+        {isVideoOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4"
+            onClick={() => setIsVideoOpen(false)}
+          >
+            <motion.div
+              initial={{ scale: 0.95, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.95, opacity: 0 }}
+              className="relative w-full max-w-4xl aspect-video bg-black rounded-2xl overflow-hidden shadow-2xl"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <button
+                type="button"
+                onClick={() => setIsVideoOpen(false)}
+                className="absolute top-4 right-4 z-10 w-10 h-10 bg-white/20 hover:bg-white/40 backdrop-blur-md rounded-full flex items-center justify-center text-white transition-colors"
+              >
+                <X size={20} />
+              </button>
+              <video
+                src="/images/law-video.mp4"
+                className="w-full h-full object-cover"
+                autoPlay
+                controls
+                playsInline
+              />
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }
