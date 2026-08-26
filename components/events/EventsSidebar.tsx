@@ -1,11 +1,17 @@
 "use client";
 
 import Link from "next/link";
-import lawseraData from "@/data/lawsera.json";
+import { site as lawseraData } from "@/data";
 import { Calendar, Clock, ArrowRight } from "lucide-react";
-import { events } from "@/data";
+import { site, SectionProps, EventsData } from "@/data";
 
-export default function EventsSidebar() {
+export default function EventsSidebar(
+  {
+    data: data,
+    className: className
+  }: SectionProps<EventsData> = {}
+) {
+  const events = data || site.events;
   return (
     <aside className="space-y-8 w-full max-w-sm mx-auto lg:mx-0">
       {/* Upcoming Events Widget */}
@@ -17,7 +23,7 @@ export default function EventsSidebar() {
 
         <div className="p-6 flex flex-col flex-1">
           <div className="space-y-6 flex-1">
-            {events.upcomingEvents.map((event, index) => (
+            {events.upcomingEvents.map((event: any, index: number) => (
               <div key={event.id}>
                 <div className="flex gap-4 group cursor-pointer">
                   {/* Date Box */}
@@ -74,7 +80,7 @@ export default function EventsSidebar() {
         <form className="space-y-4" onSubmit={(e) => e.preventDefault()}>
           <input
             type="email"
-            placeholder="Enter your email"
+            placeholder={lawseraData.events.labels?.emailPlaceholder || lawseraData.ui.forms.enterYourEmail}
             className="w-full px-4 py-3 border border-gray-200 rounded-sm text-base focus:outline-none focus:border-[#0a2f2c] transition-colors"
             required
           />
@@ -82,7 +88,8 @@ export default function EventsSidebar() {
             type="submit"
             className="w-full flex items-center justify-center gap-2 py-3 bg-[#0a2f2c] text-white text-[11px] font-bold tracking-widest uppercase rounded-sm hover:bg-[#0d3b38] transition-colors"
           >
-            SUBSCRIBE <ArrowRight size={14} />
+            {lawseraData.events.labels?.subscribeButton || lawseraData.ui.buttons.subscribe}{" "}
+            <ArrowRight size={14} />
           </button>
         </form>
       </div>

@@ -1,14 +1,13 @@
 "use client";
 
 import Image from "next/image";
-import lawseraData from "@/data/lawsera.json";
+import { site as lawseraData } from "@/data";
 import Link from "next/link";
 import { User, Calendar, Clock, ArrowRight } from "lucide-react";
-import type { LegalUpdateItem } from "@/data";
 
 interface Props {
-  post: LegalUpdateItem;
-  relatedPosts: LegalUpdateItem[];
+  post: any;
+  relatedPosts: any[];
 }
 
 export default function LegalUpdateDetailContent({ post, relatedPosts }: Props) {
@@ -16,7 +15,7 @@ export default function LegalUpdateDetailContent({ post, relatedPosts }: Props) 
 
   return (
     <div className="w-full bg-white font-sans py-16">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="ls-container">
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_350px] gap-12 lg:gap-16">
           
           {/* Left Column: Main Content */}
@@ -71,7 +70,7 @@ export default function LegalUpdateDetailContent({ post, relatedPosts }: Props) 
 
             {/* Dynamic Sections */}
             <div className="space-y-10">
-              {post.legalDetails.sections.map((section, idx) => (
+              {post.legalDetails.sections.map((section: any, idx: number) => (
                 <div key={idx} className="space-y-4">
                   {/* Section Title */}
                   <h2 className="text-2xl font-serif font-bold text-[#0a2f2c]">
@@ -81,7 +80,7 @@ export default function LegalUpdateDetailContent({ post, relatedPosts }: Props) 
                   {/* Paragraphs */}
                   {section.paragraphs && (
                     <div className="space-y-4 text-gray-600 leading-[1.8] text-[15px] text-justify">
-                      {section.paragraphs.map((para, pIdx) => (
+                      {section.paragraphs.map((para: any, pIdx: number) => (
                         <p key={pIdx}>{para}</p>
                       ))}
                     </div>
@@ -90,7 +89,7 @@ export default function LegalUpdateDetailContent({ post, relatedPosts }: Props) 
                   {/* Bulleted List */}
                   {section.listItems && (
                     <ul className="space-y-3 pt-2">
-                      {section.listItems.map((item, iIdx) => (
+                      {section.listItems.map((item: any, iIdx: number) => (
                         <li key={iIdx} className="flex gap-3 text-gray-600 text-[15px] leading-[1.8]">
                           {/* Golden Bullet */}
                           <div className="w-1.5 h-1.5 rounded-full bg-[#c5a059] shrink-0 mt-2.5"></div>
@@ -113,7 +112,7 @@ export default function LegalUpdateDetailContent({ post, relatedPosts }: Props) 
             <div className="border border-gray-100 rounded-xl p-6 shadow-sm sticky top-8">
               <h3 className="font-serif font-bold text-xl text-[#0a2f2c] mb-6">{lawseraData.legalUpdates.labels?.relatedPosts}</h3>
               <div className="space-y-6 mb-6">
-                {relatedPosts.slice(0, 3).map((rp) => (
+                {relatedPosts.slice(0, 3).map((rp: any) => (
                   <div key={rp.id} className="flex gap-4 group">
                     <div className="relative w-20 h-20 rounded-lg overflow-hidden shrink-0">
                       <Image 

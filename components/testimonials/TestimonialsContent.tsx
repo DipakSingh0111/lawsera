@@ -3,12 +3,16 @@
 import { useState, useRef } from "react";
 import Image from "next/image";
 import { ArrowLeft, ArrowRight, Quote } from "lucide-react";
-import { testimonials, getIcon } from "@/data";
+import { getIcon, site, SectionProps, TestimonialsData } from "@/data";
 import SquarePagination from "../common/SquarePagination";
 
 const ITEMS_PER_PAGE = 4;
 
-export default function TestimonialsContent() {
+export default function TestimonialsContent({
+  data: data,
+  className: className,
+}: SectionProps<TestimonialsData> = {}) {
+  const testimonials = data || site.testimonials;
   const [currentPage, setCurrentPage] = useState(1);
   const contentRef = useRef<HTMLDivElement>(null);
 
@@ -16,7 +20,7 @@ export default function TestimonialsContent() {
   const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
   const paginatedItems = testimonials.items.slice(
     startIndex,
-    startIndex + ITEMS_PER_PAGE
+    startIndex + ITEMS_PER_PAGE,
   );
 
   const handlePageChange = (page: number) => {
@@ -35,27 +39,18 @@ export default function TestimonialsContent() {
 
   return (
     <div
-      className="w-full bg-[#fdfcfb] py-20 lg:py-28 font-sans select-none min-h-screen"
+      className="w-full bg-[#fdfcfb] py-10 lg:py-14 font-sans select-none min-h-screen"
       ref={contentRef}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
+      <div className="ls-container">
         {/* Header Section */}
         <div className="flex flex-col items-center text-center mb-16">
-          {/* Subtitle */}
-          <div className="flex items-center gap-4 mb-4">
-            <div className="w-12 h-[1px] bg-[#cda872]"></div>
-            <div className="flex items-center gap-2 ls-tagline">
-              {IconComponent && <IconComponent size={16} />}
-              {testimonials.tagline}
-            </div>
-            <div className="w-12 h-[1px] bg-[#cda872]"></div>
+          <div className="flex flex-col items-center mb-1">
+            <span className="ls-tagline">{testimonials.tagline}</span>
+            <span className="ls-tagline-divider" />
           </div>
 
-          {/* Main Title */}
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-serif font-bold text-[#111111] mb-8">
-            {testimonials.title}
-          </h2>
+          <h2 className="ls-title-lg mb-8">{testimonials.title}</h2>
 
           {/* Quote Badge */}
           <div className="flex flex-col items-center relative w-full mb-6">
@@ -72,7 +67,7 @@ export default function TestimonialsContent() {
             <p className="text-gray-600 font-medium text-[15px] max-w-xl text-center px-4">
               {testimonials.description}
             </p>
-            
+
             {/* Navigation Arrows */}
             <div className="flex-1 flex justify-end gap-3 hidden md:flex pr-2">
               <button className="w-10 h-10 rounded-full border border-[#d87d2b] text-[#d87d2b] flex items-center justify-center hover:bg-[#d87d2b] hover:text-white transition-colors">
@@ -87,7 +82,7 @@ export default function TestimonialsContent() {
 
         {/* Grid Section */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 mb-16">
-          {paginatedItems.map((item) => (
+          {paginatedItems.map((item: any) => (
             <div
               key={item.id}
               className="bg-white rounded-lg p-8 md:p-10 shadow-[0_4px_25px_rgba(0,0,0,0.03)] border border-gray-50 border-b-4 border-b-[#d87d2b] relative overflow-hidden group hover:shadow-[0_4px_35px_rgba(0,0,0,0.06)] transition-shadow duration-300 flex flex-col h-full"
@@ -120,8 +115,12 @@ export default function TestimonialsContent() {
                     {item.role}
                   </p>
                   <div className="flex gap-1 text-[#d87d2b]">
-                    {[...Array(item.rating)].map((_, i) => (
-                      <svg key={i} className="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20">
+                    {[...Array(item.rating)].map((_: any, i: number) => (
+                      <svg
+                        key={i}
+                        className="w-3.5 h-3.5 fill-current"
+                        viewBox="0 0 20 20"
+                      >
                         <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
                       </svg>
                     ))}
@@ -145,10 +144,11 @@ export default function TestimonialsContent() {
             onPageChange={handlePageChange}
           />
           <p className="text-[13px] text-gray-500 font-medium mt-4">
-            Showing {startIndex + 1}–{Math.min(startIndex + ITEMS_PER_PAGE, testimonials.items.length)} of {testimonials.items.length} reviews
+            Showing {startIndex + 1}–
+            {Math.min(startIndex + ITEMS_PER_PAGE, testimonials.items.length)}{" "}
+            of {testimonials.items.length} reviews
           </p>
         </div>
-
       </div>
     </div>
   );

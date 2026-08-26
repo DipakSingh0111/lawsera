@@ -6,9 +6,15 @@ import CallToAction from "@/components/about/CallToAction";
 import { pages } from "@/data";
 
 export default function OurApproachPage() {
+  const breadcrumbs = [
+    { label: "Home", href: "/" },
+    { label: "About Us", href: "/about" },
+    { label: pages['our-approach'].title || "Our Approach" },
+  ];
+
   return (
     <main>
-      <PageBanner title={pages.ourApproach.bannerTitle} />
+      <PageBanner title={pages['our-approach'].title} breadcrumbs={breadcrumbs} />
       <OurApproachProcess />
       <Testimonials hideFunFacts />
       <OurValues />

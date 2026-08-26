@@ -1,14 +1,20 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { aboutStats, getIcon } from "@/data";
+import { getIcon, site, SectionProps, AboutStatsData } from "@/data";
 
-export default function AboutStats() {
+export default function AboutStats(
+  {
+    data: data,
+    className: className
+  }: SectionProps<AboutStatsData> = {}
+) {
+  const aboutStats = data || site.aboutStats;
   return (
     <section className="relative w-full bg-[#0a2f2c] text-white py-14 lg:py-16 overflow-hidden select-none">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+      <div className="ls-container">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
-          {aboutStats.map((stat, index) => {
+          {aboutStats.items.map((stat: any, index: number) => {
             const Icon = getIcon(stat.icon);
             return (
               <motion.div

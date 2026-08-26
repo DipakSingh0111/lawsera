@@ -1,27 +1,24 @@
 "use client";
 
-import { sitemap, getIcon } from "@/data";
+import { getIcon, site, SectionProps, SitemapData } from "@/data";
 
-export default function SitemapHeader() {
+export default function SitemapHeader(
+  {
+    data: data,
+    className: className
+  }: SectionProps<SitemapData> = {}
+) {
+  const sitemap = data || site.sitemap;
   const ScaleIcon = getIcon("scale");
 
   return (
     <div className="flex flex-col items-center text-center mb-16 px-4">
-      {/* Tagline & Diamond Divider */}
       <div className="flex flex-col items-center mb-4">
-        <div className="flex items-center gap-4 justify-center">
-          <div className="h-[1px] bg-[#cda872] w-8"></div>
-          <div className="ls-tagline">
-            {sitemap.tagline}
-          </div>
-          <div className="h-[1px] bg-[#cda872] w-8"></div>
-        </div>
+        <span className="ls-tagline">{sitemap.tagline}</span>
+        <span className="ls-tagline-divider" />
       </div>
 
-      {/* Main Title */}
-      <h2 className="text-4xl md:text-5xl lg:text-[54px] font-serif font-bold text-[#0a2f2c] mb-6">
-        {sitemap.title}
-      </h2>
+      <h2 className="ls-title-lg mb-6">{sitemap.title}</h2>
 
       {/* Decorative Scales Divider */}
       <div className="flex items-center gap-3 w-full max-w-[200px] justify-center">

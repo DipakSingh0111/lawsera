@@ -1,12 +1,18 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { process as processData, getIcon } from "@/data";
+import { getIcon, site, SectionProps, ProcessData } from "@/data";
 
 const GOLD = "#c9a06a";
 const BG = "#032e2d";
 
-export default function Process() {
+export default function Process(
+  {
+    data: data,
+    className: className
+  }: SectionProps<ProcessData> = {}
+) {
+  const process = data || site.process;
   return (
     <section
       className="relative w-full text-white py-5 lg:py-15 font-sans overflow-hidden select-none"
@@ -36,28 +42,17 @@ export default function Process() {
         </svg>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 relative z-10">
+      <div className="ls-container relative z-10">
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex flex-col items-center mb-5">
-            <span className="ls-tagline">
-              {processData.tagline}
-            </span>
-            {/* Gold underline with centered dot */}
-            <span
-              className="relative mt-1.5 w-[140px] h-px"
-              style={{ backgroundColor: GOLD }}
-            >
-              <span
-                className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-1.5 h-1.5 rounded-full"
-                style={{ backgroundColor: GOLD }}
-              />
-            </span>
+          <div className="inline-flex flex-col items-center">
+            <span className="ls-tagline">{process.tagline}</span>
+            <span className="ls-tagline-divider !bg-gold after:!bg-gold" />
           </div>
 
-          <h2 className="text-3xl sm:text-4xl lg:text-[46px] font-serif font-bold leading-[1.25] tracking-tight text-white">
-            {processData.title}{" "}
-            <span style={{ color: GOLD }}>{processData.titleHighlight}</span>
+          <h2 className="ls-title-on-dark mt-1">
+            {process.title}{" "}
+            <span className="ls-title-highlight">{process.titleHighlight}</span>
           </h2>
         </div>
 
@@ -83,7 +78,7 @@ export default function Process() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-14 sm:gap-10 lg:gap-6 relative z-10">
-            {processData.steps.map((step, index) => {
+            {process.steps.map((step: any, index: number) => {
               const Icon = getIcon(step.icon);
               return (
                 <motion.div

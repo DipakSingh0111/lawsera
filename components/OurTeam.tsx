@@ -2,13 +2,19 @@ import Image from "next/image";
 import Link from "next/link";
 import { Mail, Phone } from "lucide-react";
 import { FaLinkedinIn } from "react-icons/fa";
-import { team, getIcon } from "@/data";
+import { getIcon, site, SectionProps, TeamData } from "@/data";
 import SectionHeader from "@/components/ui/SectionHeader";
 
-export default function OurTeam() {
+export default function OurTeam(
+  {
+    data: data,
+    className: className
+  }: SectionProps<TeamData> = {}
+) {
+  const team = data || site.team;
   return (
-    <section className="w-full bg-cream py-16 lg:py-20 px-4 sm:px-8 lg:px-16">
-      <div className="max-w-7xl mx-auto">
+    <section className="w-full bg-cream py-16 lg:py-20">
+      <div className="ls-container">
         <SectionHeader
           tagline={team.tagline}
           titleBefore={team.titleBefore}
@@ -21,7 +27,7 @@ export default function OurTeam() {
         />
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {team.members.map((member) => {
+          {team.members.map((member: any) => {
             const BadgeIcon = getIcon(member.icon);
             return (
               <div

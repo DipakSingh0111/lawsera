@@ -1,5 +1,5 @@
 import Image from "next/image";
-import lawseraData from "@/data/lawsera.json";
+import { site as lawseraData } from "@/data";
 import type { ReactNode } from "react";
 import { MapPin, Phone, Mail } from "lucide-react";
 import {
@@ -27,7 +27,7 @@ export default function TeamDetailContent({ member }: TeamDetailContentProps) {
     <>
       {/* Profile overview */}
       <section className="w-full bg-white py-16 lg:py-24 font-sans select-none">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+        <div className="ls-container">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
             {/* Photo */}
             <div className="lg:col-span-5">
@@ -57,7 +57,7 @@ export default function TeamDetailContent({ member }: TeamDetailContentProps) {
 
               {/* Social */}
               <div className="flex items-center gap-3">
-                {member.social.map((item) => {
+                {member.social.map((item: any) => {
                   const SocialIcon =
                     socialIconMap[item.icon as keyof typeof socialIconMap] ??
                     FaLinkedinIn;
@@ -107,7 +107,7 @@ export default function TeamDetailContent({ member }: TeamDetailContentProps) {
 
       {/* Biography + Practice Areas */}
       <section className="w-full bg-[#f7f4ef] py-16 lg:py-24 font-sans select-none">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+        <div className="ls-container">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
             {/* Biography */}
             <div>
@@ -116,7 +116,7 @@ export default function TeamDetailContent({ member }: TeamDetailContentProps) {
               </h3>
               <span className="mt-3 mb-6 block w-14 h-[2px] bg-[#cda872]" />
               <div className="space-y-5">
-                {member.biography.map((paragraph) => (
+                {member.biography.map((paragraph: any) => (
                   <p
                     key={paragraph.slice(0, 24)}
                     className="text-gray-600 text-base sm:text-[15px] leading-relaxed font-light"
@@ -132,7 +132,7 @@ export default function TeamDetailContent({ member }: TeamDetailContentProps) {
               <h3 className="text-2xl sm:text-3xl font-serif font-bold text-[#111111]">{lawseraData.team.labels?.practiceAreas}</h3>
               <span className="mt-3 mb-6 block w-14 h-[2px] bg-[#cda872]" />
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-6">
-                {member.practiceAreas.map((area) => {
+                {member.practiceAreas.map((area: any) => {
                   const Icon = getIcon(area.icon);
                   return (
                     <div key={area.title} className="flex items-center gap-3">

@@ -1,35 +1,30 @@
 "use client";
 
-import { offices, getIcon } from "@/data";
+import { getIcon, site, SectionProps, OfficesData } from "@/data";
 import OfficeCard from "./OfficeCard";
 
-export default function OfficesContent() {
+export default function OfficesContent(
+  {
+    data: data,
+    className: className
+  }: SectionProps<OfficesData> = {}
+) {
+  const offices = data || site.offices;
   const ScaleIcon = getIcon("scale");
 
   return (
     <div className="w-full bg-[#fcfbf9] py-20 lg:py-28 font-sans">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="ls-container">
         
         {/* Header Section */}
         <div className="flex flex-col items-center text-center mb-16">
           
-          {/* Subtitle */}
           <div className="flex flex-col items-center mb-4">
-            <div className="ls-tagline mb-2">
-              {offices.tagline}
-            </div>
-            {/* Diamond Divider */}
-            <div className="flex items-center gap-2 w-16 justify-center">
-              <div className="h-[1px] bg-[#cda872] flex-1"></div>
-              <div className="w-1.5 h-1.5 bg-[#cda872] rotate-45"></div>
-              <div className="h-[1px] bg-[#cda872] flex-1"></div>
-            </div>
+            <span className="ls-tagline">{offices.tagline}</span>
+            <span className="ls-tagline-divider" />
           </div>
-          
-          {/* Main Title */}
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-serif font-bold text-[#0a2f2c] mb-6">
-            {offices.title}
-          </h2>
+
+          <h2 className="ls-title-lg mb-6">{offices.title}</h2>
 
           {/* Decorative Divider */}
           <div className="flex items-center gap-3 mb-8 w-full max-w-[200px] justify-center">
@@ -51,7 +46,7 @@ export default function OfficesContent() {
 
         {/* Grid Section */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          {offices.items.map((office) => (
+          {offices.items.map((office: any) => (
             <OfficeCard key={office.id} office={office} />
           ))}
         </div>

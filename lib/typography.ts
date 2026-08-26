@@ -1,9 +1,11 @@
 /**
- * Lawsera typography — single source for titles & descriptions.
- * Theme: gold tagline, serif title + gold highlight, scale divider, grey desc.
+ * Lawsera typography — screenshot fonts for all taglines & titles.
+ * Tagline: dark teal sans, uppercase, wide tracking
+ * Title: Playfair Display serif + gold highlight
  */
 export const typography = {
   tagline: "ls-tagline",
+  taglineDivider: "ls-tagline-divider",
   title: "ls-title",
   titleLg: "ls-title-lg",
   titleMd: "ls-title-md",

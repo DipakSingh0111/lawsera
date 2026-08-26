@@ -3,7 +3,7 @@ import PageBanner, {
   type BreadcrumbItem,
 } from "@/components/common/PageBanner";
 import JobDetailContent from "@/components/careers/JobDetailContent";
-import { getAllJobSlugs, getJobBySlug } from "@/data";
+import { getAllJobSlugs, getJobBySlug , getPageBanner } from "@/data";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -29,7 +29,7 @@ export default async function CareerDetailPage({ params }: PageProps) {
 
   return (
     <main>
-      <PageBanner title="Career Details" breadcrumbs={breadcrumbs} />
+      <PageBanner title={getPageBanner("career-detail").title || "Career Details"} breadcrumbs={breadcrumbs} />
       <JobDetailContent job={job} />
     </main>
   );

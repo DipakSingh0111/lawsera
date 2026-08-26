@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import lawseraData from "@/data/lawsera.json";
+import { site as lawseraData } from "@/data";
 import Link from "next/link";
 import { MapPin, Phone, Mail, ArrowRight } from "lucide-react";
 import type { OfficeLocation } from "@/data";

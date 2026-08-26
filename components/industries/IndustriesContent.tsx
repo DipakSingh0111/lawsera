@@ -3,25 +3,27 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { industries, getIcon } from "@/data";
+import { getIcon, site, SectionProps, IndustriesData } from "@/data";
 
-export default function IndustriesContent() {
+export default function IndustriesContent(
+  {
+    data: data,
+    className: className
+  }: SectionProps<IndustriesData> = {}
+) {
+  const industries = data || site.industries;
   const ScaleIcon = getIcon("scale");
 
   return (
-    <section className="w-full bg-[#faf8f5] py-14 px-4 sm:px-8 lg:px-12 font-sans">
-      <div className="max-w-7xl mx-auto">
+    <section className="w-full bg-[#faf8f5] py-14 font-sans">
+      <div className="ls-container">
         {/* Header Section */}
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="flex items-center justify-center gap-2 mb-4">
-            <ScaleIcon size={22} className="text-[#c5a059]" />
-            <span className="ls-tagline">
-              {industries.tagline}
-            </span>
+          <div className="flex flex-col items-center mb-4">
+            <span className="ls-tagline">{industries.tagline}</span>
+            <span className="ls-tagline-divider" />
           </div>
-          <h2 className="text-4xl md:text-5xl font-serif font-bold text-[#0a2f2c] mb-6">
-            {industries.title}
-          </h2>
+          <h2 className="ls-title mb-6">{industries.title}</h2>
           <div className="flex items-center justify-center gap-3 mb-6">
             <div className="h-[1px] w-12 bg-[#c5a059]"></div>
             <div className="w-2 h-2 border border-[#c5a059] rotate-45"></div>
@@ -34,7 +36,7 @@ export default function IndustriesContent() {
 
         {/* Industries Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {industries.items.map((industry) => {
+          {industries.items.map((industry: any) => {
             const IconComponent = getIcon(industry.icon as any);
             return (
               <div

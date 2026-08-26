@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import lawseraData from "@/data/lawsera.json";
+import { site as lawseraData } from "@/data";
 import { User, MessageSquare, CheckSquare, Users, Calendar, Clock, MapPin, ArrowRight, Lock, Mail } from "lucide-react";
 import { FaLinkedinIn } from "react-icons/fa";
 import type { EventItem } from "@/data";
@@ -27,7 +27,7 @@ export default function EventDetailContent({ event }: Props) {
 
   return (
     <div className="w-full bg-white font-sans py-16">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="ls-container">
         
         {/* Main Header (Top) */}
         <div className="mb-16">
@@ -90,8 +90,8 @@ export default function EventDetailContent({ event }: Props) {
               </p>
               
               {/* Feature Cards Grid */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
-                {details.features.map((feature, i) => (
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                {details.features.map((feature: any, i: number) => (
                   <div key={i} className="border border-gray-100 rounded-lg p-5 flex flex-col items-center text-center shadow-[0_2px_10px_rgba(0,0,0,0.02)]">
                     <div className="mb-3">
                       {getIcon(feature.icon)}
@@ -107,7 +107,7 @@ export default function EventDetailContent({ event }: Props) {
             <section>
               <h3 className="text-2xl md:text-3xl font-serif font-bold text-[#0a2f2c] mb-8">{lawseraData.events.labels?.meetOurSpeakers}</h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {details.speakers.map((speaker, i) => (
+                {details.speakers.map((speaker: any, i: number) => (
                   <div key={i} className="flex gap-5 border border-gray-100 rounded-lg p-4 shadow-[0_2px_10px_rgba(0,0,0,0.02)] bg-[#fdfdfd]">
                     <div className="relative w-28 h-36 shrink-0 rounded-md overflow-hidden bg-gray-100">
                       <Image 
@@ -144,7 +144,7 @@ export default function EventDetailContent({ event }: Props) {
               </h3>
               
               <div className="relative border-l border-dashed border-gray-200 ml-2 md:ml-32 space-y-12 pb-8">
-                {details.agenda.map((item, i) => (
+                {details.agenda.map((item: any, i: number) => (
                   <div key={i} className="relative pl-8 md:pl-12">
                     {/* Golden Dot */}
                     <div className="absolute top-1.5 -left-1.5 w-3 h-3 bg-[#b37a35] rounded-full ring-4 ring-white" />
@@ -169,7 +169,7 @@ export default function EventDetailContent({ event }: Props) {
           </div>
 
           {/* Right Column (Sidebar) */}
-          <aside className="space-y-8 sticky top-8">
+          <aside className="space-y-8 lg:sticky lg:top-28">
             
             {/* Registration Form */}
             <div className="bg-white border border-gray-100 shadow-[0_5px_30px_rgba(0,0,0,0.05)] rounded-xl overflow-hidden">
@@ -193,7 +193,7 @@ export default function EventDetailContent({ event }: Props) {
                     <label className="block text-[#0a2f2c] text-xs font-bold mb-2">{lawseraData.ui.forms.emailAddress}</label>
                     <input 
                       type="email" 
-                      placeholder="Enter your email" 
+                      placeholder={lawseraData.ui.forms.enterYourEmail} 
                       className="w-full px-4 py-3 border border-gray-200 rounded-md text-sm focus:outline-none focus:border-[#d88924] focus:ring-1 focus:ring-[#d88924] transition-colors bg-[#fdfdfd]"
                       required
                     />

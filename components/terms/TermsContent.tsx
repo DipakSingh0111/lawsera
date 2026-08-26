@@ -1,12 +1,18 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { terms } from "@/data";
+import { site, SectionProps, TermsData } from "@/data";
 
-export default function TermsContent() {
+export default function TermsContent(
+  {
+    data: data,
+    className: className
+  }: SectionProps<TermsData> = {}
+) {
+  const terms = data || site.terms;
   return (
     <div className="w-full bg-[#fdfcfb] py-16 lg:py-24 font-sans text-[#111111]">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto w-full max-w-4xl px-4 sm:px-6 lg:px-8">
         
         {/* Header Section */}
         <motion.div 
@@ -37,7 +43,7 @@ export default function TermsContent() {
 
         {/* Content Sections */}
         <div className="space-y-10">
-          {terms.sections.map((section, index) => (
+          {terms.sections.map((section: any, index: number) => (
             <motion.div
               key={section.id}
               initial={{ opacity: 0, y: 20 }}

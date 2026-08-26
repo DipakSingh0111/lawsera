@@ -1,8 +1,14 @@
 "use client";
 
-import { consultation, getIcon } from "@/data";
+import { getIcon, site, SectionProps, ConsultationData } from "@/data";
 
-export default function ConsultationSteps() {
+export default function ConsultationSteps(
+  {
+    data: data,
+    className: className
+  }: SectionProps<ConsultationData> = {}
+) {
+  const consultation = data || site.consultation;
   return (
     <div className="bg-white border border-gray-200 rounded-lg p-8 sm:p-12 shadow-sm">
       
@@ -20,7 +26,7 @@ export default function ConsultationSteps() {
         {/* Subtle connecting line for desktop (optional, visual enhancement) */}
         <div className="hidden lg:block absolute top-10 left-[12%] right-[12%] h-[1px] bg-gray-100 z-0 pointer-events-none"></div>
 
-        {consultation.steps.items.map((step) => {
+        {consultation.steps.items.map((step: any) => {
           const IconComponent = getIcon(step.icon as any);
           return (
             <div key={step.id} className="flex flex-col items-center text-center relative z-10 px-2 group">

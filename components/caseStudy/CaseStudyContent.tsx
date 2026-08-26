@@ -2,13 +2,19 @@
 
 import { useState, useMemo, useRef } from "react";
 import { LayoutGrid, List, ChevronDown } from "lucide-react";
-import { caseStudies } from "@/data";
+import { site, SectionProps, CaseStudiesData } from "@/data";
 import CaseStudyCard from "./CaseStudyCard";
 import Pagination from "../common/Pagination";
 
 const ITEMS_PER_PAGE = 6;
 
-export default function CaseStudyContent() {
+export default function CaseStudyContent(
+  {
+    data: data,
+    className: className
+  }: SectionProps<CaseStudiesData> = {}
+) {
+  const caseStudies = data || site.caseStudies;
   const [viewMode, setViewMode] = useState<"grid" | "list">("list");
   const [categoryFilter, setCategoryFilter] = useState("All Practice Areas");
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
@@ -17,7 +23,7 @@ export default function CaseStudyContent() {
   // Extract unique categories
   const categories = useMemo(() => {
     const cats = Array.from(
-      new Set(caseStudies.items.map((item) => item.category)),
+      new Set(caseStudies.items.map((item: any) => item.category)),
     );
     return ["All Practice Areas", ...cats];
   }, []);
@@ -61,7 +67,7 @@ export default function CaseStudyContent() {
       className="w-full bg-[#fcfbf9] py-14 lg:py-15 font-sans select-none min-h-screen"
       ref={contentRef}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="ls-container">
         {/* Top Bar */}
         <div className="flex flex-col sm:flex-row justify-between items-center gap-4 mb-10 pb-4 border-b border-gray-200/60">
           {/* Results Count */}
@@ -89,7 +95,7 @@ export default function CaseStudyContent() {
               {isDropdownOpen && (
                 <div className="absolute top-full left-0 right-0 mt-1 bg-white border border-gray-100 shadow-xl z-50 rounded-sm overflow-hidden">
                   <ul className="max-h-60 overflow-y-auto">
-                    {categories.map((cat) => (
+                    {categories.map((cat: any) => (
                       <li key={cat}>
                         <button
                           onClick={() => handleCategoryChange(cat)}
@@ -145,8 +151,8 @@ export default function CaseStudyContent() {
                 : "grid-cols-1"
             }`}
           >
-            {paginatedItems.map((item) => (
-              <CaseStudyCard key={item.id} item={item} viewMode={viewMode} />
+            {paginatedItems.map((item: any) => (
+              <CaseStudyCard key={String((item as any)?.id)} item={item} viewMode={viewMode} />
             ))}
           </div>
         ) : (

@@ -1,14 +1,15 @@
+"use client";
+
 import type { ReactNode } from "react";
 import { Scale } from "lucide-react";
 import { typography } from "@/lib/typography";
+import { Reveal } from "@/components/ui/Reveal";
 
 type Align = "left" | "center";
 
 type SectionHeaderProps = {
   tagline?: string;
-  /** Full title node — use when you need custom markup */
   title?: ReactNode;
-  /** Structured title: "Meet Our" + gold "Legal" + "Experts" */
   titleBefore?: string;
   titleHighlight?: string;
   titleAfter?: string;
@@ -16,11 +17,8 @@ type SectionHeaderProps = {
   align?: Align;
   size?: "default" | "lg" | "md";
   className?: string;
-  /** Gold lines + diamonds around tagline (screenshot style) */
   taglineOrnament?: boolean;
-  /** Scale icon with gold lines between title and description */
   showIconDivider?: boolean;
-  /** Dark background sections (e.g. Services) */
   tone?: "light" | "dark";
   children?: ReactNode;
 };
@@ -31,14 +29,15 @@ const titleClass = {
   md: typography.titleMd,
 } as const;
 
-function TaglineOrnament({ tagline }: { tagline: string }) {
+function TaglineBlock({ tagline, align }: { tagline: string; align: Align }) {
   return (
-    <div className="flex items-center justify-center gap-2.5 sm:gap-3">
-      <span className={typography.ornamentLine} />
-      <span className={typography.ornamentDiamond} />
-      <span className={`${typography.tagline} px-1`}>{tagline}</span>
-      <span className={typography.ornamentDiamond} />
-      <span className={typography.ornamentLine} />
+    <div
+      className={`inline-flex flex-col ${
+        align === "center" ? "items-center" : "items-start"
+      }`}
+    >
+      <span className={typography.tagline}>{tagline}</span>
+      <span className={typography.taglineDivider} />
     </div>
   );
 }
@@ -70,10 +69,7 @@ export default function SectionHeader({
 }: SectionHeaderProps) {
   const isCenter = align === "center";
   const isDark = tone === "dark";
-
-  const resolvedTitleClass = isDark
-    ? typography.titleOnDark
-    : titleClass[size];
+  const resolvedTitleClass = isDark ? typography.titleOnDark : titleClass[size];
 
   const titleContent =
     title ??
@@ -88,43 +84,45 @@ export default function SectionHeader({
     ) : null);
 
   return (
-    <div
-      className={[
-        isCenter ? "text-center mx-auto" : "",
-        "max-w-3xl space-y-4",
-        className,
-      ]
+    <Reveal
+      className={[isCenter ? "text-center mx-auto" : "", "max-w-3xl", className]
         .filter(Boolean)
         .join(" ")}
     >
       {tagline ? (
-        taglineOrnament ? (
-          <TaglineOrnament tagline={tagline} />
-        ) : (
-          <div className={isCenter ? "flex justify-center" : undefined}>
+        <div className={isCenter ? "flex justify-center" : undefined}>
+          {taglineOrnament ? (
+            <TaglineBlock tagline={tagline} align={align} />
+          ) : (
             <span className={typography.tagline}>{tagline}</span>
-          </div>
-        )
+          )}
+        </div>
       ) : null}
 
       {titleContent ? (
-        <h2 className={resolvedTitleClass}>{titleContent}</h2>
+        <h2 className={`${resolvedTitleClass} ${tagline ? "mt-1" : ""}`}>
+          {titleContent}
+        </h2>
       ) : null}
 
-      {showIconDivider ? <IconDivider /> : null}
+      {showIconDivider ? (
+        <div className="mt-4">
+          <IconDivider />
+        </div>
+      ) : null}
 
       {description ? (
         <p
           className={[
             isDark ? typography.descOnDark : typography.desc,
+            "mt-4",
             isCenter ? "mx-auto max-w-2xl" : "max-w-xl",
           ].join(" ")}
         >
           {description}
         </p>
       ) : null}
-
       {children}
-    </div>
+    </Reveal>
   );
 }

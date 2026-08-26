@@ -1,133 +1,101 @@
 "use client";
 
-import { useState } from "react";
-import lawseraData from "@/data/lawsera.json";
+import { useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import {
-  Scale,
-  Calendar,
-  ArrowRight,
-  ChevronLeft,
-  ChevronRight,
-} from "lucide-react";
+import { Scale, Calendar, ArrowRight } from "lucide-react";
+import SquarePagination from "@/components/common/SquarePagination";
+import { site, type NewsMediaItem } from "@/data";
 
-const newsArticles = [
-  {
-    id: 1,
-    title: "New Corporate Compliance Rules Coming into Effect in 2024",
-    date: "26 Sep, 2024",
-    image:
-      "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?q=80&w=800&auto=format&fit=crop",
-    logoText: "NEWS 24",
-    logoSub: "ThinkFirst",
-    badgeBg: "bg-[#0b2265]",
-    link: "/news/1",
-  },
-  {
-    id: 2,
-    title: "Supreme Court Delivers Landmark Judgment on Employment Rights",
-    date: "20 Sep, 2024",
-    image:
-      "https://images.unsplash.com/photo-1541872703-74c5e44368f9?q=80&w=800&auto=format&fit=crop",
-    logoText: "आज तक",
-    badgeBg: "bg-[#e20613]",
-    link: "/news/2",
-  },
-  {
-    id: 3,
-    title: "Our Firm Successfully Represents Client in High-Profile Case",
-    date: "15 Sep, 2024",
-    image:
-      "https://images.unsplash.com/photo-1521791136064-7986c2920216?q=80&w=800&auto=format&fit=crop",
-    logoText: "दैनिक जागरण",
-    badgeBg: "bg-white",
-    isJagran: true,
-    link: "/news/3",
-  },
-  {
-    id: 4,
-    title: "What the Latest Tax Amendments Mean for Individuals and Businesses",
-    date: "10 Sep, 2024",
-    image:
-      "https://images.unsplash.com/photo-1450133064473-71024230f91b?q=80&w=800&auto=format&fit=crop",
-    logoText: "LALLANTOP",
-    badgeBg: "bg-[#e20613]",
-    link: "/news/4",
-  },
-  {
-    id: 5,
-    title: "Upcoming Webinar: Navigating Legal Challenges in 2024",
-    date: "05 Sep, 2024",
-    image:
-      "https://images.unsplash.com/photo-1475721027785-f74eccf877e2?q=80&w=800&auto=format&fit=crop",
-    logoText: "NEWS INDIA",
-    badgeBg: "bg-[#002b66]",
-    link: "/news/5",
-  },
-  {
-    id: 6,
-    title: "Changes in Arbitration Laws: What You Need to Know",
-    date: "01 Sep, 2024",
-    image:
-      "https://images.unsplash.com/photo-1589578527966-fdac0f44566c?q=80&w=800&auto=format&fit=crop",
-    logoText: "INDIA TV",
-    badgeBg: "bg-[#ee4326]",
-    link: "/news/6",
-  },
-];
+const ITEMS_PER_PAGE = 6;
 
-export default function LatestNews() {
-  const [currentPage, setCurrentPage] = useState(1);
-  const totalPages = 10;
+function ChannelBadge({ article }: { article: NewsMediaItem }) {
+  if (article.isJagran) {
+    return (
+      <div className="bg-white px-2.5 py-1.5 shadow-md rounded-md min-w-[78px]">
+        <div className="text-center leading-tight">
+          <span className="block text-[10px] text-[#e20613] font-bold">☀</span>
+          <span className="block text-[11px] font-black text-black tracking-tight">
+            दैनिक जागरण
+          </span>
+        </div>
+      </div>
+    );
+  }
 
   return (
-    <section className="w-full bg-[#fcfbf9] text-[#1a1a1a] py-6 lg:py-16 px-4 sm:px-6 lg:px-8 font-sans">
-      <div className="max-w-7xl mx-auto">
-        {/* Section Header */}
+    <div
+      className={`${article.badgeBg} px-2.5 py-1.5 shadow-md rounded-md min-w-[78px] text-white text-center`}
+    >
+      <span className="block text-[12px] sm:text-[13px] font-black tracking-wide leading-none">
+        {article.logoText}
+      </span>
+      {article.logoSub ? (
+        <span className="mt-1 inline-block bg-[#00a8ff] text-[8px] font-semibold tracking-wide px-1.5 py-0.5 rounded-sm leading-none">
+          {article.logoSub}
+        </span>
+      ) : null}
+    </div>
+  );
+}
+
+export default function LatestNews() {
+  const newsData = site.newsMedia;
+  const newsArticles = newsData.posts;
+  const [currentPage, setCurrentPage] = useState(1);
+  const totalPages = Math.ceil(newsArticles.length / ITEMS_PER_PAGE);
+
+  const paginatedArticles = useMemo(() => {
+    const start = (currentPage - 1) * ITEMS_PER_PAGE;
+    return newsArticles.slice(start, start + ITEMS_PER_PAGE);
+  }, [currentPage, newsArticles]);
+
+  return (
+    <section className="w-full bg-[#fcfbf9] text-[#1a1a1a] py-12 lg:py-16 font-sans">
+      <div className="ls-container">
         <motion.div
-          initial={{ opacity: 0, y: -20 }}
+          initial={{ opacity: 0, y: -16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.5 }}
           className="text-center max-w-3xl mx-auto mb-12"
         >
-          {/* Subtitle with Balance Icon */}
-          <div className="flex items-center justify-center gap-2 mb-2">
-            <Scale size={20} className="text-[#c59a63]" strokeWidth={1.5} />
-            <span className="ls-tagline">{lawseraData.news.labels?.newsAndUpdates}</span>
+          <div className="flex justify-center mb-3">
+            <Scale size={28} className="text-[#c59a63]" strokeWidth={1.4} />
           </div>
 
-          {/* Main Title */}
-          <h2 className="text-2xl sm:text-5xl lg:text-5xl font-serif font-bold text-[#0f2a24] tracking-tight">{lawseraData.news.labels?.latestLegalNews}</h2>
+          <p className="text-[#c59a63] text-[12px] sm:text-[13px] font-bold uppercase tracking-[0.18em] mb-3">
+            {newsData.tagline}
+          </p>
 
-          {/* Decorative Gold Line */}
-          <div className="flex items-center justify-center gap-2 my-4">
-            <div className="w-12 h-[1px] bg-[#c59a63]/50" />
-            <div className="w-2 h-2 rotate-45 border border-[#c59a63]" />
-            <div className="w-12 h-[1px] bg-[#c59a63]/50" />
+          <h2 className="text-[28px] sm:text-[40px] lg:text-[44px] font-serif font-bold text-[#0f2a24] tracking-tight leading-tight">
+            {newsData.title}
+          </h2>
+
+          <div className="flex items-center justify-center my-4">
+            <div className="w-16 h-[2px] bg-[#c59a63]" />
           </div>
 
-          <p className="text-gray-600 text-base sm:text-base font-light max-w-xl mx-auto leading-relaxed">
-            Stay updated with the latest legal news, important judgments, law
-            reforms, and key developments.
+          <p className="text-gray-600 text-[14px] sm:text-[15px] font-light max-w-xl mx-auto leading-relaxed">
+            {newsData.description}
           </p>
         </motion.div>
 
-        {/* News Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16 cursor-pointer">
-          {newsArticles.map((article, index) => (
-            <motion.div
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 mb-14">
+          {paginatedArticles.map((article, index) => (
+            <motion.article
               key={article.id}
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              className="bg-white rounded-2xl border border-gray-100 shadow-[0_4px_20px_rgba(0,0,0,0.03)] overflow-hidden flex flex-col justify-between hover:shadow-[0_10px_30px_rgba(0,0,0,0.08)] transition-all duration-300 group"
+              transition={{ duration: 0.45, delay: index * 0.06 }}
+              className="bg-white rounded-2xl border border-gray-100 shadow-[0_4px_20px_rgba(0,0,0,0.03)] overflow-hidden flex flex-col hover:shadow-[0_10px_30px_rgba(0,0,0,0.08)] transition-shadow duration-300 group"
             >
-              <div>
-                {/* Image & Logo Overlay */}
+              <Link
+                href={`/news/${article.slug}`}
+                className="flex flex-col flex-1"
+              >
                 <div className="relative w-full h-[220px] overflow-hidden bg-gray-100">
                   <Image
                     src={article.image}
@@ -136,150 +104,35 @@ export default function LatestNews() {
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                     className="object-cover group-hover:scale-105 transition-transform duration-500"
                   />
-
-                  {/* Channel Logo Badge */}
-                  <div className="absolute top-4 left-4 rounded-xl overflow-hidden shadow-md z-10">
-                    <div
-                      className={`${article.badgeBg} px-3 py-2 text-white font-bold text-center flex flex-col items-center justify-center min-w-[75px] min-h-[50px]`}
-                    >
-                      {article.isJagran ? (
-                        <div className="text-black text-xs font-bold leading-tight">
-                          <span className="text-red-600 block text-base">
-                            ☀️
-                          </span>
-                          दैनिक जागरण
-                        </div>
-                      ) : (
-                        <>
-                          <span className="text-xs sm:text-base font-black tracking-wider leading-none">
-                            {article.logoText}
-                          </span>
-                          {article.logoSub && (
-                            <span className="text-[9px] font-normal tracking-normal text-yellow-300 block mt-0.5">
-                              {article.logoSub}
-                            </span>
-                          )}
-                        </>
-                      )}
-                    </div>
+                  <div className="absolute top-4 left-4 z-10">
+                    <ChannelBadge article={article} />
                   </div>
                 </div>
 
-                {/* Card Content */}
-                <div className="p-6">
-                  {/* Date */}
-                  <div className="flex items-center gap-2 text-gray-400 text-xs font-medium mb-3">
+                <div className="p-6 flex flex-col flex-1">
+                  <div className="flex items-center gap-2 text-[#c59a63] text-[12px] font-medium mb-3">
                     <Calendar size={14} className="text-[#c59a63]" />
                     <span>{article.date}</span>
                   </div>
 
-                  {/* Title */}
-                  <h3 className="text-lg font-serif font-bold text-[#111111] leading-snug group-hover:text-[#c59a63] transition-colors line-clamp-2">
+                  <h3 className="text-[17px] sm:text-[18px] font-serif font-bold text-[#111111] leading-snug mb-5 group-hover:text-[#0f2a24] transition-colors line-clamp-3">
                     {article.title}
                   </h3>
+                  <span className="mt-auto inline-flex items-center gap-2 text-[12px] font-bold text-[#c59a63] uppercase tracking-[0.12em] group-hover:gap-3 transition-all">
+                    {newsData.labels.readMore}
+                    <ArrowRight size={14} />
+                  </span>
                 </div>
-              </div>
-
-              {/* Read More Link */}
-              <div className="px-6 pb-6 pt-0">
-                <Link
-                  href={article.link}
-                  className="inline-flex items-center gap-2 text-xs font-bold text-[#c59a63] uppercase tracking-wider hover:gap-3 transition-all"
-                >
-                  <span>{lawseraData.ui.buttons.readMore}</span>
-                  <ArrowRight size={14} />
-                </Link>
-              </div>
-            </motion.div>
+              </Link>
+            </motion.article>
           ))}
         </div>
-
-        {/* Pagination Section */}
-        <div className="flex items-center justify-center gap-2">
-          {/* Previous Button */}
-          <button
-            onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 1))}
-            disabled={currentPage === 1}
-            className="w-10 h-10 rounded-xl border border-gray-200 bg-white flex items-center justify-center text-gray-500 hover:border-[#c59a63] hover:text-[#c59a63] disabled:opacity-40 disabled:hover:border-gray-200 disabled:hover:text-gray-500 transition-colors"
-          >
-            <ChevronLeft size={18} />
-          </button>
-
-          {/* Page 1 */}
-          <button
-            onClick={() => setCurrentPage(1)}
-            className={`w-10 h-10 rounded-xl font-medium text-base transition-colors ${
-              currentPage === 1
-                ? "bg-[#0f2a24] text-white"
-                : "bg-white border border-gray-200 text-gray-700 hover:border-[#c59a63]"
-            }`}
-          >
-            1
-          </button>
-
-          {/* Page 2 */}
-          <button
-            onClick={() => setCurrentPage(2)}
-            className={`w-10 h-10 rounded-xl font-medium text-base transition-colors ${
-              currentPage === 2
-                ? "bg-[#0f2a24] text-white"
-                : "bg-white border border-gray-200 text-gray-700 hover:border-[#c59a63]"
-            }`}
-          >
-            2
-          </button>
-
-          {/* Page 3 */}
-          <button
-            onClick={() => setCurrentPage(3)}
-            className={`w-10 h-10 rounded-xl font-medium text-base transition-colors ${
-              currentPage === 3
-                ? "bg-[#0f2a24] text-white"
-                : "bg-white border border-gray-200 text-gray-700 hover:border-[#c59a63]"
-            }`}
-          >
-            3
-          </button>
-
-          {/* Page 4 */}
-          <button
-            onClick={() => setCurrentPage(4)}
-            className={`w-10 h-10 rounded-xl font-medium text-base transition-colors ${
-              currentPage === 4
-                ? "bg-[#0f2a24] text-white"
-                : "bg-white border border-gray-200 text-gray-700 hover:border-[#c59a63]"
-            }`}
-          >
-            4
-          </button>
-
-          {/* Ellipsis */}
-          <span className="w-10 h-10 flex items-center justify-center text-gray-400 font-medium">
-            ...
-          </span>
-
-          {/* Page 10 */}
-          <button
-            onClick={() => setCurrentPage(10)}
-            className={`w-10 h-10 rounded-xl font-medium text-base transition-colors ${
-              currentPage === 10
-                ? "bg-[#0f2a24] text-white"
-                : "bg-white border border-gray-200 text-gray-700 hover:border-[#c59a63]"
-            }`}
-          >
-            10
-          </button>
-
-          {/* Next Button */}
-          <button
-            onClick={() =>
-              setCurrentPage((prev) => Math.min(prev + 1, totalPages))
-            }
-            disabled={currentPage === totalPages}
-            className="w-10 h-10 rounded-xl border border-gray-200 bg-white flex items-center justify-center text-gray-500 hover:border-[#c59a63] hover:text-[#c59a63] disabled:opacity-40 disabled:hover:border-gray-200 disabled:hover:text-gray-500 transition-colors"
-          >
-            <ChevronRight size={18} />
-          </button>
+        <div className="flex justify-center">
+          <SquarePagination
+            currentPage={currentPage}
+            totalPages={totalPages}
+            onPageChange={setCurrentPage}
+          />
         </div>
       </div>
     </section>

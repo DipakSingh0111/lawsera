@@ -12,7 +12,7 @@ import {
   ChevronRight,
 } from "lucide-react";
 import { FaLinkedinIn } from "react-icons/fa";
-import { team, getIcon } from "@/data";
+import { getIcon, site, SectionProps, TeamData } from "@/data";
 import SectionHeader from "@/components/ui/SectionHeader";
 
 // Swiper React components & Modules
@@ -24,14 +24,20 @@ import "swiper/css";
 import "swiper/css/pagination";
 import "swiper/css/navigation";
 
-export default function Team() {
+export default function Team(
+  {
+    data: data,
+    className: className
+  }: SectionProps<TeamData> = {}
+) {
+  const team = data || site.team;
   return (
     <section className="relative w-full bg-cream text-ink py-12 lg:py-16 overflow-hidden font-sans select-none">
       {/* Background Watermarks */}
       <div className="absolute left-[-5%] top-0 w-[350px] lg:w-[480px] h-[600px] opacity-[0.04] pointer-events-none z-0">
         <Image
-          src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?q=80&w=800&auto=format&fit=crop"
-          alt="Lady Justice Watermark"
+          src={team.decorativeImages?.left || site.ui.watermarks.justice}
+          alt={site.ui.watermarks.justiceAlt}
           fill
           className="object-contain object-left-top mix-blend-multiply"
         />
@@ -39,14 +45,14 @@ export default function Team() {
 
       <div className="absolute right-[-5%] top-0 w-[350px] lg:w-[480px] h-[600px] opacity-[0.04] pointer-events-none z-0">
         <Image
-          src="https://images.unsplash.com/photo-1589578527966-fdac0f44566c?q=80&w=800&auto=format&fit=crop"
-          alt="Court Pillars Watermark"
+          src={team.decorativeImages?.right || site.ui.watermarks.pillars}
+          alt={site.ui.watermarks.pillarsAlt}
           fill
           className="object-contain object-right-top mix-blend-multiply"
         />
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className="ls-container relative z-10">
         {/* Section Header */}
         <motion.div
           initial={{ opacity: 0, y: -20 }}
@@ -119,7 +125,7 @@ export default function Team() {
             }}
             className="!pb-8"
           >
-            {team.members.map((member, index) => {
+            {team.members.map((member: any, index: number) => {
               const BadgeIcon = getIcon(member.icon);
               return (
                 <SwiperSlide

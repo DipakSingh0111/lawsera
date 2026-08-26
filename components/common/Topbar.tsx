@@ -10,7 +10,7 @@ import {
   FaPinterestP,
 } from "react-icons/fa6";
 import type { IconType } from "react-icons";
-import { contact, social } from "@/data";
+import { site, SectionProps, ContactData } from "@/data";
 
 const socialIconMap: Record<string, IconType> = {
   facebook: FaFacebookF,
@@ -21,48 +21,47 @@ const socialIconMap: Record<string, IconType> = {
   pinterest: FaPinterestP,
 };
 
-export default function Topbar() {
+export default function Topbar({
+  data,
+}: SectionProps<ContactData> = {}) {
+  const social = site.social;
+  const contact = data || site.contact;
+
   return (
-    <div className="w-full bg-[#f1f5f5] border-b border-[#0d3b38] text-[#0d3b38] px-4 md:px-10 py-2.5 text-xs md:text-base font-sans">
-      <div className="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-4">
-        {/* Left Section */}
-        <div className="flex flex-wrap items-center gap-3 md:gap-5">
-          {/* Phone */}
-          <div className="flex items-center gap-2">
-            <div className="w-7 h-7 rounded-full bg-[#0d3b38] text-[#cda872] flex items-center justify-center text-xs">
-              <Phone size={13} className="fill-current" />
+    <div className="hidden md:block w-full bg-[#f1f5f5] border-b border-[#0d3b38] text-[#0d3b38] py-2 text-[11px] lg:text-sm font-sans">
+      <div className="ls-container flex flex-wrap justify-between items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3 lg:gap-5 min-w-0">
+          <div className="flex items-center gap-2 min-w-0">
+            <div className="w-6 h-6 lg:w-7 lg:h-7 rounded-full bg-[#0d3b38] text-[#cda872] flex items-center justify-center shrink-0">
+              <Phone size={12} className="fill-current" />
             </div>
-            <span>
+            <span className="truncate">
               {contact.phoneLabel}{" "}
               <strong className="font-semibold">{contact.phoneNumber}</strong>
             </span>
           </div>
 
-          <span className="text-[#b0c2c0] hidden sm:inline">|</span>
+          <span className="text-[#b0c2c0] hidden lg:inline">|</span>
 
-          {/* Consultation */}
-          <div className="flex items-center gap-2">
-            <Headset size={18} className="text-[#cda872]" />
+          <div className="hidden lg:flex items-center gap-2">
+            <Headset size={16} className="text-[#cda872] shrink-0" />
             <span>{contact.consultation}</span>
           </div>
 
-          <span className="text-[#b0c2c0] hidden sm:inline">|</span>
+          <span className="text-[#b0c2c0] hidden lg:inline">|</span>
 
-          {/* Availability */}
-          <div className="flex items-center gap-2">
-            <Clock size={18} className="text-[#cda872]" />
+          <div className="hidden lg:flex items-center gap-2">
+            <Clock size={16} className="text-[#cda872] shrink-0" />
             <span>{contact.availability}</span>
           </div>
         </div>
 
-        {/* Right Section - Social Links */}
-        <div className="flex items-center gap-3">
-          <span className="font-semibold tracking-wider text-xs">
+        <div className="hidden md:flex items-center gap-3 shrink-0">
+          <span className="font-semibold tracking-wider text-[10px] lg:text-xs uppercase">
             {social.label}
           </span>
           <span className="text-[#b0c2c0]">|</span>
-
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-3 lg:gap-4">
             {social.links.map((link) => {
               const Icon = socialIconMap[link.icon] ?? FaFacebookF;
               return (
@@ -74,7 +73,7 @@ export default function Topbar() {
                   className="hover:text-[#cda872] transition-colors"
                   aria-label={link.platform}
                 >
-                  <Icon size={14} />
+                  <Icon size={13} />
                 </a>
               );
             })}

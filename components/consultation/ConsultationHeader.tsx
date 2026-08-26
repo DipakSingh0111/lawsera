@@ -1,28 +1,24 @@
 "use client";
 
-import { consultation, getIcon } from "@/data";
+import { getIcon, site, SectionProps, ConsultationData } from "@/data";
 
-export default function ConsultationHeader() {
+export default function ConsultationHeader(
+  {
+    data: data,
+    className: className
+  }: SectionProps<ConsultationData> = {}
+) {
+  const consultation = data || site.consultation;
   const ScaleIcon = getIcon("scale");
 
   return (
     <div className="flex flex-col items-center text-center mb-10 px-4">
-      {/* Tagline & Diamond Divider */}
       <div className="flex flex-col items-center mb-4">
-        <div className="ls-tagline mb-2">
-          {consultation.tagline}
-        </div>
-        <div className="flex items-center gap-2 w-16 justify-center">
-          <div className="h-[1px] bg-[#cda872] flex-1"></div>
-          <div className="w-1.5 h-1.5 bg-[#cda872] rotate-45"></div>
-          <div className="h-[1px] bg-[#cda872] flex-1"></div>
-        </div>
+        <span className="ls-tagline">{consultation.tagline}</span>
+        <span className="ls-tagline-divider" />
       </div>
 
-      {/* Main Title */}
-      <h2 className="text-4xl md:text-5xl lg:text-6xl font-serif font-bold text-[#0a2f2c] mb-6">
-        {consultation.title}
-      </h2>
+      <h2 className="ls-title-lg mb-6">{consultation.title}</h2>
 
       {/* Decorative Divider */}
       <div className="flex items-center gap-3 mb-8 w-full max-w-[200px] justify-center">

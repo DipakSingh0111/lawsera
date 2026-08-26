@@ -3,12 +3,18 @@
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { Check } from "lucide-react";
-import { whyChooseUs } from "@/data";
+import { site, SectionProps, WhyChooseUsData } from "@/data";
 
-export default function WhyChooseUs() {
+export default function WhyChooseUs(
+  {
+    data: data,
+    className: className
+  }: SectionProps<WhyChooseUsData> = {}
+) {
+  const whyChooseUs = data || site.whyChooseUs;
   return (
     <section className="relative w-full bg-white text-[#222222] py-10 lg:py-10 overflow-hidden font-sans select-none">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+      <div className="ls-container">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
           {/* Left content */}
           <motion.div
@@ -37,7 +43,7 @@ export default function WhyChooseUs() {
             </p>
 
             <ul className="space-y-4 pt-2">
-              {whyChooseUs.points.map((point, index) => (
+              {whyChooseUs.points.map((point: any, index: number) => (
                 <motion.li
                   key={point}
                   initial={{ opacity: 0, x: -16 }}

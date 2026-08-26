@@ -1,14 +1,18 @@
 "use client";
 
 import { useState, useRef } from "react";
-import { legalUpdates } from "@/data";
+import { site, type SectionProps, type LegalUpdateData } from "@/data";
 import LegalCard from "./LegalCard";
 import LegalSidebar from "./LegalSidebar";
 import SquarePagination from "../common/SquarePagination";
+import { Reveal, Stagger, StaggerItem } from "@/components/ui/Reveal";
 
 const ITEMS_PER_PAGE = 4;
 
-export default function LegalContent() {
+export default function LegalContent({
+  data,
+}: SectionProps<LegalUpdateData> = {}) {
+  const legalUpdates = data || site.legalUpdates;
   const [currentPage, setCurrentPage] = useState(1);
   const contentRef = useRef<HTMLDivElement>(null);
 
@@ -22,50 +26,52 @@ export default function LegalContent() {
   const handlePageChange = (page: number) => {
     setCurrentPage(page);
     if (contentRef.current) {
-      const yOffset = -100;
       const y =
         contentRef.current.getBoundingClientRect().top +
-        window.pageYOffset +
-        yOffset;
+        window.pageYOffset -
+        100;
       window.scrollTo({ top: y, behavior: "smooth" });
     }
   };
 
   return (
     <div
-      className="w-full bg-[#fcfbf9] py-16 lg:py-24 font-sans select-none min-h-screen"
+      className="w-full bg-[#f7f5f2] py-10 sm:py-14 lg:py-20 font-sans select-none min-h-screen"
       ref={contentRef}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col lg:flex-row gap-10 lg:gap-12">
-          
-          {/* Main Posts Area */}
-          <div className="w-full lg:w-[65%] xl:w-[70%]">
+      <div className="ls-container">
+        <div className="grid grid-cols-1 lg:grid-cols-[1fr_320px] xl:grid-cols-[1fr_340px] gap-8 lg:gap-12 items-start">
+          <div className="min-w-0">
             {legalUpdates.posts.length > 0 ? (
               <>
-                <div className="flex flex-col gap-6">
-                  {paginatedPosts.map((post) => (
-                    <LegalCard key={post.id} post={post} />
+                <Stagger className="space-y-5">
+                  {paginatedPosts.map((post: any) => (
+                    <StaggerItem key={post.id}>
+                      <LegalCard post={post} />
+                    </StaggerItem>
                   ))}
+                </Stagger>
+
+                <div className="mt-10 pt-2">
+                  <SquarePagination
+                    currentPage={currentPage}
+                    totalPages={totalPages}
+                    onPageChange={handlePageChange}
+                  />
                 </div>
-                <SquarePagination
-                  currentPage={currentPage}
-                  totalPages={totalPages}
-                  onPageChange={handlePageChange}
-                />
               </>
             ) : (
-              <div className="text-center py-20 text-gray-500 font-medium bg-white border border-gray-100 rounded-md">
-                No legal updates available at the moment.
+              <div className="text-center py-20 bg-white border border-gray-100 rounded-lg">
+                <h3 className="text-xl font-serif text-[#0a2f2c] font-bold">
+                  No updates available
+                </h3>
               </div>
             )}
           </div>
 
-          {/* Sidebar */}
-          <div className="w-full lg:w-[35%] xl:w-[30%] mt-10 lg:mt-0">
-            <LegalSidebar />
-          </div>
-
+          <Reveal direction="right">
+            <LegalSidebar data={legalUpdates} />
+          </Reveal>
         </div>
       </div>
     </div>

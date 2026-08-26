@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, type FormEvent, type ChangeEvent, type ReactNode } from "react";
-import lawseraData from "@/data/lawsera.json";
 import {
   Briefcase,
   MapPin,
@@ -14,8 +13,7 @@ import {
   Send,
   ChevronDown,
 } from "lucide-react";
-import type { JobItem } from "@/data";
-import { careers, getIcon } from "@/data";
+import { site, getIcon, type JobItem, type CareersData, type SectionProps } from "@/data";
 
 type JobDetailContentProps = {
   job: JobItem;
@@ -40,10 +38,12 @@ function SectionHeading({
   );
 }
 
-function BulletList({ items }: { items: string[] }) {
+function BulletList({ items }: { items?: string[] }) {
+  if (!items || !Array.isArray(items)) return null;
+
   return (
     <ul className="space-y-3">
-      {items.map((item) => (
+      {items.map((item: any) => (
         <li key={item} className="flex items-start gap-3">
           <span className="mt-2 w-1.5 h-1.5 rounded-[2px] bg-[#cda872] flex-shrink-0" />
           <span className="text-[14px] sm:text-[15px] text-gray-600 font-light leading-relaxed">
@@ -55,7 +55,14 @@ function BulletList({ items }: { items: string[] }) {
   );
 }
 
-export default function JobDetailContent({ job }: JobDetailContentProps) {
+export default function JobDetailContent({
+  data,
+  job,
+  className,
+}: SectionProps<CareersData> & JobDetailContentProps) {
+  if (!job) return null;
+
+  const careers = data || site.careers;
   const form = careers.applicationForm;
   const Icon = getIcon(job.icon);
 
@@ -82,7 +89,7 @@ export default function JobDetailContent({ job }: JobDetailContentProps) {
     <div className="w-full bg-white font-sans select-none">
       {/* Job header */}
       <section className="border-b border-gray-100">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-10 lg:py-14">
+        <div className="ls-container py-10 lg:py-14">
           <div className="flex flex-col sm:flex-row gap-6 sm:gap-8 items-start">
             <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-[#f5efe4] flex items-center justify-center text-[#cda872] flex-shrink-0">
               <Icon size={36} strokeWidth={1.4} />
@@ -121,7 +128,7 @@ export default function JobDetailContent({ job }: JobDetailContentProps) {
 
       {/* Body */}
       <section className="py-12 lg:py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+        <div className="ls-container">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
             {/* Left content */}
             <div className="lg:col-span-7 xl:col-span-8 space-y-10">
@@ -207,7 +214,7 @@ export default function JobDetailContent({ job }: JobDetailContentProps) {
                           className={`${inputClass} appearance-none pr-10`}
                         >
                           <option value="" disabled>Select your location</option>
-                          {form.locations.map((loc) => (
+                          {form.locations.map((loc: any) => (
                             <option key={loc} value={loc}>
                               {loc}
                             </option>
@@ -229,7 +236,7 @@ export default function JobDetailContent({ job }: JobDetailContentProps) {
                           className={`${inputClass} appearance-none pr-10`}
                         >
                           <option value="" disabled>Select experience</option>
-                          {form.experienceOptions.map((opt) => (
+                          {form.experienceOptions.map((opt: any) => (
                             <option key={opt} value={opt}>
                               {opt}
                             </option>

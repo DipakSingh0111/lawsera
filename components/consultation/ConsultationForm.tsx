@@ -1,7 +1,7 @@
 "use client";
 
 import { Calendar, ChevronDown } from "lucide-react";
-import lawseraData from "@/data/lawsera.json";
+import { site as lawseraData } from "@/data";
 
 export default function ConsultationForm() {
   return (

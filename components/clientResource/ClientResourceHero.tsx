@@ -1,14 +1,20 @@
 "use client";
 
 import Image from "next/image";
-import { clientResource, getIcon } from "@/data";
+import { getIcon, site, SectionProps, ClientResourceData } from "@/data";
 
-export default function ClientResourceHero() {
+export default function ClientResourceHero(
+  {
+    data: data,
+    className: className
+  }: SectionProps<ClientResourceData> = {}
+) {
+  const clientResource = data || site.clientResource;
   const ScaleIcon = getIcon("scale");
 
   return (
     <div className="w-full bg-[#fdfcfb] pt-16 pb-20 lg:pt-24 lg:pb-28">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="ls-container">
         
         <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
           

@@ -1,56 +1,50 @@
 "use client";
 
-import { Users, ShieldCheck, Award, History } from "lucide-react";
+import { Users, ShieldCheck, Award, History, type LucideIcon } from "lucide-react";
+import { site } from "@/data";
+import { Stagger, StaggerItem } from "@/components/ui/Reveal";
 
-const features = [
-  {
-    icon: Users,
-    title: "Client Focused",
-    desc: "Your case. Your goals. Our priority.",
-  },
-  {
-    icon: ShieldCheck,
-    title: "Confidential & Secure",
-    desc: "We ensure complete privacy and data protection.",
-  },
-  {
-    icon: Award,
-    title: "Experienced Team",
-    desc: "Decades of combined legal expertise on your side.",
-  },
-  {
-    icon: History,
-    title: "Quick Response",
-    desc: "We respond promptly and are always here to help.",
-  },
-];
+const iconMap: Record<string, LucideIcon> = {
+  Users,
+  ShieldCheck,
+  Award,
+  History,
+};
 
 export default function FeaturesList() {
+  const features = site.contact.features;
+
   return (
     <div className="w-full">
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 divide-y sm:divide-y-0 sm:divide-x divide-gray-200/60">
+      <Stagger
+        fast
+        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4"
+      >
         {features.map((item, index) => {
-          const IconComponent = item.icon;
+          const IconComponent = iconMap[item.icon] || Users;
           return (
-            <div
-              key={index}
-              className={`flex flex-col items-center text-center ${
-                index !== 0 ? "pt-6 sm:pt-0" : ""
-              }`}
+            <StaggerItem
+              key={item.title}
+              className={[
+                "flex flex-col items-center text-center px-6 py-2",
+                index < features.length - 1
+                  ? "lg:border-r lg:border-gray-200"
+                  : "",
+              ].join(" ")}
             >
-              <div className="text-[#c59a63] mb-3">
-                <IconComponent size={32} strokeWidth={1.5} />
+              <div className="text-[#cda872] mb-4">
+                <IconComponent size={34} strokeWidth={1.25} />
               </div>
-              <h4 className="text-base font-serif font-bold text-[#111111]">
+              <h4 className="text-[15px] font-sans font-bold text-[#c59a63] leading-none mb-2">
                 {item.title}
               </h4>
-              <p className="text-xs text-gray-500 font-light max-w-[200px] mt-1 leading-relaxed">
-                {item.desc}
+              <p className="text-[13px] text-gray-500 font-light max-w-[200px] leading-relaxed">
+                {item.description}
               </p>
-            </div>
+            </StaggerItem>
           );
         })}
-      </div>
+      </Stagger>
     </div>
   );
 }

@@ -11,7 +11,7 @@ interface ServiceDetailContentProps {
 export default function ServiceDetailContent({ service }: ServiceDetailContentProps) {
   return (
     <div className="w-full bg-white py-16 lg:py-24 font-sans">
-      <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="ls-container">
         <div className="flex flex-col lg:flex-row gap-12 lg:gap-16">
           
           {/* Left Main Content */}

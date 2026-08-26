@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import lawseraData from "@/data/lawsera.json";
+import { site as lawseraData } from "@/data";
 import { Phone, Mail, MapPin, CheckCircle2 } from "lucide-react";
 import type { CaseStudyItem } from "@/data";
 
@@ -10,13 +10,13 @@ export default function CaseStudyDetailContent({
 }: {
   caseStudy: CaseStudyItem;
 }) {
-  if (!caseStudy.details) return null;
+  const details = caseStudy.details || lawseraData.caseStudyDetail.shared;
 
-  const { overview, approach, result } = caseStudy.details;
+  const { overview, approach, result } = details;
 
   return (
     <div className="w-full bg-[#fcfbfa] font-sans">
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <section className="ls-container py-16">
         {/* Top Section: Title & Need Help */}
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_350px] gap-x-12 lg:gap-x-16 gap-y-8 mb-16">
           {/* Left: Title Intro (Row 1) */}
@@ -55,10 +55,10 @@ export default function CaseStudyDetailContent({
                   <div>
                     <h5 className="font-bold text-sm mb-1">{lawseraData.ui.contactWidget.callUs}</h5>
                     <a
-                      href="tel:+12125557890"
+                      href={`tel:${lawseraData.contact.phones[0].replace(/[^0-9+]/g, "")}`}
                       className="text-gray-300 text-sm hover:text-[#c5a059] transition-colors"
                     >
-                      +1 (212) 555-7890
+                      {lawseraData.contact.phones[0]}
                     </a>
                   </div>
                 </div>
@@ -69,12 +69,12 @@ export default function CaseStudyDetailContent({
                     <Mail className="text-[#c5a059] w-5 h-5" />
                   </div>
                   <div>
-                    <h5 className="font-bold text-sm mb-1">{lawseraData.ui.contactWidget.emailUs}</h5>
+                    <h5 className="font-bold text-sm mb-1">{lawseraData.ui.contactWidget.mailUs}</h5>
                     <a
-                      href="mailto:info@lawsera.com"
+                      href={`mailto:${lawseraData.contact.emails[0]}`}
                       className="text-gray-300 text-sm hover:text-[#c5a059] transition-colors"
                     >
-                      info@lawsera.com
+                      {lawseraData.contact.emails[0]}
                     </a>
                   </div>
                 </div>
@@ -87,9 +87,7 @@ export default function CaseStudyDetailContent({
                   <div>
                     <h5 className="font-bold text-sm mb-1">{lawseraData.ui.contactWidget.officeAddress}</h5>
                     <p className="text-gray-300 text-sm leading-relaxed">
-                      123 Justice Avenue, Suite 500
-                      <br />
-                      New York, NY 10001
+                      {lawseraData.contact.addressLines.join(", ")}
                     </p>
                   </div>
                 </div>
@@ -105,7 +103,10 @@ export default function CaseStudyDetailContent({
             {/* Faint Background Image */}
             <div className="absolute right-0 top-0 bottom-0 w-1/2 opacity-[0.15] z-0 pointer-events-none mix-blend-multiply [mask-image:linear-gradient(to_right,transparent,black_20%)] [-webkit-mask-image:linear-gradient(to_right,transparent,black_20%)]">
               <Image
-                src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?q=80&w=800&auto=format&fit=crop"
+                src={
+                  lawseraData.caseStudyDetail.decorativeImages?.overview ||
+                  lawseraData.ui.watermarks.justice
+                }
                 alt=""
                 fill
                 className="object-cover object-right"
@@ -162,7 +163,7 @@ export default function CaseStudyDetailContent({
                     {approach.description}
                   </p>
                   <ul className="space-y-4">
-                    {approach.items.map((item, idx) => (
+                    {approach.items.map((item: any, idx: number) => (
                       <li
                         key={idx}
                         className="flex gap-3 text-sm text-gray-500"
@@ -182,7 +183,10 @@ export default function CaseStudyDetailContent({
             {/* Faint Background Image */}
             <div className="absolute right-0 top-0 bottom-0 w-1/2 opacity-20 z-0 pointer-events-none mix-blend-multiply [mask-image:linear-gradient(to_right,transparent,black_20%)] [-webkit-mask-image:linear-gradient(to_right,transparent,black_20%)]">
               <Image
-                src="https://images.unsplash.com/photo-1589994965851-a8f479c573a9?q=80&w=800&auto=format&fit=crop"
+                src={
+                  lawseraData.caseStudyDetail.decorativeImages?.result ||
+                  lawseraData.ui.watermarks.gavel
+                }
                 alt=""
                 fill
                 className="object-cover object-right"
@@ -214,7 +218,7 @@ export default function CaseStudyDetailContent({
                 </h3>
                 <div className="w-10 h-[2px] bg-[#c5a059] mb-6"></div>
                 <div className="space-y-5">
-                  {result.paragraphs.map((para, idx) => (
+                  {result.paragraphs.map((para: any, idx: number) => (
                     <p
                       key={idx}
                       className="text-gray-500 text-sm leading-[1.8] max-w-2xl text-justify"

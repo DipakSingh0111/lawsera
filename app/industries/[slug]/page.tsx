@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import PageBanner, { BreadcrumbItem } from "@/components/common/PageBanner";
 import IndustryDetailContent from "@/components/industries/IndustryDetailContent";
-import { industries } from "@/data";
+import { site } from "@/data";
 
 interface PageProps {
   params: Promise<{
@@ -10,30 +10,31 @@ interface PageProps {
 }
 
 export async function generateStaticParams() {
-  return industries.items
-    .filter((industry) => industry.slug)
-    .map((industry) => ({
+  return site.industries.items
+    .filter((industry: any) => industry.slug)
+    .map((industry: any) => ({
       slug: industry.slug,
     }));
 }
 
 export default async function IndustryDetailPage({ params }: PageProps) {
   const { slug } = await params;
-  const industry = industries.items.find((s) => s.slug === slug);
+  const industry = site.industries.items.find((s: any) => s.slug === slug);
 
-  if (!industry || !industry.details) {
+  if (!industry) {
     notFound();
   }
 
   const breadcrumbs: BreadcrumbItem[] = [
     { label: "Home", href: "/" },
+    { label: "Services", href: "/services" },
     { label: "Industries", href: "/industries" },
     { label: industry.title },
   ];
 
   return (
     <main>
-      <PageBanner title={industry.title} breadcrumbs={breadcrumbs} />
+      <PageBanner title="Industry Details" breadcrumbs={breadcrumbs} />
       <IndustryDetailContent industry={industry} />
     </main>
   );

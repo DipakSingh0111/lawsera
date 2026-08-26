@@ -1,17 +1,23 @@
 "use client";
 
 import Image from "next/image";
-import lawseraData from "@/data/lawsera.json";
+import { site as lawseraData } from "@/data";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { Calendar, Clock, ArrowRight } from "lucide-react";
-import { blog } from "@/data";
+import { site, SectionProps, BlogData } from "@/data";
 import SectionHeader from "@/components/ui/SectionHeader";
 
-export default function Blog() {
+export default function Blog(
+  {
+    data: data,
+    className: className
+  }: SectionProps<BlogData> = {}
+) {
+  const blog = data || site.blog;
   return (
     <section className="relative w-full bg-cream text-ink py-10 lg:py-18 font-sans select-none overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className="ls-container relative z-10">
         {/* Top Header */}
         <div className="w-full mb-16">
           <motion.div
@@ -48,7 +54,7 @@ export default function Blog() {
 
         {/* 3 Column Blog Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {blog.posts.map((post) => (
+          {blog.posts.map((post: any) => (
             <motion.div
               key={post.id}
               className=" rounded-2xl overflow-hidden shadow-[0_10px_30px_rgba(0,0,0,0.04)] border border-gray-100 flex flex-col justify-between hover:shadow-[0_20px_40px_rgba(197,176,139,0.15)] transition-all duration-300 group"

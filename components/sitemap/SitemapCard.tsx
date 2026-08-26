@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import lawseraData from "@/data/lawsera.json";
+import { site as lawseraData } from "@/data";
 import { ArrowRight } from "lucide-react";
 import { SitemapCategory } from "@/data";
 import { getIcon } from "@/data";
@@ -32,7 +32,7 @@ export default function SitemapCard({ category }: SitemapCardProps) {
 
       {/* Links List */}
       <ul className="flex-1 space-y-3 mb-6 px-2">
-        {category.links.map((link, idx) => (
+        {category.links.map((link: any, idx: number) => (
           <li key={idx} className="flex items-start gap-3">
             <div className="w-1.5 h-1.5 rounded-full bg-[#0a2f2c] mt-2 shrink-0"></div>
             <Link

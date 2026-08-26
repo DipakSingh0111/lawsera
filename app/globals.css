@@ -8,25 +8,28 @@
   --font-serif: var(--font-lawsera-serif), ui-serif, Georgia, "Times New Roman",
     serif;
 
-  /* Theme from section-header reference */
-  --color-brand: #0e1716;
+  /* Screenshot theme palette */
+  --color-brand: #0a2f2c;
   --color-brand-deep: #0d3b38;
-  --color-gold: #c5a059;
-  --color-gold-hover: #b08d45;
-  --color-ink: #0e1716;
+  --color-gold: #b89661;
+  --color-gold-hover: #a6854f;
+  --color-ink: #1a1a1a;
+  --color-tagline: #cda872;
   --color-muted: #6b7280;
   --color-body: #4b5563;
-  --color-cream: #f7f5f2;
+  --color-cream: #faf9f6;
   --color-surface: #f1f5f5;
 }
 
 :root {
   --background: #ffffff;
-  --foreground: #0e1716;
+  --foreground: #1a1a1a;
 }
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
+  scroll-padding-top: 96px;
 }
 
 body {
@@ -36,24 +39,91 @@ body {
   overscroll-behavior: none;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .ls-hover-lift:hover {
+    transform: none;
+  }
+
+  .ls-img-zoom:hover {
+    transform: none;
+  }
+}
+
+/* Site-wide content alignment — navbar, footer, every section */
+.ls-container {
+  @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+}
+
+/* Shared interactive polish */
+a,
+button {
+  transition-property: color, background-color, border-color, opacity, transform, box-shadow;
+  transition-duration: 250ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ls-hover-lift {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+}
+
+.ls-hover-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.08);
+}
+
+.ls-img-zoom {
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ls-img-zoom:hover {
+  transform: scale(1.05);
 }
 
 /* ─────────────────────────────────────────────
-   Lawsera typography (screenshot theme)
-   Tagline → Title → Icon divider → Description
+   Lawsera typography — screenshot reference
+   Tagline: dark teal sans, uppercase, wide tracking
+   Title: Playfair Display serif + gold highlight
    ───────────────────────────────────────────── */
 
 @layer components {
+  /* OUR APPROACH style */
   .ls-tagline {
-    @apply text-[13px] font-bold tracking-[0.25em] text-gold uppercase font-sans leading-none;
+    @apply text-[12px] sm:text-[13px] md:text-[14px] font-bold tracking-[0.16em] sm:tracking-[0.22em] md:tracking-[0.28em] text-tagline uppercase font-sans leading-none;
   }
 
+  /* Under tagline: thin line + center diamond (same color as tagline) */
+  .ls-tagline-divider {
+    @apply relative mx-auto mt-2.5 mb-5 w-16 h-px bg-tagline;
+  }
+
+  .ls-tagline-divider::after {
+    content: "";
+    @apply absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-1.5 h-1.5 rotate-45 bg-tagline;
+  }
+
+  /* Main section titles */
   .ls-title {
-    @apply text-3xl sm:text-4xl lg:text-[44px] font-serif font-bold text-ink leading-[1.2] tracking-tight;
+    @apply text-[28px] sm:text-4xl lg:text-[48px] font-serif font-bold text-ink leading-[1.2] tracking-tight;
   }
 
   .ls-title-lg {
-    @apply text-4xl sm:text-5xl lg:text-[56px] font-serif font-bold text-ink leading-[1.15] tracking-tight;
+    @apply text-[32px] sm:text-5xl lg:text-[56px] font-serif font-bold text-ink leading-[1.15] tracking-tight;
   }
 
   .ls-title-md {
@@ -68,7 +138,7 @@ body {
     @apply text-base sm:text-lg font-serif font-bold text-ink leading-snug;
   }
 
-  /* Gold emphasis word inside titles (e.g. "Legal") */
+  /* e.g. "Powerful Results." */
   .ls-title-highlight {
     @apply text-gold not-italic font-bold;
   }
@@ -82,19 +152,19 @@ body {
   }
 
   .ls-title-on-dark {
-    @apply text-3xl sm:text-4xl lg:text-[44px] font-serif font-bold text-white leading-tight tracking-tight;
+    @apply text-[32px] sm:text-4xl lg:text-[48px] font-serif font-bold text-white leading-tight tracking-tight;
   }
 
   .ls-desc-on-dark {
     @apply text-base text-white/80 font-normal leading-[1.7] font-sans;
   }
 
-  /* Tagline ornament: line + diamond */
+  /* Side ornaments (optional gold accents) */
   .ls-ornament-line {
-    @apply h-px w-10 sm:w-14 bg-gold;
+    @apply h-px w-10 sm:w-14 bg-tagline;
   }
 
   .ls-ornament-diamond {
-    @apply w-1.5 h-1.5 bg-gold rotate-45 shrink-0;
+    @apply w-1.5 h-1.5 bg-tagline rotate-45 shrink-0;
   }
 }

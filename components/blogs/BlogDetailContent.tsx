@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { User, Calendar, MessageCircle, Clock, ArrowRight, Quote, Scale } from "lucide-react";
 import type { BlogPost } from "@/data";
+import { site } from "@/data";
 
 interface Props {
   post: BlogPost;
@@ -15,7 +16,7 @@ export default function BlogDetailContent({ post, recentPosts }: Props) {
 
   return (
     <div className="w-full bg-white font-sans py-16">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="ls-container">
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_350px] gap-12 lg:gap-16">
           
           {/* Left Column: Blog Content */}
@@ -69,7 +70,7 @@ export default function BlogDetailContent({ post, recentPosts }: Props) {
 
             {/* Paragraphs 1 */}
             <div className="space-y-6 text-gray-600 leading-[1.8] text-[15px] mb-10">
-              {post.details.paragraphs1.map((p, i) => (
+              {post.details.paragraphs1.map((p: any, i: number) => (
                 <p key={i}>{p}</p>
               ))}
             </div>
@@ -93,7 +94,7 @@ export default function BlogDetailContent({ post, recentPosts }: Props) {
 
             {/* Paragraphs 2 */}
             <div className="space-y-6 text-gray-600 leading-[1.8] text-[15px]">
-              {post.details.paragraphs2.map((p, i) => (
+              {post.details.paragraphs2.map((p: any, i: number) => (
                 <p key={i}>{p}</p>
               ))}
             </div>
@@ -107,7 +108,7 @@ export default function BlogDetailContent({ post, recentPosts }: Props) {
                 Recent Posts
               </h3>
               <div className="space-y-6 mb-6">
-                {recentPosts.slice(0, 3).map((rp) => (
+                {recentPosts.slice(0, 3).map((rp: any) => (
                   <div key={rp.id} className="flex gap-4 group">
                     <div className="relative w-20 h-20 rounded-lg overflow-hidden shrink-0">
                       <Image 
@@ -131,17 +132,20 @@ export default function BlogDetailContent({ post, recentPosts }: Props) {
                   href="/blogs" 
                   className="inline-flex items-center gap-2 text-[#c5a059] text-sm font-semibold hover:text-[#a08044] transition-colors"
                 >
-                  View all posts <ArrowRight className="w-4 h-4" />
+                  {site.blogDetail.labels?.viewAllPosts || "View all posts"}{" "}
+                  <ArrowRight className="w-4 h-4" />
                 </Link>
               </div>
             </div>
 
             {/* Need Legal Assistance Card */}
             <div className="relative bg-[#0a2f2c] rounded-xl p-8 overflow-hidden text-center sticky top-8">
-              {/* Faint Background Image */}
               <div className="absolute inset-0 opacity-10 pointer-events-none mix-blend-overlay">
                 <Image
-                  src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?q=80&w=800&auto=format&fit=crop"
+                  src={
+                    site.blogDetail.assistanceCard?.image ||
+                    site.ui.watermarks.justice
+                  }
                   alt=""
                   fill
                   className="object-cover"
@@ -153,16 +157,17 @@ export default function BlogDetailContent({ post, recentPosts }: Props) {
                   <Scale className="w-8 h-8 text-[#c5a059]" />
                 </div>
                 <h3 className="text-2xl font-serif font-bold text-white mb-4 leading-tight">
-                  Need Legal<br/>Assistance?
+                  {site.blogDetail.assistanceCard?.title}
                 </h3>
                 <p className="text-gray-300 text-sm leading-relaxed mb-8">
-                  Our experienced attorneys are here to help you with trusted legal guidance.
+                  {site.blogDetail.assistanceCard?.description}
                 </p>
                 <Link
-                  href="/contact"
+                  href={site.blogDetail.assistanceCard?.buttonHref || "/contact"}
                   className="inline-flex items-center justify-center gap-2 bg-[#c5a059] hover:bg-white text-[#0a2f2c] font-semibold text-sm px-6 py-3 rounded transition-colors w-full"
                 >
-                  Contact Us <ArrowRight className="w-4 h-4" />
+                  {site.blogDetail.assistanceCard?.buttonLabel}{" "}
+                  <ArrowRight className="w-4 h-4" />
                 </Link>
               </div>
             </div>

@@ -2,14 +2,20 @@
 
 import { useState, useRef, useMemo } from "react";
 import { LayoutGrid, List } from "lucide-react";
-import { events } from "@/data";
+import { site, SectionProps, EventsData } from "@/data";
 import EventCard from "./EventCard";
 import EventsSidebar from "./EventsSidebar";
 import SquarePagination from "../common/SquarePagination";
 
 const ITEMS_PER_PAGE = 4;
 
-export default function EventsContent() {
+export default function EventsContent(
+  {
+    data: data,
+    className: className
+  }: SectionProps<EventsData> = {}
+) {
+  const events = data || site.events;
   const [viewMode, setViewMode] = useState<"list" | "grid">("list");
   const [categoryFilter, setCategoryFilter] = useState("All Events");
   const [currentPage, setCurrentPage] = useState(1);
@@ -53,18 +59,18 @@ export default function EventsContent() {
       className="w-full bg-[#fcfbf9] py-16 lg:py-24 font-sans select-none min-h-screen"
       ref={contentRef}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="ls-container">
         
         {/* Top Bar */}
         <div className="flex flex-col md:flex-row justify-between items-center gap-6 mb-10 pb-6 border-b border-gray-200/60">
           
           {/* Categories Tab */}
-          <div className="flex flex-wrap items-center gap-2">
-            {events.categories.map((cat) => (
+          <div className="flex items-center gap-2 overflow-x-auto pb-1 -mx-1 px-1 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+            {events.categories.map((cat: any) => (
               <button
                 key={cat}
                 onClick={() => handleCategoryChange(cat)}
-                className={`px-5 py-2.5 rounded-sm text-[13px] font-bold transition-colors ${
+                className={`px-5 py-2.5 rounded-sm text-[13px] font-bold transition-colors whitespace-nowrap shrink-0 ${
                   categoryFilter === cat
                     ? "bg-[#0a2f2c] text-white"
                     : "bg-[#f5f2ec] text-gray-700 hover:bg-[#eae4d9]"
@@ -115,7 +121,7 @@ export default function EventsContent() {
                       : "grid-cols-1"
                   }`}
                 >
-                  {paginatedItems.map((item) => (
+                  {paginatedItems.map((item: any) => (
                     <EventCard key={item.id} event={item} viewMode={viewMode} />
                   ))}
                 </div>

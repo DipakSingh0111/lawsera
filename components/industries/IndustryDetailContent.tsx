@@ -1,20 +1,19 @@
 "use client";
 
 import Image from "next/image";
-import lawseraData from "@/data/lawsera.json";
+import { site as lawseraData } from "@/data";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import type { IndustryItem } from "@/data";
 
-export default function IndustryDetailContent({ industry }: { industry: IndustryItem }) {
-  if (!industry.details) return null;
+export default function IndustryDetailContent({ industry }: { industry: any }) {
+  const details = industry.details || lawseraData.industryDetail.shared;
 
-  const { about, services, partner } = industry.details;
+  const { about, services, partner } = details;
 
   return (
     <div className="w-full bg-white font-sans">
       {/* 1. About the Practice Section */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-10">
+      <section className="ls-container pt-12 pb-10">
         <div className="grid grid-cols-1 lg:grid-cols-[1.2fr_1fr_0.8fr] gap-8 items-stretch">
           
           {/* Left: About Text */}
@@ -26,7 +25,7 @@ export default function IndustryDetailContent({ industry }: { industry: Industry
               {about.title}
             </h2>
             <div className="space-y-4">
-              {about.paragraphs.map((para, index) => (
+              {about.paragraphs.map((para: any, index: number) => (
                 <p key={index} className="text-gray-500 text-[14px] leading-relaxed">
                   {para}
                 </p>
@@ -38,15 +37,15 @@ export default function IndustryDetailContent({ industry }: { industry: Industry
           <div className="relative h-[250px] sm:h-[350px] lg:h-auto min-h-[300px] w-full">
             <Image
               src={about.image}
-              alt={about.title}
+              alt={about.tagline || "Industry Detail"}
               fill
-              className="object-cover"
+              className="object-cover rounded-lg"
             />
           </div>
 
           {/* Right: Highlights */}
           <div className="flex flex-col justify-center space-y-6 lg:pl-6 py-4">
-            {about.highlights.map((highlight, index) => (
+            {about.highlights.map((highlight: any, index: number) => (
               <div key={index}>
                 <h4 className="font-bold text-[12px] tracking-widest uppercase text-[#555] leading-snug">
                   {highlight}
@@ -60,12 +59,12 @@ export default function IndustryDetailContent({ industry }: { industry: Industry
         </div>
       </section>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="ls-container">
         <hr className="border-gray-100" />
       </div>
 
       {/* 2. Our Services Section */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-4">
+      <section className="ls-container pt-8 pb-4">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-start">
           
           {/* Left: Services Intro */}
@@ -88,7 +87,7 @@ export default function IndustryDetailContent({ industry }: { industry: Industry
 
           {/* Right: Services List */}
           <div className="flex flex-col space-y-6">
-            {services.items.map((item, idx) => (
+            {services.items.map((item: any, idx: number) => (
               <div key={idx} className="flex gap-5 border-b border-gray-100 pb-6 last:border-0 last:pb-0">
                 <div className="text-[26px] font-serif font-medium text-[#cda872] shrink-0 leading-none">
                   {item.number}
@@ -110,7 +109,7 @@ export default function IndustryDetailContent({ industry }: { industry: Industry
 
       {/* 3. Why Partner With Us Section */}
       <section className="w-full bg-[#fcfbfa] py-12 lg:py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="ls-container">
           <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.3fr] gap-10 lg:gap-16 items-center">
             
             {/* Left: Image */}
@@ -136,7 +135,7 @@ export default function IndustryDetailContent({ industry }: { industry: Industry
               </p>
 
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-                {partner.features.map((feature, idx) => (
+                {partner.features.map((feature: any, idx: number) => (
                   <div key={idx}>
                     <div className="text-[20px] font-serif font-medium text-[#c5a059] mb-1.5">
                       {feature.number}

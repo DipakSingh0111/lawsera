@@ -43,7 +43,7 @@ export default function Pagination({
         <ChevronLeft size={16} />
       </button>
 
-      {pages.map((page, index) => (
+      {pages.map((page: any, index: number) => (
         <button
           key={index}
           onClick={() => typeof page === "number" && onPageChange(page)}

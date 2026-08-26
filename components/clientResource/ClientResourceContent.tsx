@@ -8,7 +8,7 @@ import DownloadsTools from "./DownloadsTools";
 export default function ClientResourceContent() {
   return (
     <div className="w-full bg-[#fcfbf9] pb-12 lg:pb-16">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      <div className="ls-container space-y-12">
         
         {/* Browse by Topic Section */}
         <section>

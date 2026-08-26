@@ -1,9 +1,15 @@
 "use client";
 
 import Image from "next/image";
-import { ourValues, getIcon } from "@/data";
+import { getIcon, site, SectionProps, OurValuesData } from "@/data";
 
-export default function OurValues() {
+export default function OurValues(
+  {
+    data: data,
+    className: className
+  }: SectionProps<OurValuesData> = {}
+) {
+  const ourValues = data || site.ourValues;
   return (
     <section className="relative w-full bg-[#0a2f2c] text-white py-12 lg:py-18 font-sans select-none overflow-hidden">
       <div className="absolute inset-0 z-0 opacity-[0.12] pointer-events-none">
@@ -15,7 +21,7 @@ export default function OurValues() {
         />
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 relative z-10">
+      <div className="ls-container relative z-10">
         <div className="text-center max-w-3xl mx-auto mb-14 lg:mb-16">
           <div className="flex items-center justify-center gap-3 mb-4">
             <span className="w-8 h-[1px] bg-[#cda872]" />
@@ -34,7 +40,7 @@ export default function OurValues() {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 lg:divide-x divide-white/15">
-          {ourValues.items.map((item) => {
+          {ourValues.items.map((item: any) => {
             const Icon = getIcon(item.icon);
             return (
               <div

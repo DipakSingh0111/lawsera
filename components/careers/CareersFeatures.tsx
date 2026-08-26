@@ -1,11 +1,17 @@
 "use client";
 
-import { careers, getIcon } from "@/data";
+import { getIcon, site, SectionProps, CareersData } from "@/data";
 
-export default function CareersFeatures() {
+export default function CareersFeatures(
+  {
+    data: data,
+    className: className
+  }: SectionProps<CareersData> = {}
+) {
+  const careers = data || site.careers;
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12 pb-16">
-      {careers.features.map((feature, index) => {
+      {careers.features.map((feature: any, index: number) => {
         const IconComponent = getIcon(feature.icon as any);
         return (
           <div key={index} className="flex gap-5 group">

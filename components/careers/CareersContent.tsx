@@ -1,17 +1,23 @@
 "use client";
 
-import { careers, getIcon } from "@/data";
+import { getIcon, site, SectionProps, CareersData } from "@/data";
 import JobCard from "./JobCard";
 import CareersCTA from "./CareersCTA";
 import CareersFeatures from "./CareersFeatures";
 
-export default function CareersContent() {
+export default function CareersContent(
+  {
+    data: data,
+    className: className
+  }: SectionProps<CareersData> = {}
+) {
+  const careers = data || site.careers;
   const IconComponent = getIcon("scale");
   const BriefcaseIcon = getIcon("briefcase");
 
   return (
     <div className="w-full bg-[#ffffff] pt-10 lg:pt-18 pb-10 font-sans">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="ls-container">
         {/* Header Section */}
         <div className="flex flex-col items-center text-center mb-16 lg:mb-20">
           {/* Top Scale Icon */}
@@ -19,17 +25,12 @@ export default function CareersContent() {
             {IconComponent && <IconComponent size={40} strokeWidth={1.5} />}
           </div>
           
-          {/* Subtitle */}
-          <div className="flex items-center gap-4 sm:gap-6 mb-6">
-            <div className="w-12 sm:w-16 h-[2px] bg-[#cda872]"></div>
-            <div className="text-sm sm:text-base font-bold tracking-[0.2em] text-[#cda872] uppercase">
-              {careers.tagline}
-            </div>
-            <div className="w-12 sm:w-16 h-[2px] bg-[#cda872]"></div>
+          <div className="flex flex-col items-center mb-6">
+            <span className="ls-tagline">{careers.tagline}</span>
+            <span className="ls-tagline-divider" />
           </div>
 
-          {/* Main Title */}
-          <h2 className="text-4xl sm:text-5xl lg:text-7xl font-serif font-bold text-[#111111] leading-[1.15] mb-10">
+          <h2 className="ls-title-lg leading-[1.15] mb-10">
             {careers.titleLine1} <br />
             {careers.titleLine2}
           </h2>
@@ -54,7 +55,7 @@ export default function CareersContent() {
 
         {/* Jobs Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 mb-10">
-          {careers.jobs.map((job) => (
+          {careers.jobs.map((job: any) => (
             <JobCard key={job.id} job={job} />
           ))}
         </div>

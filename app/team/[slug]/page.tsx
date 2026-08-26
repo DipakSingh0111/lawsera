@@ -23,13 +23,14 @@ export default async function TeamDetailPage({ params }: PageProps) {
 
   const breadcrumbs: BreadcrumbItem[] = [
     { label: "Home", href: "/" },
+    { label: "About Us", href: "/about" },
     { label: "Our Team", href: "/team" },
     { label: member.name },
   ];
 
   return (
     <main>
-      <PageBanner title={member.name} breadcrumbs={breadcrumbs} />
+      <PageBanner title="Team Details" breadcrumbs={breadcrumbs} />
       <TeamDetailContent member={member} />
     </main>
   );

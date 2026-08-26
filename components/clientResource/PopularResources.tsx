@@ -1,14 +1,20 @@
 "use client";
 
 import Link from "next/link";
-import lawseraData from "@/data/lawsera.json";
+import { site as lawseraData } from "@/data";
 import { ArrowRight } from "lucide-react";
-import { clientResource, getIcon } from "@/data";
+import { getIcon, site, SectionProps, ClientResourceData } from "@/data";
 
-export default function PopularResources() {
+export default function PopularResources(
+  {
+    data: data,
+    className: className
+  }: SectionProps<ClientResourceData> = {}
+) {
+  const clientResource = data || site.clientResource;
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-      {clientResource.popularResources.map((resource) => {
+      {clientResource.popularResources.map((resource: any) => {
         const IconComponent = getIcon(resource.icon as any);
         return (
           <div
@@ -32,7 +38,7 @@ export default function PopularResources() {
 
             {/* Bottom Link */}
             <Link
-              href="#"
+              href={`/client-resource/${resource.slug}`}
               className="inline-flex items-center gap-2 text-[#d87d2b] text-[13px] font-bold hover:text-[#b86b24] transition-colors"
             >{lawseraData.ui.buttons.readMore}<ArrowRight size={16} />
             </Link>

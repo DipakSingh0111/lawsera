@@ -12,15 +12,25 @@ import {
   ChevronLeft,
   ChevronRight,
 } from "lucide-react";
-import { blog } from "@/data";
+import { site, SectionProps, BlogData } from "@/data";
 
-export default function BlogSection() {
+export default function BlogSection({
+  data: data,
+  className: className,
+}: SectionProps<BlogData> = {}) {
+  const blog = data || site.blog;
   const [currentPage, setCurrentPage] = useState(1);
-  const totalPages = 5;
+  const ITEMS_PER_PAGE = 6;
+  const totalPages = Math.ceil(blog.posts.length / ITEMS_PER_PAGE);
+  const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
+  const paginatedPosts = blog.posts.slice(
+    startIndex,
+    startIndex + ITEMS_PER_PAGE,
+  );
 
   return (
-    <section className="w-full bg-[#fcfbf9] text-[#1a1a1a] py-14 lg:py-18 px-4 sm:px-6 lg:px-8 font-sans">
-      <div className="max-w-7xl mx-auto">
+    <section className="w-full bg-[#fcfbf9] text-[#1a1a1a] py-14 lg:py-18 font-sans">
+      <div className="ls-container">
         {/* Header Section */}
         <motion.div
           initial={{ opacity: 0, y: -20 }}
@@ -33,13 +43,11 @@ export default function BlogSection() {
           <div className="flex items-center justify-center gap-3 mb-2">
             <span className="w-12 h-[2px] bg-[#c59a63]/40" />
             <Feather size={22} className="text-[#c59a63]" strokeWidth={1.5} />
-            <span className="ls-tagline">
-              {blog.tagline}
-            </span>
+            <span className="ls-tagline">{blog.tagline}</span>
             <span className="w-12 h-[2px] bg-[#c59a63]/40" />
           </div>
           {/* Main Title */}
-          <h2 className="text-4xl sm:text-5xl lg:text-5xl font-serif font-bold text-[#0f2a24] tracking-tight">
+          <h2 className="text-3xl sm:text-4xl lg:text-3xl font-serif font-bold text-[#0f2a24] tracking-tight">
             {blog.title}
           </h2>
           {/* Decorative Diamond Separator */}
@@ -55,7 +63,7 @@ export default function BlogSection() {
 
         {/* Blog Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-14">
-          {blog.posts.map((post, index) => (
+          {paginatedPosts.map((post: any, index: number) => (
             <motion.div
               key={post.id}
               initial={{ opacity: 0, y: 20 }}
@@ -135,35 +143,21 @@ export default function BlogSection() {
             </button>
 
             {/* Page Buttons */}
-            {[1, 2, 3].map((page) => (
-              <button
-                key={page}
-                onClick={() => setCurrentPage(page)}
-                className={`w-10 h-10 rounded-xl font-medium text-xs transition-colors ${
-                  currentPage === page
-                    ? "bg-[#0f2a24] text-white shadow-sm"
-                    : "bg-white border border-gray-200 text-gray-700 hover:border-[#c59a63]"
-                }`}
-              >
-                {page}
-              </button>
-            ))}
-
-            <span className="w-8 h-10 flex items-center justify-center text-gray-400 font-medium text-xs">
-              ...
-            </span>
-
-            {/* Last Page Button */}
-            <button
-              onClick={() => setCurrentPage(5)}
-              className={`w-10 h-10 rounded-xl font-medium text-xs transition-colors ${
-                currentPage === 5
-                  ? "bg-[#0f2a24] text-white shadow-sm"
-                  : "bg-white border border-gray-200 text-gray-700 hover:border-[#c59a63]"
-              }`}
-            >
-              5
-            </button>
+            {Array.from({ length: totalPages }, (_, i) => i + 1).map(
+              (page: number) => (
+                <button
+                  key={page}
+                  onClick={() => setCurrentPage(page)}
+                  className={`w-10 h-10 rounded-xl font-medium text-xs transition-colors ${
+                    currentPage === page
+                      ? "bg-[#0f2a24] text-white shadow-sm"
+                      : "bg-white border border-gray-200 text-gray-700 hover:border-[#c59a63]"
+                  }`}
+                >
+                  {page}
+                </button>
+              ),
+            )}
 
             {/* Next Button */}
             <button
@@ -179,7 +173,9 @@ export default function BlogSection() {
 
           {/* Results Summary */}
           <p className="text-gray-400 text-xs font-light">
-            Showing 1–4 of 18 reviews
+            Showing {startIndex + 1}–
+            {Math.min(startIndex + ITEMS_PER_PAGE, blog.posts.length)} of{" "}
+            {blog.posts.length} posts
           </p>
         </div>
       </div>

@@ -1,79 +1,249 @@
 "use client";
 
+import type { SVGProps } from "react";
 import { motion } from "framer-motion";
-import { FileSearch, Workflow, Scale, Trophy } from "lucide-react";
-import { ourApproach } from "@/data";
+import { site, type SectionProps, type OurApproachData } from "@/data";
 
-const stepIcons = [FileSearch, Workflow, Scale, Trophy];
+const GOLD = "#c5a059";
+const GREEN = "#0a2f2c";
 
-export default function OurApproachProcess() {
+type IconProps = SVGProps<SVGSVGElement>;
+
+/** Document + magnifying glass — matches screenshot step 01 */
+function IconListen(props: IconProps) {
   return (
-    <section className="relative w-full bg-[#fdfcfb] pt-10 lg:pt-16 pb-0 lg:pb-9 font-sans select-none overflow-hidden">
-      {/* Background Dots/Texture (subtle) */}
+    <svg viewBox="0 0 48 48" fill="none" aria-hidden {...props}>
+      <rect
+        x="10"
+        y="8"
+        width="20"
+        height="28"
+        rx="2"
+        stroke="currentColor"
+        strokeWidth="1.6"
+      />
+      <path
+        d="M15 16h10M15 21h10M15 26h6"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+      />
+      <circle cx="30" cy="30" r="7" stroke="currentColor" strokeWidth="1.6" />
+      <path
+        d="M35 35l5 5"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
+/** Strategy board with X / O / arrow — matches screenshot step 02 */
+function IconStrategize(props: IconProps) {
+  return (
+    <svg viewBox="0 0 48 48" fill="none" aria-hidden {...props}>
+      <rect
+        x="9"
+        y="9"
+        width="30"
+        height="30"
+        rx="2"
+        stroke="currentColor"
+        strokeWidth="1.6"
+      />
+      <path
+        d="M18 18l5 5M23 18l-5 5"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+      />
+      <circle cx="30" cy="20" r="3.2" stroke="currentColor" strokeWidth="1.6" />
+      <path
+        d="M16 32c6-1 10-4 14-10"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        fill="none"
+      />
+      <path
+        d="M27 20l3.5 2.5L34 18"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        fill="none"
+      />
+    </svg>
+  );
+}
+
+/** Scales of justice — matches screenshot step 03 */
+function IconAction(props: IconProps) {
+  return (
+    <svg viewBox="0 0 48 48" fill="none" aria-hidden {...props}>
+      <path
+        d="M24 10v24"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+      />
+      <path
+        d="M14 16h20"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+      />
+      <path
+        d="M14 16l-6 12h12L14 16zM34 16l-6 12h12L34 16z"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinejoin="round"
+      />
+      <circle cx="14" cy="16" r="1.8" fill="currentColor" />
+      <circle cx="34" cy="16" r="1.8" fill="currentColor" />
+      <rect
+        x="19"
+        y="34"
+        width="10"
+        height="3"
+        rx="0.5"
+        stroke="currentColor"
+        strokeWidth="1.6"
+      />
+      <path
+        d="M16 40h16"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
+/** Trophy cup — matches screenshot step 04 */
+function IconResults(props: IconProps) {
+  return (
+    <svg viewBox="0 0 48 48" fill="none" aria-hidden {...props}>
+      <path
+        d="M16 12h16v10c0 5.5-3.6 10-8 10s-8-4.5-8-10V12z"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M16 14H12c0 5 2.5 7.5 6 8.5M32 14h4c0 5-2.5 7.5-6 8.5"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+      />
+      <path
+        d="M24 32v4"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+      />
+      <path
+        d="M18 40h12"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+      />
+      <path
+        d="M20 36h8"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
+const stepIcons = [IconListen, IconStrategize, IconAction, IconResults];
+
+export default function OurApproachProcess({
+  data,
+}: SectionProps<OurApproachData> = {}) {
+  const ourApproach = data || site.ourApproach;
+
+  return (
+    <section className="relative w-full bg-[#faf8f5] pt-14 lg:pt-14 pb-16 lg:pb-16 font-sans select-none overflow-hidden">
+      {/* Corner dot grids */}
       <div
-        className="absolute top-8 left-8 w-40 h-40 opacity-30 pointer-events-none"
+        className="absolute top-6 left-6 w-36 h-36 opacity-40 pointer-events-none"
         style={{
-          backgroundImage: "radial-gradient(#cda872 1px, transparent 1px)",
-          backgroundSize: "14px 14px",
+          backgroundImage: `radial-gradient(${GOLD} 1px, transparent 1px)`,
+          backgroundSize: "12px 12px",
         }}
       />
       <div
-        className="absolute bottom-8 right-8 w-40 h-40 opacity-30 pointer-events-none"
+        className="absolute bottom-6 right-6 w-36 h-36 opacity-40 pointer-events-none"
         style={{
-          backgroundImage: "radial-gradient(#cda872 1px, transparent 1px)",
-          backgroundSize: "14px 14px",
+          backgroundImage: `radial-gradient(${GOLD} 1px, transparent 1px)`,
+          backgroundSize: "12px 12px",
         }}
       />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 relative z-10">
+      <div className="ls-container relative z-10">
+        {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-14 lg:mb-16">
-          <div className="flex items-center justify-center gap-3 mb-4">
-            <span className="w-10 h-[1px] bg-[#cda872]" />
-            <span className="ls-tagline">
-              {ourApproach.tagline}
-            </span>
-            <span className="w-10 h-[1px] bg-[#cda872]" />
+          <div className="inline-flex flex-col items-center">
+            <span className="ls-tagline">{ourApproach.tagline}</span>
+            <span className="ls-tagline-divider" />
           </div>
 
-          <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-serif font-bold text-[#111111] leading-[1.25]">
+          <h2 className="ls-title">
             {ourApproach.title}{" "}
-            <span className="text-[#cda872] italic font-normal">
+            <span className="ls-title-highlight">
               {ourApproach.titleHighlight}
             </span>
           </h2>
         </div>
 
+        {/* Steps */}
         <div className="relative">
-          <div className="hidden lg:block absolute top-[52px] left-[12%] right-[12%] h-px border-t border-dashed border-[#cda872]/55 z-0" />
+          {/* Dashed connector through icon centers */}
+          <div
+            className="hidden lg:block absolute top-[52px] left-[11%] right-[11%] border-t border-dashed z-0"
+            style={{ borderColor: `${GOLD}99` }}
+          />
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-6 relative z-10">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8 relative z-10">
             {ourApproach.steps.map((step, index) => {
-              const Icon = stepIcons[index] ?? Scale;
+              const Icon = stepIcons[index] ?? IconAction;
               return (
                 <motion.div
                   key={step.number}
-                  initial={{ opacity: 0, y: 24 }}
+                  initial={{ opacity: 0, y: 22 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: index * 0.1 }}
                   className="flex flex-col items-center text-center"
                 >
-                  <div className="relative mb-6">
-                    <div className="w-[104px] h-[104px] rounded-full bg-[#f7f4ef] border-2 border-[#cda872] flex items-center justify-center shadow-sm">
-                      <div className="w-[84px] h-[84px] rounded-full bg-white flex items-center justify-center text-[#cda872]">
-                        <Icon size={34} strokeWidth={1.4} />
-                      </div>
+                  {/* Icon circle + tip */}
+                  <div className="relative mb-5">
+                    <div
+                      className="w-[104px] h-[104px] rounded-full bg-[#faf8f5] flex items-center justify-center"
+                      style={{ border: `1.75px solid ${GOLD}` }}
+                    >
+                      <Icon width={40} height={40} className="text-[#c5a059]" />
                     </div>
-                    <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-0 h-0 border-l-[7px] border-r-[7px] border-t-[8px] border-l-transparent border-r-transparent border-t-[#cda872]" />
+                    <span
+                      className="absolute -bottom-[5px] left-1/2 -translate-x-1/2 w-0 h-0 border-l-[6px] border-r-[6px] border-t-[7px] border-l-transparent border-r-transparent"
+                      style={{ borderTopColor: GOLD }}
+                    />
                   </div>
 
-                  <span className="mt-3 text-lg font-serif font-bold text-[#cda872]">
+                  <span
+                    className="mt-3 text-[18px] font-serif font-bold leading-none"
+                    style={{ color: GOLD }}
+                  >
                     {step.number}
                   </span>
-                  <h3 className="mt-2 text-xl font-serif font-bold text-[#111111] mb-2">
+                  <h3 className="mt-2.5 text-[20px] font-serif font-bold text-[#1a1a1a] leading-snug">
                     {step.title}
                   </h3>
-                  <p className="text-base text-gray-500 font-light leading-relaxed max-w-[230px]">
+                  <p className="mt-2.5 text-[14px] text-[#6b7280] font-normal leading-relaxed max-w-[220px]">
                     {step.description}
                   </p>
                 </motion.div>

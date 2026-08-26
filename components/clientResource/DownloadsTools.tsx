@@ -2,12 +2,18 @@
 
 import Link from "next/link";
 import { Download } from "lucide-react";
-import { clientResource, getIcon } from "@/data";
+import { getIcon, site, SectionProps, ClientResourceData } from "@/data";
 
-export default function DownloadsTools() {
+export default function DownloadsTools(
+  {
+    data: data,
+    className: className
+  }: SectionProps<ClientResourceData> = {}
+) {
+  const clientResource = data || site.clientResource;
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-      {clientResource.downloads.map((item) => {
+      {clientResource.downloads.map((item: any) => {
         const IconComponent = getIcon(item.icon as any);
         return (
           <Link

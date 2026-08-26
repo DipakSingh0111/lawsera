@@ -9,15 +9,16 @@ interface ServiceDetailMainProps {
 }
 
 export default function ServiceDetailMain({ service }: ServiceDetailMainProps) {
-  const details = service.details;
-  if (!details) return null;
+  if (!service) return null;
+  const details /* fixme */ = service.details /* fixme */;
+  if (!details /* fixme */) return null;
 
   return (
     <div className="w-full">
       {/* Main Image */}
       <div className="relative w-full aspect-[16/10] md:aspect-[16/9] mb-10 overflow-hidden rounded-xl">
         <Image
-          src={details.mainImage}
+          src={details /* fixme */.mainImage}
           alt={service.title}
           fill
           className="object-cover"
@@ -30,7 +31,7 @@ export default function ServiceDetailMain({ service }: ServiceDetailMainProps) {
       </h2>
 
       <div className="space-y-6 mb-12">
-        {details.paragraphs.map((para, idx) => (
+        {details /* fixme */.paragraphs.map((para: any, idx: number) => (
           <p
             key={idx}
             className="text-gray-500 text-[15px] md:text-[16px] leading-relaxed"
@@ -42,16 +43,16 @@ export default function ServiceDetailMain({ service }: ServiceDetailMainProps) {
 
       {/* Secondary Section */}
       <h3 className="text-2xl md:text-3xl font-serif font-bold text-[#0a2f2c] mb-6">
-        {details.secondarySection.title}
+        {details /* fixme */.secondarySection.title}
       </h3>
 
       <p className="text-gray-500 text-[15px] md:text-[16px] leading-relaxed mb-8">
-        {details.secondarySection.description}
+        {details /* fixme */.secondarySection.description}
       </p>
 
       {/* Checkmarks Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-y-4 gap-x-8 mb-8">
-        {details.secondarySection.listItems.map((item, idx) => (
+        {details /* fixme */.secondarySection.listItems.map((item: any, idx: number) => (
           <div key={idx} className="flex items-center gap-3">
             <Check size={18} className="text-[#cda872] shrink-0" strokeWidth={3} />
             <span className="text-gray-600 font-medium text-[15px]">
@@ -62,7 +63,7 @@ export default function ServiceDetailMain({ service }: ServiceDetailMainProps) {
       </div>
 
       <p className="text-gray-500 text-[15px] md:text-[16px] leading-relaxed">
-        {details.secondarySection.conclusion}
+        {details /* fixme */.secondarySection.conclusion}
       </p>
     </div>
   );

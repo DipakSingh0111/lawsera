@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Cormorant_Garamond } from "next/font/google";
+import { Geist, Geist_Mono, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import Topbar from "@/components/common/Topbar";
 import Navbar from "@/components/common/Navbar";
 import Footer from "@/components/common/Footer";
+import SmoothScroll from "@/components/common/SmoothScroll";
+import PageTransition from "@/components/common/PageTransition";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -15,7 +17,7 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const lawseraSerif = Cormorant_Garamond({
+const lawseraSerif = Playfair_Display({
   variable: "--font-lawsera-serif",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
@@ -32,12 +34,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} ${lawseraSerif.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col font-sans">
+      <body className="min-h-full flex flex-col font-sans overflow-x-clip">
+        <SmoothScroll />
         <div className="sticky top-0 z-50">
           <Topbar />
           <Navbar />
         </div>
-        {children}
+        <PageTransition>{children}</PageTransition>
         <Footer />
       </body>
     </html>

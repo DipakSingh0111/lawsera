@@ -11,7 +11,7 @@ import {
   Star,
 } from "lucide-react";
 import { FaQuoteLeft } from "react-icons/fa";
-import { testimonials, getIcon } from "@/data";
+import { getIcon, site, SectionProps, TestimonialsData } from "@/data";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation } from "swiper/modules";
 import "swiper/css";
@@ -22,24 +22,27 @@ interface TestimonialsProps {
 }
 
 export default function Testimonials({
+  data: data,
   hideFunFacts = false,
-}: TestimonialsProps) {
+  className: className
+}: SectionProps<TestimonialsData> & TestimonialsProps) {
+  const testimonials = data || site.testimonials;
   return (
     <section className="relative w-full bg-[#f7f4ef] font-sans select-none overflow-hidden">
       {!hideFunFacts && (
         <>
-          <div className="relative bg-[#0c1010] text-white pt-10 lg:pt-14 pb-36 px-4 sm:px-6 lg:px-8">
+          <div className="relative bg-[#0c1010] text-white pt-10 lg:pt-14 pb-36">
             {/* Dark Scales Background Overlay */}
             <div className="absolute inset-0 z-0 opacity-15 pointer-events-none">
               <Image
-                src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?q=80&w=1200&auto=format&fit=crop"
+                src={testimonials.decorativeImage || site.ui.watermarks.justice}
                 alt="Scales Overlay"
                 fill
                 className="object-cover mix-blend-luminosity"
               />
             </div>
 
-            <div className="max-w-7xl mx-auto relative z-10">
+            <div className="ls-container relative z-10">
               <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6 mb-16">
                 {/* Header Left Title */}
                 <motion.div
@@ -87,9 +90,9 @@ export default function Testimonials({
           </div>
 
           {/* ================= OVERLAPPING STATS CARDS ================= */}
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-20 -mt-24">
+          <div className="ls-container relative z-20 -mt-24">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {testimonials.stats.map((stat, index) => {
+              {testimonials.stats.map((stat: any, index: number) => {
                 const IconComp = getIcon(stat.icon);
                 return (
                   <motion.div
@@ -126,7 +129,7 @@ export default function Testimonials({
       <div
         className={`relative ${
           hideFunFacts ? "pt-4 lg:pt-8" : "pt-12 lg:pt-16"
-        } pb-22 lg:pb-20 px-4 sm:px-6 lg:px-10 max-w-7xl mx-auto z-10 bg-[#f7f4ef]`}
+        } pb-22 lg:pb-20 ls-container z-10 bg-[#f7f4ef]`}
       >
         {/* Background Subtle Watermark - Left large quote mark */}
         <div className="absolute left-0 top-[20%] opacity-[0.06] pointer-events-none text-[#cda872]">
@@ -192,11 +195,12 @@ export default function Testimonials({
               nextEl: "#test-next",
             }}
             breakpoints={{
+              768: { slidesPerView: 2 },
               1024: { slidesPerView: 2 },
             }}
             className="w-full"
           >
-            {testimonials.items.map((item) => (
+            {testimonials.items.map((item: any) => (
               <SwiperSlide key={item.id} className="!h-auto pb-6">
                 <div className="relative bg-white rounded-2xl px-8 pt-8 pb-10 border border-gray-100 border-b-4 border-b-[#cda872] shadow-[0_8px_30px_rgba(0,0,0,0.05)] flex flex-col gap-4 h-full">
                   {/* Top: Quote icon left, faded watermark right */}
@@ -229,7 +233,7 @@ export default function Testimonials({
                         {item.role}
                       </p>
                       <div className="flex items-center gap-0.5 text-[#cda872]">
-                        {[...Array(item.rating)].map((_, i) => (
+                        {[...Array(item.rating)].map((_: any, i: number) => (
                           <Star key={i} size={14} className="fill-current" />
                         ))}
                       </div>

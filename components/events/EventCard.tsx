@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import lawseraData from "@/data/lawsera.json";
+import { site as lawseraData } from "@/data";
 import Link from "next/link";
 import { Clock, MapPin, ArrowRight } from "lucide-react";
 import type { EventItem } from "@/data";
@@ -16,7 +16,7 @@ export default function EventCard({ event, viewMode }: EventCardProps) {
     return (
       <article className="flex flex-col sm:flex-row bg-white border border-gray-100 shadow-[0_2px_15px_rgba(0,0,0,0.03)] rounded-md overflow-hidden group hover:shadow-md transition-shadow duration-300">
         {/* Left Image */}
-        <div className="relative w-full sm:w-[320px] lg:w-[360px] h-[260px] sm:h-auto shrink-0 overflow-hidden">
+        <div className="relative w-full sm:w-[220px] md:w-[280px] lg:w-[360px] h-[220px] sm:h-auto shrink-0 overflow-hidden">
           <Image
             src={event.image}
             alt={event.title}

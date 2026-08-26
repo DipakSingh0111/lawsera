@@ -3,9 +3,14 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Phone } from "lucide-react";
-import { callToAction, contact } from "@/data";
+import { site, SectionProps, ContactData, CallToActionData } from "@/data";
 
-export default function CallToAction() {
+export default function CallToAction({
+  data: data,
+  className: className,
+}: SectionProps<CallToActionData> = {}) {
+  const contact = site.contact;
+  const callToAction = site.callToAction;
   return (
     <section className="relative w-full bg-[#f7f4ef] py-12 lg:py-18 font-sans select-none overflow-hidden">
       <div
@@ -16,7 +21,7 @@ export default function CallToAction() {
         }}
       />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 relative z-10">
+      <div className="ls-container relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           <div className="lg:col-span-5 space-y-6">
             <div className="flex items-center gap-3">
@@ -26,7 +31,7 @@ export default function CallToAction() {
               </span>
             </div>
 
-            <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-serif font-bold text-[#111111] leading-[1.2]">
+            <h2 className="text-3xl sm:text-4xl lg:text-[54px] font-serif font-bold text-[#111111] leading-[1.2]">
               {callToAction.title}{" "}
               <span className="text-[#cda872]">
                 {callToAction.titleHighlight}

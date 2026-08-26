@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import PageBanner, { BreadcrumbItem } from "@/components/common/PageBanner";
 import ServiceDetailContent from "@/components/services/ServiceDetailContent";
-import { services } from "@/data";
+import { getServiceBySlug } from "@/data";
 
 
 
@@ -13,7 +13,7 @@ interface PageProps {
 
 export default async function ServiceDetailPage({ params }: PageProps) {
   const { slug } = await params;
-  const service = services.items.find((s) => s.slug === slug);
+  const service = getServiceBySlug(slug);
 
   if (!service || !service.details) {
     notFound();
@@ -27,7 +27,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
 
   return (
     <main>
-      <PageBanner title={service.title} breadcrumbs={breadcrumbs} />
+      <PageBanner title="Service Details" breadcrumbs={breadcrumbs} />
       <ServiceDetailContent service={service} />
     </main>
   );

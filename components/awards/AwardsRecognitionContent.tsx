@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Trophy, ArrowRight, Award } from "lucide-react";
-import { awardsRecognition, getIcon } from "@/data";
+import { getIcon, site, SectionProps, AwardsRecognitionData } from "@/data";
 
 function AwardSeal({
   label,
@@ -36,14 +36,20 @@ function AwardSeal({
   );
 }
 
-export default function AwardsRecognitionContent() {
+export default function AwardsRecognitionContent(
+  {
+    data: data,
+    className: className
+  }: SectionProps<AwardsRecognitionData> = {}
+) {
+  const awardsRecognition = data || site.awardsRecognition;
   const { intro, stats, recentAwards, memberships } = awardsRecognition;
 
   return (
     <div className="w-full bg-[#fdfbf7] font-sans select-none">
       {/* Intro */}
       <section className="w-full py-16 lg:py-24">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+        <div className="ls-container">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-center">
             <div>
               <div className="flex items-center gap-3 mb-5">
@@ -66,7 +72,7 @@ export default function AwardsRecognitionContent() {
               </h2>
 
               <div className="mt-6 space-y-4 max-w-lg">
-                {intro.paragraphs.map((paragraph) => (
+                {intro.paragraphs.map((paragraph: any) => (
                   <p
                     key={paragraph}
                     className="text-[#4a5560] text-[15px] leading-[1.75] font-light"
@@ -93,10 +99,10 @@ export default function AwardsRecognitionContent() {
 
       {/* Stats bar */}
       <section className="w-full pb-16 lg:pb-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+        <div className="ls-container">
           <div className="bg-[#0a1f1c] rounded-2xl px-4 sm:px-6 py-8 sm:py-10">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
-              {stats.map((stat, index) => {
+              {stats.map((stat: any, index: number) => {
                 const Icon = getIcon(stat.icon);
                 return (
                   <div
@@ -128,7 +134,7 @@ export default function AwardsRecognitionContent() {
 
       {/* Recent Awards */}
       <section className="w-full pb-16 lg:pb-24">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+        <div className="ls-container">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-10">
             <div>
               <h2 className="text-2xl sm:text-3xl font-serif font-bold text-[#0a1f1c]">
@@ -146,7 +152,7 @@ export default function AwardsRecognitionContent() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
-            {recentAwards.items.map((award) => (
+            {recentAwards.items.map((award: any) => (
               <article
                 key={award.id}
                 className="group bg-white rounded-xl border border-[#ebe6dc] shadow-[0_6px_20px_rgba(10,31,28,0.04)] px-4 py-6 flex flex-col items-center text-center hover:shadow-[0_10px_28px_rgba(197,160,89,0.14)] transition-shadow"
@@ -186,7 +192,7 @@ export default function AwardsRecognitionContent() {
 
       {/* Memberships */}
       <section className="w-full pb-16 lg:pb-24">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+        <div className="ls-container">
           <div className="mb-8 lg:mb-10">
             <h2 className="text-2xl sm:text-3xl font-serif font-bold text-[#0a1f1c]">
               {memberships.title}
@@ -196,7 +202,7 @@ export default function AwardsRecognitionContent() {
 
           <div className="rounded-2xl border border-[#e8e2d6] bg-[#f7f4ef]/70 px-5 sm:px-8 lg:px-10 py-8 lg:py-10">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-8 lg:gap-y-10">
-              {memberships.items.map((item) => {
+              {memberships.items.map((item: any) => {
                 const Icon = getIcon(item.icon);
                 return (
                   <div key={item.id} className="flex items-start gap-4">

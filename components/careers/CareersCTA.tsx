@@ -3,11 +3,17 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Users, Send } from "lucide-react";
-import { careers } from "@/data";
+import { site, SectionProps, CareersData } from "@/data";
 
-export default function CareersCTA() {
+export default function CareersCTA(
+  {
+    data: data,
+    className: className
+  }: SectionProps<CareersData> = {}
+) {
+  const careers = data || site.careers;
   return (
-    <div className="w-full bg-[#fcf9f5] border border-[#f0e8dc] rounded-md p-6 md:p-8 relative overflow-hidden flex flex-col md:flex-row items-center gap-8 mt-16 mb-20">
+    <div className="w-full bg-[#fcf9f5] border border-[#f0e8dc] rounded-md p-5 sm:p-6 md:p-8 relative overflow-hidden flex flex-col md:flex-row items-center gap-6 md:gap-8 mt-12 sm:mt-16 mb-16 sm:mb-20">
       
       {/* Subtle Background Pattern */}
       <div 
@@ -16,25 +22,25 @@ export default function CareersCTA() {
       ></div>
 
       {/* Left Icon */}
-      <div className="w-[100px] h-[100px] md:w-[120px] md:h-[120px] bg-[#0a2f2c] rounded-full flex items-center justify-center shrink-0 relative z-10 ml-4 md:ml-12 shadow-sm">
-        <Users size={48} strokeWidth={1.5} className="text-[#d87d2b]" />
+      <div className="w-[84px] h-[84px] sm:w-[100px] sm:h-[100px] md:w-[120px] md:h-[120px] bg-[#0a2f2c] rounded-full flex items-center justify-center shrink-0 relative z-10 md:ml-4 lg:ml-12 shadow-sm">
+        <Users size={40} strokeWidth={1.5} className="text-[#d87d2b]" />
       </div>
 
       {/* Text Content */}
-      <div className="flex-1 text-center md:text-left relative z-10 md:ml-4">
-        <h3 className="text-[26px] font-serif font-bold text-[#111111] mb-2">
+      <div className="flex-1 text-center md:text-left relative z-10 md:ml-2 lg:ml-4 min-w-0">
+        <h3 className="text-[22px] sm:text-[26px] font-serif font-bold text-[#111111] mb-2">
           {careers.cta.title}
         </h3>
-        <p className="text-gray-600 text-[14px] font-medium leading-relaxed max-w-[360px] mx-auto md:mx-0">
+        <p className="text-gray-600 text-[13px] sm:text-[14px] font-medium leading-relaxed max-w-[360px] mx-auto md:mx-0">
           {careers.cta.description}
         </p>
       </div>
 
       {/* Button */}
-      <div className="relative z-10 shrink-0 md:mr-32 lg:mr-[280px]">
+      <div className="relative z-10 shrink-0 lg:mr-[280px]">
         <Link
           href={careers.cta.buttonHref}
-          className="inline-flex items-center gap-3 px-6 py-4 bg-[#0a2f2c] text-white text-[12px] font-bold uppercase tracking-wider rounded-sm hover:bg-[#0d3b38] transition-colors shadow-md"
+          className="inline-flex items-center gap-3 px-5 sm:px-6 py-3.5 sm:py-4 bg-[#0a2f2c] text-white text-[11px] sm:text-[12px] font-bold uppercase tracking-wider rounded-sm hover:bg-[#0d3b38] transition-colors shadow-md"
         >
           {careers.cta.buttonLabel}
           <Send size={16} />

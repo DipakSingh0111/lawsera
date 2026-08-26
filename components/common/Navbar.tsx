@@ -1,22 +1,42 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Menu, X, Scale, ChevronDown } from "lucide-react";
-import { navbar } from "@/data";
+import { site, SectionProps, NavbarData } from "@/data";
 
-export default function Navbar() {
+export default function Navbar({
+  data,
+}: SectionProps<NavbarData> = {}) {
+  const navbar = data || site.navbar;
   const [isOpen, setIsOpen] = useState(false);
+  const [openDropdown, setOpenDropdown] = useState<number | null>(null);
+
+  useEffect(() => {
+    if (isOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [isOpen]);
+
+  const closeMenu = () => {
+    setIsOpen(false);
+    setOpenDropdown(null);
+  };
 
   return (
     <nav className="w-full bg-[#0d3b38] text-white shadow-lg">
-      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between gap-3 lg:gap-4 h-[72px] lg:h-[88px]">
-          {/* Logo */}
+      <div className="ls-container">
+        <div className="flex items-center justify-between gap-3 lg:gap-4 h-[64px] sm:h-[72px] lg:h-[88px]">
           <Link
             href={navbar.logo.href}
-            className="relative flex-shrink-0 h-11 sm:h-12 lg:h-14 w-[140px] sm:w-[168px] lg:w-[190px]"
+            className="relative flex-shrink-0 h-10 sm:h-12 lg:h-14 w-[130px] sm:w-[168px] lg:w-[190px]"
+            onClick={closeMenu}
           >
             {navbar.logo.image && (
               <Image
@@ -30,10 +50,9 @@ export default function Navbar() {
             )}
           </Link>
 
-          {/* Desktop Menu */}
           <div className="hidden lg:flex flex-1 items-center justify-end min-w-0">
             <ul className="flex items-center gap-0.5 xl:gap-1">
-              {navbar.menuItems.map((item, index) => (
+              {navbar.menuItems.map((item: any, index: number) => (
                 <li key={index} className="group relative flex items-center">
                   <Link
                     href={item.href}
@@ -51,7 +70,7 @@ export default function Navbar() {
                   {item.hasDropdown && item.dropdownItems && (
                     <div className="absolute left-0 top-full pt-2 min-w-[220px] opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
                       <ul className="bg-white text-[#0a2f2c] shadow-xl rounded-md overflow-hidden py-2 border border-gray-100">
-                        {item.dropdownItems.map((subItem, i) => (
+                        {item.dropdownItems.map((subItem: any, i: number) => (
                           <li key={i}>
                             <Link
                               href={subItem.href}
@@ -69,7 +88,6 @@ export default function Navbar() {
             </ul>
           </div>
 
-          {/* CTA Button - Desktop */}
           <div className="hidden lg:flex flex-shrink-0 items-center">
             <Link
               href={navbar.cta.href}
@@ -80,12 +98,12 @@ export default function Navbar() {
             </Link>
           </div>
 
-          {/* Mobile Menu Button */}
           <button
             type="button"
-            onClick={() => setIsOpen(!isOpen)}
+            onClick={() => setIsOpen((prev) => !prev)}
             className="lg:hidden flex items-center justify-center w-10 h-10 hover:bg-[#0a2a28] rounded-md transition-colors"
             aria-label={isOpen ? "Close menu" : "Open menu"}
+            aria-expanded={isOpen}
           >
             {isOpen ? (
               <X size={24} className="text-white" />
@@ -95,42 +113,71 @@ export default function Navbar() {
           </button>
         </div>
 
-        {/* Mobile Menu */}
         {isOpen && (
-          <div className="lg:hidden border-t border-[#0a2a28] bg-[#0d3b38] pb-4 pt-2 space-y-1">
-            {navbar.menuItems.map((item, index) => (
-              <div key={index}>
-                <Link
-                  href={item.href}
-                  className="flex items-center justify-between px-4 py-3 text-sm font-medium text-white hover:text-[#cda872] hover:bg-[#0a2a28] transition-colors rounded-md"
-                  onClick={() => setIsOpen(false)}
-                >
-                  <span>{item.label}</span>
-                  {item.hasDropdown && <ChevronDown size={16} />}
-                </Link>
-                {item.hasDropdown && item.dropdownItems && (
-                  <div className="pl-6 pb-2 space-y-1">
-                    {item.dropdownItems.map((subItem, i) => (
+          <div className="lg:hidden border-t border-[#0a2a28] bg-[#0d3b38] max-h-[calc(100dvh-64px)] overflow-y-auto pb-5 pt-2 space-y-1">
+            {navbar.menuItems.map((item: any, index: number) => {
+              const hasDropdown = item.hasDropdown && item.dropdownItems?.length;
+              const isExpanded = openDropdown === index;
+
+              return (
+                <div key={index}>
+                  {hasDropdown ? (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setOpenDropdown(isExpanded ? null : index)
+                      }
+                      className="w-full flex items-center justify-between px-4 py-3 text-sm font-medium text-white hover:text-[#cda872] hover:bg-[#0a2a28] transition-colors rounded-md"
+                      aria-expanded={isExpanded}
+                    >
+                      <span>{item.label}</span>
+                      <ChevronDown
+                        size={16}
+                        className={`transition-transform ${isExpanded ? "rotate-180" : ""}`}
+                      />
+                    </button>
+                  ) : (
+                    <Link
+                      href={item.href}
+                      className="flex items-center justify-between px-4 py-3 text-sm font-medium text-white hover:text-[#cda872] hover:bg-[#0a2a28] transition-colors rounded-md"
+                      onClick={closeMenu}
+                    >
+                      <span>{item.label}</span>
+                    </Link>
+                  )}
+
+                  {hasDropdown && isExpanded && (
+                    <div className="pl-4 pb-2 space-y-1">
                       <Link
-                        key={i}
-                        href={subItem.href}
-                        className="block px-4 py-2 text-sm font-medium text-gray-300 hover:text-[#cda872] transition-colors"
-                        onClick={() => setIsOpen(false)}
+                        href={item.href}
+                        className="block px-4 py-2 text-sm font-medium text-[#cda872] hover:text-white transition-colors"
+                        onClick={closeMenu}
                       >
-                        {subItem.label}
+                        View all
                       </Link>
-                    ))}
-                  </div>
-                )}
-              </div>
-            ))}
+                      {item.dropdownItems.map((subItem: any, i: number) => (
+                        <Link
+                          key={i}
+                          href={subItem.href}
+                          className="block px-4 py-2 text-sm font-medium text-gray-300 hover:text-[#cda872] transition-colors"
+                          onClick={closeMenu}
+                        >
+                          {subItem.label}
+                        </Link>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+
             <Link
               href={navbar.cta.href}
-              className="flex items-center justify-center gap-2 mx-4 mt-4 h-11 px-5 bg-[#cda872] hover:bg-[#b8965f] text-white font-bold rounded-lg transition-colors text-xs tracking-wider whitespace-nowrap"
-              onClick={() => setIsOpen(false)}
+              className="flex items-center justify-center gap-2 mx-4 mt-4 h-11 px-5 bg-[#cda872] hover:bg-[#b8965f] text-white font-bold rounded-lg transition-colors text-xs tracking-wider"
+              onClick={closeMenu}
             >
-              <Scale size={16} />
-              {navbar.cta.label}
+              <Scale size={16} className="shrink-0" />
+              <span className="truncate">{navbar.cta.label}</span>
             </Link>
           </div>
         )}

@@ -1,8 +1,14 @@
 "use client";
 
-import { consultation, getIcon } from "@/data";
+import { getIcon, site, SectionProps, ConsultationData } from "@/data";
 
-export default function ConsultationSidebar() {
+export default function ConsultationSidebar(
+  {
+    data: data,
+    className: className
+  }: SectionProps<ConsultationData> = {}
+) {
+  const consultation = data || site.consultation;
   return (
     <div className="bg-[#fcf9f5] border border-[#f0e8dc] rounded-lg p-8 sm:p-10 h-full flex flex-col">
       
@@ -14,7 +20,7 @@ export default function ConsultationSidebar() {
 
       {/* Features */}
       <div className="flex-1 space-y-8">
-        {consultation.sidebar.features.map((feature) => {
+        {consultation.sidebar.features.map((feature: any) => {
           const IconComponent = getIcon(feature.icon as any);
           return (
             <div key={feature.id} className="flex items-start gap-5">

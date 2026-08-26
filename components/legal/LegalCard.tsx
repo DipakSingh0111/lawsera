@@ -1,68 +1,68 @@
 "use client";
 
 import Image from "next/image";
-import lawseraData from "@/data/lawsera.json";
 import Link from "next/link";
 import { Calendar, User, Clock, ArrowRight } from "lucide-react";
-import type { LegalUpdateItem } from "@/data";
 
-interface LegalCardProps {
-  post: LegalUpdateItem;
-}
-
-export default function LegalCard({ post }: LegalCardProps) {
+export default function LegalCard({ post }: { post: any }) {
   return (
-    <article className="flex flex-col sm:flex-row bg-white border border-gray-100 shadow-[0_2px_15px_rgba(0,0,0,0.03)] rounded-md overflow-hidden group hover:shadow-md transition-shadow duration-300">
-      {/* Left Image */}
-      <div className="relative w-full sm:w-[280px] h-[220px] sm:h-auto sm:min-h-[280px] shrink-0 overflow-hidden">
-        <Image
-          src={post.image}
-          alt={post.title}
-          fill
-          className="object-cover group-hover:scale-105 transition-transform duration-500"
-        />
-      </div>
+    <article className="bg-white border border-gray-100 rounded-xl overflow-hidden shadow-[0_2px_12px_rgba(0,0,0,0.03)] hover:shadow-[0_6px_20px_rgba(0,0,0,0.06)] ls-hover-lift">
+      <div className="flex flex-col sm:flex-row gap-5 sm:gap-6 p-4 sm:p-5">
+        <Link
+          href={`/legal-updates/${post.slug}`}
+          className="relative w-full sm:w-[200px] lg:w-[220px] h-[180px] sm:h-[160px] shrink-0 rounded-lg overflow-hidden bg-gray-100"
+        >
+          <Image
+            src={post.image}
+            alt={post.title}
+            fill
+            className="object-cover transition-transform duration-500 hover:scale-105"
+          />
+        </Link>
 
-      {/* Right Content */}
-      <div className="p-6 sm:p-8 flex flex-col justify-center flex-1">
-        <span className="text-[10px] font-bold tracking-widest text-[#cda872] uppercase mb-3">
-          {post.category}
-        </span>
+        <div className="flex flex-col flex-1 min-w-0 py-0.5">
+          {post.category && (
+            <span className="text-[#cda872] text-[11px] font-bold uppercase tracking-[0.14em] mb-2">
+              {post.category}
+            </span>
+          )}
 
-        <h3 className="text-xl sm:text-2xl font-serif font-bold text-[#111111] mb-3 leading-snug group-hover:text-[#cda872] transition-colors line-clamp-2">
-          <Link href={`/legal-updates/${post.slug}`}>{post.title}</Link>
-        </h3>
+          <Link href={`/legal-updates/${post.slug}`}>
+            <h3 className="text-[18px] sm:text-[20px] font-serif font-bold text-[#111111] leading-snug hover:text-[#0a2f2c] transition-colors">
+              {post.title}
+            </h3>
+          </Link>
 
-        {/* Meta Info */}
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-medium text-gray-500 mb-4">
-          <div className="flex items-center gap-1.5">
-            <Calendar size={13} className="text-[#cda872]" />
-            {post.date}
+          <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[12px] text-gray-500">
+            <span className="inline-flex items-center gap-1.5">
+              <Calendar size={13} className="text-[#cda872]" />
+              {post.date}
+            </span>
+            {post.author && (
+              <span className="inline-flex items-center gap-1.5">
+                <User size={13} className="text-[#cda872]" />
+                By {post.author}
+              </span>
+            )}
+            {post.readTime && (
+              <span className="inline-flex items-center gap-1.5">
+                <Clock size={13} className="text-[#cda872]" />
+                {post.readTime}
+              </span>
+            )}
           </div>
-          <span className="text-gray-300">•</span>
-          <div className="flex items-center gap-1.5">
-            <User size={13} className="text-[#cda872]" />
-            By {post.author}
-          </div>
-          <span className="text-gray-300">•</span>
-          <div className="flex items-center gap-1.5">
-            <Clock size={13} className="text-[#cda872]" />
-            {post.readTime}
-          </div>
-        </div>
 
-        <p className="text-gray-500 text-base font-light leading-relaxed mb-5 line-clamp-2 sm:line-clamp-3">
-          {post.description}
-        </p>
+          {post.description && (
+            <p className="mt-3 text-[14px] text-gray-500 font-light leading-relaxed line-clamp-2">
+              {post.description}
+            </p>
+          )}
 
-        <div className="mt-auto">
           <Link
             href={`/legal-updates/${post.slug}`}
-            className="inline-flex items-center gap-2 text-[11px] font-bold text-[#0a2f2c] uppercase tracking-wider hover:text-[#cda872] transition-colors"
-          >{lawseraData.ui.buttons.readMore.toUpperCase()}<ArrowRight
-              size={14}
-              className="text-[#0a2f2c] group-hover:text-[#cda872] transition-colors"
-            />
+            className="mt-4 inline-flex items-center gap-2 text-[12px] font-bold uppercase tracking-[0.12em] text-[#111111] hover:text-[#cda872] transition-colors"
+          >
+            Read More <ArrowRight size={14} />
           </Link>
         </div>
       </div>

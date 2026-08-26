@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import lawseraData from "@/data/lawsera.json";
+import { site as lawseraData } from "@/data";
 import Link from "next/link";
 import { Calendar, Tag, ArrowRight, Lock, FileText, Download } from "lucide-react";
 import type { PublicationItem } from "@/data";
@@ -21,7 +21,7 @@ export default function PublicationDetailContent({ publication, relatedPublicati
 
   return (
     <div className="w-full bg-white font-sans py-16">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="ls-container">
         
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_350px] gap-12 lg:gap-16 items-start">
           
@@ -71,7 +71,7 @@ export default function PublicationDetailContent({ publication, relatedPublicati
 
             {/* Dynamic Sections */}
             <div className="space-y-10">
-              {details.sections.map((section, i) => (
+              {details.sections.map((section: any, i: number) => (
                 <section key={i}>
                   <h3 className="text-2xl font-serif font-bold text-[#0a2f2c] mb-4">
                     {section.heading}
@@ -85,7 +85,7 @@ export default function PublicationDetailContent({ publication, relatedPublicati
 
                   {section.listItems && section.listItems.length > 0 && (
                     <div className="mt-5 space-y-5 text-gray-600 text-[15px] leading-[1.8]">
-                      {section.listItems.map((item, j) => (
+                      {section.listItems.map((item: any, j: number) => (
                         <div key={j} className="flex items-start gap-2">
                           <span className="font-bold text-[#0a2f2c] shrink-0">{j + 1}.</span>
                           <div>
@@ -144,7 +144,7 @@ export default function PublicationDetailContent({ publication, relatedPublicati
               <div className="h-[2px] bg-[#f16335] w-12 mb-6"></div>
 
               <div className="space-y-6">
-                {relatedPublications.map((rp, i) => (
+                {relatedPublications.map((rp: any, i: number) => (
                   <div key={rp.id}>
                     <Link href={`/publications/${rp.slug}`} className="group block mb-4">
                       <h4 className="text-[15px] font-serif font-bold text-[#0a2f2c] leading-snug mb-2 group-hover:text-[#f16335] transition-colors">

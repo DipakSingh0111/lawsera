@@ -1,5 +1,8 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
+import { site } from "@/data";
 
 export type BreadcrumbItem = {
   label: string;
@@ -9,11 +12,24 @@ export type BreadcrumbItem = {
 type PageBannerProps = {
   title: string;
   breadcrumbs?: BreadcrumbItem[];
+  backgroundImage?: string;
 };
 
-export default function PageBanner({ title, breadcrumbs }: PageBannerProps) {
+export default function PageBanner({
+  title,
+  breadcrumbs,
+  backgroundImage,
+}: PageBannerProps) {
+  const pages = site.pages;
+  const bg =
+    backgroundImage ||
+    pages.backgroundImage ||
+    site.ui.pageBanner.backgroundImage ||
+    site.ui.watermarks.justice;
+  const homeLabel = pages.homeLabel || site.ui.pageBanner.homeLabel || "Home";
+
   const crumbs: BreadcrumbItem[] = breadcrumbs ?? [
-    { label: "Home", href: "/" },
+    { label: homeLabel, href: "/" },
     { label: title },
   ];
 
@@ -23,14 +39,13 @@ export default function PageBanner({ title, breadcrumbs }: PageBannerProps) {
 
       <div className="absolute inset-0 z-0">
         <Image
-          src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?q=80&w=1600&auto=format&fit=crop"
+          src={bg}
           alt=""
           fill
           priority
-          className="object-cover object-[center_30%] opacity-25 mix-blend-luminosity"
+          className="object-cover object-center opacity-50"
         />
-        <div className="absolute inset-0 bg-[#0a2f2c]/75" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#062422]/90 via-[#0a2f2c]/70 to-[#0a2f2c]/40" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#062422]/90 via-[#0a2f2c]/60 to-[#0a2f2c]/30" />
       </div>
 
       <svg
@@ -48,7 +63,7 @@ export default function PageBanner({ title, breadcrumbs }: PageBannerProps) {
         />
       </svg>
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-14 sm:py-16 lg:py-[4.5rem]">
+      <div className="relative z-10 ls-container py-20 sm:py-24 lg:py-[6.5rem]">
         <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-bold tracking-tight text-white leading-tight">
           {title}
         </h1>

@@ -1,21 +1,27 @@
 "use client";
 
 import Image from "next/image";
-import lawseraData from "@/data/lawsera.json";
+import { site as lawseraData } from "@/data";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
-import { services, getIcon } from "@/data";
+import { getIcon, site, SectionProps, ServicesData } from "@/data";
 import SectionHeader from "@/components/ui/SectionHeader";
 
-export default function Services() {
+export default function Services(
+  {
+    data: data,
+    className: className
+  }: SectionProps<ServicesData> = {}
+) {
+  const services = data || site.services;
   return (
     <section className="relative w-full bg-[#050808] text-white py-10 lg:py-18 overflow-hidden font-sans select-none">
       {/* Background Statue & Gavel Decorative Images */}
       <div className="absolute left-[-2%] top-0 w-[300px] sm:w-[420px] h-[550px] opacity-25 pointer-events-none z-0">
         <Image
-          src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?q=80&w=800&auto=format&fit=crop"
-          alt="Lady Justice Statue"
+          src={services.decorativeImages?.left || site.ui.watermarks.justice}
+          alt={site.ui.watermarks.justiceAlt}
           fill
           className="object-contain object-left-top mix-blend-luminosity"
         />
@@ -23,15 +29,15 @@ export default function Services() {
 
       <div className="absolute right-[-2%] top-0 w-[300px] sm:w-[420px] h-[550px] opacity-25 pointer-events-none z-0">
         <Image
-          src="https://images.unsplash.com/photo-1589578527966-fdac0f44566c?q=80&w=800&auto=format&fit=crop"
-          alt="Gavel and Books"
+          src={services.decorativeImages?.right || site.ui.watermarks.pillars}
+          alt={site.ui.watermarks.pillarsAlt}
           fill
           className="object-contain object-right-top mix-blend-luminosity"
         />
       </div>
 
       {/* Main Container */}
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="relative z-10 ls-container">
         {/* Section Header */}
         <motion.div
           initial={{ opacity: 0, y: -20 }}
@@ -57,7 +63,7 @@ export default function Services() {
 
         {/* 3x2 Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-          {services.items.map((service, index) => {
+          {services.items.map((service: any, index: number) => {
             const IconComponent = getIcon(service.icon);
             return (
               <motion.div
@@ -76,7 +82,7 @@ export default function Services() {
                   }
                   className="absolute inset-0 z-20"
                 >
-                  <span className="sr-only">View {service.title} details</span>
+                  <span className="sr-only">View {service.title} details /* fixme */</span>
                 </Link>
 
                 {/* Background Image with Dark Vignette Overlay */}
@@ -102,15 +108,15 @@ export default function Services() {
                     <h3 className="text-xl font-serif font-medium text-white group-hover:text-[#cda872] transition-colors">
                       {service.title}
                     </h3>
-                    <p className="text-xs sm:text-base text-gray-400 font-light leading-relaxed">
+                    <p className="text-sm sm:text-base text-gray-400 font-light leading-relaxed">
                       {service.description}
                     </p>
                   </div>
                 </div>
 
                 {/* Learn More Link (changed to span since whole card is clickable) */}
-                <div className="relative z-10 pt-6 pl-21">
-                  <span className="inline-flex items-center gap-2 text-xs font-semibold text-[#cda872] group-hover:text-white transition-colors">
+                <div className="relative z-10 pt-6 pl-0 sm:pl-21">
+                  <span className="inline-flex items-center gap-2 text-sm font-semibold text-[#cda872] group-hover:text-white transition-colors">
                     <span>{lawseraData.ui.buttons.learnMore}</span>
                     <ArrowRight
                       size={14}

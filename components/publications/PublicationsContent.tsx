@@ -1,14 +1,20 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Calendar, ArrowRight } from "lucide-react";
-import { publications } from "@/data";
+import { site, SectionProps, PublicationsData } from "@/data";
 
-export default function PublicationsContent() {
+export default function PublicationsContent(
+  {
+    data: data,
+    className: className
+  }: SectionProps<PublicationsData> = {}
+) {
+  const publications = data || site.publications;
   return (
     <section className="w-full bg-[#f4f6f5] py-16 lg:py-20 font-sans select-none">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+      <div className="ls-container">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 lg:gap-8">
-          {publications.items.map((item) => (
+          {publications.items.map((item: any) => (
             <Link
               key={item.id}
               href={`/publications/${item.slug}`}

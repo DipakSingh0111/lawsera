@@ -1,11 +1,17 @@
 "use client";
 
-import { clientResource, getIcon } from "@/data";
+import { getIcon, site, SectionProps, ClientResourceData } from "@/data";
 
-export default function ResourceTopics() {
+export default function ResourceTopics(
+  {
+    data: data,
+    className: className
+  }: SectionProps<ClientResourceData> = {}
+) {
+  const clientResource = data || site.clientResource;
   return (
     <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-4">
-      {clientResource.topics.map((topic) => {
+      {clientResource.topics.map((topic: any) => {
         const IconComponent = getIcon(topic.icon as any);
         return (
           <div
