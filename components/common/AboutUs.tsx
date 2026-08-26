@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { Scale, Play, ArrowRight } from "lucide-react";
-import { aboutUs, getIcon } from "@/data";
+import { site, getIcon } from "@/data";
 
 type AboutUsProps = {
   ctaHref?: string;
@@ -12,6 +12,7 @@ type AboutUsProps = {
 };
 
 export default function AboutUs({ ctaHref, ctaLabel }: AboutUsProps) {
+  const aboutUs = site.aboutUs;
   const href = ctaHref ?? aboutUs.cta.href;
   const label = ctaLabel ?? aboutUs.cta.label;
 
