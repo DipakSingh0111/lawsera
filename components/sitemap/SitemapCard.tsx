@@ -45,15 +45,6 @@ export default function SitemapCard({ category }: SitemapCardProps) {
         ))}
       </ul>
 
-      {/* View All Links */}
-      <div className="px-2">
-        <Link
-          href="#"
-          className="inline-flex items-center gap-2 text-[#d87d2b] text-[13px] font-bold hover:text-[#b86b24] transition-colors group"
-        >{lawseraData.ui.buttons.viewAllPages}<ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
-        </Link>
-      </div>
-
     </div>
   );
 }

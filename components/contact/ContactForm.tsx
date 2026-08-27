@@ -21,7 +21,7 @@ export default function ContactForm() {
   };
 
   const inputClass =
-    "w-full px-4 py-3.5 rounded-md bg-[#fafafa] border border-gray-200 text-[13px] text-gray-800 placeholder:text-gray-400 focus:outline-none focus:border-[#c59a63] focus:bg-white transition-colors";
+    "w-full px-4 py-3.5 rounded-md bg-white border border-gray-100 text-[13px] text-gray-800 placeholder:text-gray-400 focus:outline-none focus:border-[#c59a63] focus:shadow-[0_0_0_1px_#c59a63] transition-all relative z-10";
 
   return (
     <div className="bg-white rounded-2xl p-7 sm:p-10 border border-gray-100 shadow-[0_10px_40px_rgba(0,0,0,0.06)] relative z-10">
@@ -56,7 +56,7 @@ export default function ContactForm() {
         <input
           type="tel"
           value={formData.phone}
-          placeholder={forms.phoneNumberOptional}
+          placeholder={forms.phoneNumberOptional || "Phone Number"}
           className={inputClass}
           onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
         />
@@ -64,21 +64,21 @@ export default function ContactForm() {
         <div className="relative">
           <select
             value={formData.practiceArea}
-            className={`${inputClass} appearance-none cursor-pointer pr-10`}
+            className={`${inputClass} appearance-none cursor-pointer pr-10 ${!formData.practiceArea ? "text-gray-400" : "text-gray-800"}`}
             onChange={(e) =>
               setFormData({ ...formData, practiceArea: e.target.value })
             }
           >
-            <option value="">{forms.practiceArea}</option>
+            <option value="" disabled className="text-gray-400">{forms.practiceArea || "Practice Area"}</option>
             {options.map((opt) => (
-              <option key={opt.value} value={opt.value}>
+              <option key={opt.value} value={opt.value} className="text-gray-800">
                 {opt.label}
               </option>
             ))}
           </select>
           <ChevronDown
             size={14}
-            className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none"
+            className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none z-20"
           />
         </div>
 
@@ -111,3 +111,4 @@ export default function ContactForm() {
     </div>
   );
 }
+

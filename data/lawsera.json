@@ -3405,11 +3405,11 @@
                     },
                     {
                       "label": "Industries",
-                      "href": "#"
+                      "href": "/industries"
                     },
                     {
                       "label": "Industry Detail",
-                      "href": "#"
+                      "href": "/industries/corporate-commercial"
                     }
                   ]
                 },
@@ -3466,11 +3466,11 @@
                     },
                     {
                       "label": "Legal Updates",
-                      "href": "#"
+                      "href": "/legal-updates"
                     },
                     {
                       "label": "Legal Updates Detail",
-                      "href": "#"
+                      "href": "/legal-updates/new-data-privacy-regulations-2024"
                     },
                     {
                       "label": "Client Resources",
@@ -3493,7 +3493,7 @@
                     },
                     {
                       "label": "Events Detail",
-                      "href": "/events"
+                      "href": "/events/annual-legal-tech-summit-2024"
                     },
                     {
                       "label": "Publications",
@@ -3501,7 +3501,7 @@
                     },
                     {
                       "label": "Publications Detail",
-                      "href": "/publications"
+                      "href": "/publications/guide-to-corporate-restructuring"
                     }
                   ]
                 },
