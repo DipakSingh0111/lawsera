@@ -13,7 +13,7 @@ export default function OurTeam(
 ) {
   const team = data || site.team;
   return (
-    <section className="w-full bg-cream py-16 lg:py-20">
+    <section className="w-full bg-cream ls-section">
       <div className="ls-container">
         <SectionHeader
           tagline={team.tagline}

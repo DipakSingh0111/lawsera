@@ -52,7 +52,7 @@ export default function LatestNews() {
   }, [currentPage, newsArticles]);
 
   return (
-    <section className="w-full bg-[#fcfbf9] text-[#1a1a1a] py-12 lg:py-16 font-sans">
+    <section className="w-full bg-[#fcfbf9] text-[#1a1a1a] ls-section font-sans">
       <div className="ls-container">
         <motion.div
           initial={{ opacity: 0, y: -16 }}

@@ -48,12 +48,11 @@ export default function AwardsRecognitionContent(
   return (
     <div className="w-full bg-[#fdfbf7] font-sans select-none">
       {/* Intro */}
-      <section className="w-full py-16 lg:py-24">
+      <section className="w-full ls-section">
         <div className="ls-container">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-center">
-            <div>
-              <div className="flex items-center gap-3 mb-5">
-                <span className="w-10 h-[1px] bg-[#c5a059]" />
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-center">
+            <div className="lg:pr-8">
+              <div className="flex items-center gap-3 mb-4">
                 <Trophy
                   size={15}
                   className="text-[#c5a059] flex-shrink-0"
@@ -62,7 +61,7 @@ export default function AwardsRecognitionContent(
                 <span className="ls-tagline whitespace-nowrap">
                   {intro.tagline}
                 </span>
-                <span className="w-10 h-[1px] bg-[#c5a059]" />
+                <span className="w-12 sm:w-20 h-[1px] bg-[#c5a059]/40" />
               </div>
 
               <h2 className="text-[32px] sm:text-4xl lg:text-[44px] font-serif font-bold text-[#0a1f1c] leading-[1.2]">
@@ -71,7 +70,7 @@ export default function AwardsRecognitionContent(
                 {intro.titleHighlight}
               </h2>
 
-              <div className="mt-6 space-y-4 max-w-lg">
+              <div className="mt-5 space-y-4 max-w-lg">
                 {intro.paragraphs.map((paragraph: any) => (
                   <p
                     key={paragraph}
@@ -83,7 +82,7 @@ export default function AwardsRecognitionContent(
               </div>
             </div>
 
-            <div className="relative w-full aspect-[5/4] rounded-2xl overflow-hidden border-[3px] border-[#c5a059] shadow-[0_12px_40px_rgba(10,31,28,0.08)]">
+            <div className="relative w-full aspect-[4/3] lg:aspect-[4/3] rounded-2xl overflow-hidden border-[3px] border-[#c5a059] shadow-[0_12px_40px_rgba(10,31,28,0.08)]">
               <Image
                 src={intro.image}
                 alt={intro.imageAlt}
@@ -98,7 +97,7 @@ export default function AwardsRecognitionContent(
       </section>
 
       {/* Stats bar */}
-      <section className="w-full pb-16 lg:pb-20">
+      <section className="w-full pb-14 lg:pb-20">
         <div className="ls-container">
           <div className="bg-[#0a1f1c] rounded-2xl px-4 sm:px-6 py-8 sm:py-10">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
@@ -133,7 +132,7 @@ export default function AwardsRecognitionContent(
       </section>
 
       {/* Recent Awards */}
-      <section className="w-full pb-16 lg:pb-24">
+      <section className="w-full pb-14 lg:pb-20">
         <div className="ls-container">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-10">
             <div>
@@ -191,7 +190,7 @@ export default function AwardsRecognitionContent(
       </section>
 
       {/* Memberships */}
-      <section className="w-full pb-16 lg:pb-24">
+      <section className="w-full pb-14 lg:pb-20">
         <div className="ls-container">
           <div className="mb-8 lg:mb-10">
             <h2 className="text-2xl sm:text-3xl font-serif font-bold text-[#0a1f1c]">

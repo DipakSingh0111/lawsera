@@ -26,7 +26,7 @@ export default function TeamDetailContent({ member }: TeamDetailContentProps) {
   return (
     <>
       {/* Profile overview */}
-      <section className="w-full bg-white py-16 lg:py-24 font-sans select-none">
+      <section className="w-full bg-white ls-section font-sans select-none">
         <div className="ls-container">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
             {/* Photo */}
@@ -106,7 +106,7 @@ export default function TeamDetailContent({ member }: TeamDetailContentProps) {
       </section>
 
       {/* Biography + Practice Areas */}
-      <section className="w-full bg-[#f7f4ef] py-16 lg:py-24 font-sans select-none">
+      <section className="w-full bg-[#f7f4ef] ls-section font-sans select-none">
         <div className="ls-container">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
             {/* Biography */}

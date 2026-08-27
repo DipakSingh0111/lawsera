@@ -11,7 +11,7 @@ export default function PublicationsContent(
 ) {
   const publications = data || site.publications;
   return (
-    <section className="w-full bg-[#f4f6f5] py-16 lg:py-20 font-sans select-none">
+    <section className="w-full bg-[#f4f6f5] ls-section font-sans select-none">
       <div className="ls-container">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 lg:gap-8">
           {publications.items.map((item: any) => (

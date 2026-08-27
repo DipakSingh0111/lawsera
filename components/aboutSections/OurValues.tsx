@@ -8,7 +8,7 @@ export default function OurValues(
 ) {
   const ourValues = data || site.ourValues;
   return (
-    <section className="relative w-full bg-[#0d1f19] text-white py-10 overflow-hidden">
+    <section className="relative w-full bg-[#0d1f19] text-white ls-section overflow-hidden">
       {/* Background Image Overlay with Opacity */}
       <div
         className="absolute inset-0 bg-cover bg-center opacity-10 pointer-events-none"
@@ -36,15 +36,20 @@ export default function OurValues(
         {/* Values Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 w-full divide-y sm:divide-y-0 lg:divide-x divide-[#c5a059]/30">
           {ourValues.items.map((item: any) => {
-            const IconComponent = getIcon(item.icon);
+            const isCustomIcon = item.icon?.startsWith("/");
+            const IconComponent = !isCustomIcon ? getIcon(item.icon) : null;
             return (
               <div
                 key={item.title}
                 className="flex flex-col items-center px-6 py-8 sm:py-6"
               >
                 {/* Icon */}
-                <div className="mb-6 text-[#c5a059]">
-                  <IconComponent size={48} strokeWidth={1.25} />
+                <div className="mb-6 text-[#c5a059] flex items-center justify-center h-16 w-16">
+                  {isCustomIcon ? (
+                    <img src={item.icon} alt={item.title} className="w-16 h-16 object-contain filter invert-[.75] sepia-[.4] saturate-[.8] hue-rotate-[0deg] brightness-[.9] contrast-[.9]" style={{ filter: 'brightness(0) saturate(100%) invert(75%) sepia(35%) saturate(709%) hue-rotate(5deg) brightness(88%) contrast(85%)' }} />
+                  ) : (
+                    IconComponent && <IconComponent size={56} strokeWidth={1.25} />
+                  )}
                 </div>
 
                 {/* Title */}

@@ -56,25 +56,27 @@ export default function Navbar({
                 <li key={index} className="group relative flex items-center">
                   <Link
                     href={item.href}
-                    className="inline-flex items-center gap-1 h-10 px-2 xl:px-2.5 text-[13px] xl:text-sm font-semibold whitespace-nowrap text-white hover:text-[#cda872] transition-colors duration-300"
+                    className="relative inline-flex items-center gap-1 h-10 px-2 xl:px-2.5 text-[13px] xl:text-sm font-semibold whitespace-nowrap text-white transition-colors duration-300 group-hover:text-[#cda872]"
                   >
-                    {item.label}
+                    <span>{item.label}</span>
                     {item.hasDropdown && (
                       <ChevronDown
                         size={14}
-                        className="flex-shrink-0 opacity-90 group-hover:text-[#cda872]"
+                        className="flex-shrink-0 opacity-90 transition-transform duration-300 group-hover:text-[#cda872] group-hover:-rotate-180"
                       />
                     )}
+                    {/* Animated Underline */}
+                    <span className="absolute bottom-1.5 left-2 xl:left-2.5 right-2 xl:right-2.5 h-[2px] bg-[#cda872] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-out" />
                   </Link>
 
                   {item.hasDropdown && item.dropdownItems && (
-                    <div className="absolute left-0 top-full pt-2 min-w-[220px] opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
-                      <ul className="bg-white text-[#0a2f2c] shadow-xl rounded-md overflow-hidden py-2 border border-gray-100">
+                    <div className="absolute left-0 top-full pt-2 min-w-[220px] opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
+                      <ul className="bg-white text-[#0a2f2c] shadow-xl rounded-md overflow-hidden py-2 border border-gray-100 transform origin-top scale-y-95 group-hover:scale-y-100 transition-transform duration-300 ease-out">
                         {item.dropdownItems.map((subItem: any, i: number) => (
                           <li key={i}>
                             <Link
                               href={subItem.href}
-                              className="block px-4 py-2.5 text-sm font-medium whitespace-nowrap hover:bg-[#0d3b38]/5 hover:text-[#cda872] transition-colors"
+                              className="block px-4 py-2.5 text-sm font-medium whitespace-nowrap border-l-2 border-transparent hover:border-[#cda872] hover:bg-[#0d3b38]/5 hover:pl-5 hover:text-[#cda872] transition-all duration-200"
                             >
                               {subItem.label}
                             </Link>

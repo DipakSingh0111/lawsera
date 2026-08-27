@@ -12,7 +12,7 @@ export default function CallToAction({
   const contact = site.contact;
   const callToAction = site.callToAction;
   return (
-    <section className="relative w-full bg-[#f7f4ef] py-12 lg:py-18 font-sans select-none overflow-hidden">
+    <section className="relative w-full bg-[#f7f4ef] ls-section font-sans select-none overflow-hidden">
       <div
         className="absolute bottom-6 right-6 w-48 h-48 opacity-25 pointer-events-none"
         style={{

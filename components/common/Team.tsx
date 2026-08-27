@@ -32,7 +32,7 @@ export default function Team(
 ) {
   const team = data || site.team;
   return (
-    <section className="relative w-full bg-cream text-ink py-12 lg:py-16 overflow-hidden font-sans select-none">
+    <section className="relative w-full bg-cream text-ink ls-section overflow-hidden font-sans select-none">
       {/* Background Watermarks */}
       <div className="absolute left-[-5%] top-0 w-[350px] lg:w-[480px] h-[600px] opacity-[0.04] pointer-events-none z-0">
         <Image

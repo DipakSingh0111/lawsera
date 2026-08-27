@@ -26,7 +26,7 @@ export default function EventDetailContent({ event }: Props) {
   };
 
   return (
-    <div className="w-full bg-white font-sans py-16">
+    <div className="w-full bg-white font-sans ls-section">
       <div className="ls-container">
         
         {/* Main Header (Top) */}

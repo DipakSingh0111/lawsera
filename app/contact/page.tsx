@@ -27,7 +27,7 @@ export default function ContactPage() {
         </div>
 
 
-        <div className="ls-container py-16 lg:py-24 relative z-10">
+        <div className="ls-container ls-section relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start">
             <Reveal direction="left">
               <ContactInfo />
@@ -39,13 +39,13 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <section className="w-full border-y border-gray-100 bg-[#f7f5f2] py-12 lg:py-14">
+      <section className="w-full border-y border-gray-100 bg-[#f7f5f2] ls-section-sm">
         <div className="ls-container">
           <FeaturesList />
         </div>
       </section>
 
-      <section className="ls-container py-16 lg:py-24">
+      <section className="ls-container ls-section">
         <Reveal>
           <MapSection />
         </Reveal>

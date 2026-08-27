@@ -667,7 +667,7 @@
                   "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit,"
                 },
                 {
-                  "icon": "graduationCap",
+                  "icon": "/icons/book_read.svg",
                   "title": "Professional Liability",
                   "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit,"
                 }
@@ -1567,22 +1567,22 @@
               "backgroundImage": "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?q=80&w=1920&auto=format&fit=crop",
               "items": [
                 {
-                  "icon": "shield",
+                  "icon": "/icons/legal-shield.svg",
                   "title": "Integrity",
                   "description": "We uphold the highest standards of honesty and ethics."
                 },
                 {
-                  "icon": "clipboardCheck",
+                  "icon": "/icons/legal-checklist.svg",
                   "title": "Dedication",
                   "description": "We are committed to fighting for our clients like family."
                 },
                 {
-                  "icon": "trophy",
+                  "icon": "/icons/legal-award.svg",
                   "title": "Excellence",
                   "description": "We pursue excellence in everything we do."
                 },
                 {
-                  "icon": "heart",
+                  "icon": "/icons/legal-handshake.svg",
                   "title": "Compassion",
                   "description": "We treat every client with respect, empathy and understanding."
                 }
@@ -1764,6 +1764,46 @@
                   "description": "A well-drafted contract protects your rights and prevents future disputes. Here are the essential clauses you should include...",
                   "image": "https://images.unsplash.com/photo-1450133064473-71024230f91b?q=80&w=800&auto=format&fit=crop",
                   "slug": "essential-clauses-every-contract-must-have"
+                },
+                {
+                  "id": 4,
+                  "category": "REAL ESTATE",
+                  "date": "May 5, 2024",
+                  "readTime": "7 Min Read",
+                  "title": "Navigating Real Estate Disputes: A Comprehensive Guide",
+                  "description": "Real estate transactions can often lead to disputes. Learn how to protect your property rights and resolve issues effectively.",
+                  "image": "https://images.unsplash.com/photo-1560518883-ce09059eeffa?q=80&w=800&auto=format&fit=crop",
+                  "slug": "navigating-real-estate-disputes"
+                },
+                {
+                  "id": 5,
+                  "category": "INTELLECTUAL PROPERTY",
+                  "date": "April 28, 2024",
+                  "readTime": "5 Min Read",
+                  "title": "Understanding Intellectual Property Rights for Startups",
+                  "description": "Protecting your brand and ideas is crucial for any new business. Here is a quick overview of trademarks, patents, and copyrights.",
+                  "image": "https://images.unsplash.com/photo-1507679799987-c73779587ccf?q=80&w=800&auto=format&fit=crop",
+                  "slug": "understanding-intellectual-property-rights"
+                },
+                {
+                  "id": 6,
+                  "category": "EMPLOYMENT LAW",
+                  "date": "April 15, 2024",
+                  "readTime": "6 Min Read",
+                  "title": "A Guide to Employment Law: Rights of Employees",
+                  "description": "Understanding your rights in the workplace is essential. Discover key aspects of employment law that every employee should know.",
+                  "image": "https://images.unsplash.com/photo-1521791136064-7986c2920216?q=80&w=800&auto=format&fit=crop",
+                  "slug": "guide-to-employment-law"
+                },
+                {
+                  "id": 7,
+                  "category": "CRIMINAL DEFENSE",
+                  "date": "April 10, 2024",
+                  "readTime": "8 Min Read",
+                  "title": "Criminal Defense Strategies Explained",
+                  "description": "When facing criminal charges, a strong defense strategy is critical. Explore common tactics used by defense attorneys.",
+                  "image": "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?q=80&w=800&auto=format&fit=crop",
+                  "slug": "criminal-defense-strategies-explained"
                 }
               ]
             }
@@ -3258,6 +3298,18 @@
                     "title": "Results Driven",
                     "description": "We are committed to protecting your rights and achieving the best possible results.",
                     "icon": "scale"
+                  },
+                  {
+                    "id": 5,
+                    "title": "Transparent Pricing",
+                    "description": "We believe in clear, upfront communication about costs with no hidden fees.",
+                    "icon": "fileContract"
+                  },
+                  {
+                    "id": 6,
+                    "title": "Timely Communication",
+                    "description": "We keep you informed at every step of your case, promptly answering your questions.",
+                    "icon": "phone"
                   }
                 ],
                 "footer": "Have questions before booking?\nWe're here to help you.\nReach out anytime — we'd be happy to assist you."

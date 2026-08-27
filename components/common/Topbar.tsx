@@ -28,8 +28,8 @@ export default function Topbar({
   const contact = data || site.contact;
 
   return (
-    <div className="hidden md:block w-full bg-[#f1f5f5] border-b border-[#0d3b38] text-[#0d3b38] py-2 text-[11px] lg:text-sm font-sans">
-      <div className="ls-container flex flex-wrap justify-between items-center gap-3">
+    <div className="w-full bg-[#f1f5f5] border-b border-[#0d3b38] text-[#0d3b38] py-2 text-[11px] lg:text-sm font-sans">
+      <div className="ls-container flex flex-col md:flex-row justify-center md:justify-between items-center gap-2 md:gap-3">
         <div className="flex flex-wrap items-center gap-3 lg:gap-5 min-w-0">
           <div className="flex items-center gap-2 min-w-0">
             <div className="w-6 h-6 lg:w-7 lg:h-7 rounded-full bg-[#0d3b38] text-[#cda872] flex items-center justify-center shrink-0">

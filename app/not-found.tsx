@@ -9,12 +9,12 @@ export default function NotFound() {
     <div className="w-full min-h-[80vh] bg-[#fdfcfb] relative flex items-center justify-center overflow-hidden font-sans">
       {/* Subtle Background Plant (Left) */}
       <div className="absolute left-0 bottom-0 top-0 w-1/3 opacity-30 pointer-events-none z-0">
-        {/* <Image 
+        <Image
           src="https://images.unsplash.com/photo-1505051508008-923feaf90263?q=80&w=800&auto=format&fit=crop"
           alt="Background Plant"
           fill
           className="object-cover object-left blur-sm"
-        /> */}
+        />
       </div>
 
       {/* Main Content (Center) */}

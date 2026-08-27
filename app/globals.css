@@ -70,6 +70,15 @@ body {
   @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
 }
 
+/* Equal vertical rhythm for page sections */
+.ls-section {
+  @apply py-10 lg:py-12;
+}
+
+.ls-section-sm {
+  @apply py-8 lg:py-10;
+}
+
 /* Shared interactive polish */
 a,
 button {

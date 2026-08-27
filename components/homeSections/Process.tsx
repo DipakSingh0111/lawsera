@@ -15,7 +15,7 @@ export default function Process(
   const process = data || site.process;
   return (
     <section
-      className="relative w-full text-white py-5 lg:py-15 font-sans overflow-hidden select-none"
+      className="relative w-full text-white ls-section font-sans overflow-hidden select-none"
       style={{ backgroundColor: BG }}
     >
       {/* Faint scales watermark — left */}

@@ -26,13 +26,13 @@ export default function CaseStudyContent(
       new Set(caseStudies.items.map((item: any) => item.category)),
     );
     return ["All Practice Areas", ...cats];
-  }, []);
+  }, [caseStudies.items]);
 
   // Filter items
   const filteredItems = useMemo(() => {
     if (categoryFilter === "All Practice Areas") return caseStudies.items;
-    return caseStudies.items.filter((item) => item.category === categoryFilter);
-  }, [categoryFilter]);
+    return caseStudies.items.filter((item: any) => item.category === categoryFilter);
+  }, [categoryFilter, caseStudies.items]);
 
   // Pagination logic
   const totalPages = Math.ceil(filteredItems.length / ITEMS_PER_PAGE);
@@ -64,7 +64,7 @@ export default function CaseStudyContent(
 
   return (
     <div
-      className="w-full bg-[#fcfbf9] py-14 lg:py-15 font-sans select-none min-h-screen"
+      className="w-full bg-[#fcfbf9] ls-section font-sans select-none min-h-screen"
       ref={contentRef}
     >
       <div className="ls-container">

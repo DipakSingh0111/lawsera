@@ -49,7 +49,7 @@ export default function NewsDetailContent({ post, relatedPosts }: Props) {
   const { details } = post;
 
   return (
-    <div className="w-full bg-[#fcfbf9] font-sans py-14 lg:py-20">
+    <div className="w-full bg-[#fcfbf9] font-sans ls-section">
       <div className="ls-container">
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_340px] gap-10 lg:gap-14 items-start">
           <article className="bg-white border border-gray-100 rounded-2xl p-6 sm:p-8 lg:p-10 shadow-[0_2px_16px_rgba(0,0,0,0.03)]">

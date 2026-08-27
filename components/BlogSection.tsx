@@ -29,7 +29,7 @@ export default function BlogSection({
   );
 
   return (
-    <section className="w-full bg-[#fcfbf9] text-[#1a1a1a] py-14 lg:py-18 font-sans">
+    <section className="w-full bg-[#fcfbf9] text-[#1a1a1a] ls-section font-sans">
       <div className="ls-container">
         {/* Header Section */}
         <motion.div

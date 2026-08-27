@@ -19,7 +19,7 @@ export default function AboutUs({ ctaHref, ctaLabel }: AboutUsProps) {
   const label = ctaLabel ?? aboutUs.cta.label;
 
   return (
-    <section className="relative w-full bg-white text-ink py-14 lg:py-20 overflow-hidden font-sans select-none">
+    <section className="relative w-full bg-white text-ink ls-section overflow-hidden font-sans select-none">
       {/* Soft scale watermarks */}
       <div className="absolute left-[-6%] top-1/2 -translate-y-1/2 opacity-[0.04] pointer-events-none hidden lg:block">
         <Scale size={420} strokeWidth={0.4} className="text-gold" />
@@ -29,14 +29,14 @@ export default function AboutUs({ ctaHref, ctaLabel }: AboutUsProps) {
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 xl:gap-20 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-0 sm:gap-12 lg:gap-16 xl:gap-20 items-center">
           {/* LEFT — image collage (matches reference) */}
           <motion.div
             initial={{ opacity: 0, x: -40 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7, ease: "easeOut" }}
-            className="relative flex justify-center lg:justify-start"
+            className="relative flex justify-center lg:justify-start -mb-16 sm:-mb-0"
           >
             <div className="relative w-full max-w-[500px] aspect-[4/5] sm:aspect-[5/6]">
               {/* Thin gold geometric frame behind */}
@@ -158,7 +158,8 @@ export default function AboutUs({ ctaHref, ctaLabel }: AboutUsProps) {
             <div className="pt-2 sm:pt-3">
               <div className="grid grid-cols-1 sm:grid-cols-2">
                 {aboutUs.features.map((feature, index) => {
-                  const Icon = getIcon(feature.icon);
+                  const isCustomIcon = feature.icon?.startsWith("/");
+                  const Icon = !isCustomIcon ? getIcon(feature.icon) : null;
                   const isLeft = index % 2 === 0;
                   const isTop = index < 2;
 
@@ -172,8 +173,12 @@ export default function AboutUs({ ctaHref, ctaLabel }: AboutUsProps) {
                         isLeft ? "sm:border-r sm:border-gray-200" : "",
                       ].join(" ")}
                     >
-                      <span className="text-gold shrink-0 mt-0.5">
-                        <Icon size={26} strokeWidth={1.35} />
+                      <span className="text-gold shrink-0 mt-0.5 flex items-center justify-center">
+                        {isCustomIcon ? (
+                          <img src={feature.icon} alt={feature.title} className="w-[26px] h-[26px] object-contain filter invert-[.75] sepia-[.4] saturate-[.8] hue-rotate-[0deg] brightness-[.9] contrast-[.9]" style={{ filter: 'brightness(0) saturate(100%) invert(75%) sepia(35%) saturate(709%) hue-rotate(5deg) brightness(88%) contrast(85%)' }} />
+                        ) : (
+                          Icon && <Icon size={26} strokeWidth={1.35} />
+                        )}
                       </span>
                       <div className="min-w-0">
                         <h3 className="font-serif font-bold text-[17px] sm:text-[18px] text-ink leading-snug mb-1.5">

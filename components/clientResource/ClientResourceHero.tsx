@@ -13,7 +13,7 @@ export default function ClientResourceHero(
   const ScaleIcon = getIcon("scale");
 
   return (
-    <div className="w-full bg-[#fdfcfb] pt-16 pb-20 lg:pt-24 lg:pb-28">
+    <div className="w-full bg-[#fdfcfb] pt-16 pb-8 lg:pt-24 lg:pb-10">
       <div className="ls-container">
         
         <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-16">

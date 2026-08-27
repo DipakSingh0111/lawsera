@@ -16,7 +16,7 @@ export default function Services(
 ) {
   const services = data || site.services;
   return (
-    <section className="relative w-full bg-[#050808] text-white py-10 lg:py-18 overflow-hidden font-sans select-none">
+    <section className="relative w-full bg-[#050808] text-white ls-section overflow-hidden font-sans select-none">
       {/* Background Statue & Gavel Decorative Images */}
       <div className="absolute left-[-2%] top-0 w-[300px] sm:w-[420px] h-[550px] opacity-25 pointer-events-none z-0">
         <Image

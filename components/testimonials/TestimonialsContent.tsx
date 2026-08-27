@@ -39,7 +39,7 @@ export default function TestimonialsContent({
 
   return (
     <div
-      className="w-full bg-[#fdfcfb] py-10 lg:py-14 font-sans select-none min-h-screen"
+      className="w-full bg-[#fdfcfb] ls-section font-sans select-none min-h-screen"
       ref={contentRef}
     >
       <div className="ls-container">
@@ -50,10 +50,10 @@ export default function TestimonialsContent({
             <span className="ls-tagline-divider" />
           </div>
 
-          <h2 className="ls-title-lg mb-8">{testimonials.title}</h2>
+          <h2 className="ls-title-lg mb-6">{testimonials.title}</h2>
 
           {/* Quote Badge */}
-          <div className="flex flex-col items-center relative w-full mb-6">
+          <div className="flex flex-col items-center relative w-full mb-4">
             <div className="w-14 h-14 bg-[#d87d2b] rounded-full flex items-center justify-center text-white relative z-10">
               <Quote size={24} className="fill-current" />
             </div>
@@ -61,22 +61,11 @@ export default function TestimonialsContent({
             <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-48 h-[1px] bg-[#d87d2b]/30"></div>
           </div>
 
-          {/* Description and Arrows */}
-          <div className="flex w-full items-center justify-between">
-            <div className="flex-1 hidden md:block"></div>
+          {/* Description */}
+          <div className="flex w-full justify-center">
             <p className="text-gray-600 font-medium text-[15px] max-w-xl text-center px-4">
               {testimonials.description}
             </p>
-
-            {/* Navigation Arrows */}
-            <div className="flex-1 flex justify-end gap-3 hidden md:flex pr-2">
-              <button className="w-10 h-10 rounded-full border border-[#d87d2b] text-[#d87d2b] flex items-center justify-center hover:bg-[#d87d2b] hover:text-white transition-colors">
-                <ArrowLeft size={16} />
-              </button>
-              <button className="w-10 h-10 rounded-full border border-[#d87d2b] text-[#d87d2b] flex items-center justify-center hover:bg-[#d87d2b] hover:text-white transition-colors">
-                <ArrowRight size={16} />
-              </button>
-            </div>
           </div>
         </div>
 
@@ -91,7 +80,6 @@ export default function TestimonialsContent({
               <div className="text-[#d87d2b] mb-6 relative z-10">
                 <Quote size={28} className="fill-current" />
               </div>
-
               {/* Watermark Quote */}
               <div className="absolute top-4 right-6 text-gray-100 opacity-50 z-0">
                 <Quote size={120} className="fill-current" />

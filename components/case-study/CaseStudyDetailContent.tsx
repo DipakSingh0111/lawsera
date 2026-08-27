@@ -16,7 +16,7 @@ export default function CaseStudyDetailContent({
 
   return (
     <div className="w-full bg-[#fcfbfa] font-sans">
-      <section className="ls-container py-16">
+      <section className="ls-container ls-section">
         {/* Top Section: Title & Need Help */}
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_350px] gap-x-12 lg:gap-x-16 gap-y-8 mb-16">
           {/* Left: Title Intro (Row 1) */}

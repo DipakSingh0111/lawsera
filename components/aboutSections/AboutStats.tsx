@@ -11,7 +11,7 @@ export default function AboutStats(
 ) {
   const aboutStats = data || site.aboutStats;
   return (
-    <section className="relative w-full bg-[#0a2f2c] text-white py-14 lg:py-16 overflow-hidden select-none">
+    <section className="relative w-full bg-[#0a2f2c] text-white ls-section-sm overflow-hidden select-none">
       <div className="ls-container">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
           {aboutStats.items.map((stat: any, index: number) => {

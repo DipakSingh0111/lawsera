@@ -9,7 +9,7 @@ export default function LegalAssistanceBanner() {
   const bg = labels?.needLegalAssistanceBg || site.ui.watermarks.justice;
 
   return (
-    <section className="w-full ls-container py-8">
+    <section className="w-full ls-container ls-section-sm">
       <Reveal className="relative w-full bg-[#051a14] rounded-2xl overflow-hidden shadow-xl p-8 sm:p-10 lg:p-12 flex flex-col md:flex-row items-center justify-between gap-8 border border-[#c5a059]/20">
         <div
           className="absolute right-0 top-0 bottom-0 w-full md:w-1/2 opacity-25 pointer-events-none bg-cover bg-right"

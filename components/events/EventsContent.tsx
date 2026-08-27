@@ -25,9 +25,9 @@ export default function EventsContent(
   const filteredItems = useMemo(() => {
     if (categoryFilter === "All Events") return events.items;
     return events.items.filter(
-      (item) => item.category.toLowerCase() === categoryFilter.replace(/s$/, '').toLowerCase() // simple plural to singular matching for Demo
+      (item: any) => item.category.toLowerCase() === categoryFilter.replace(/s$/, '').toLowerCase() // simple plural to singular matching for Demo
     );
-  }, [categoryFilter]);
+  }, [categoryFilter, events.items]);
 
   // Pagination logic
   const totalPages = Math.ceil(filteredItems.length / ITEMS_PER_PAGE);
@@ -56,7 +56,7 @@ export default function EventsContent(
 
   return (
     <div
-      className="w-full bg-[#fcfbf9] py-16 lg:py-24 font-sans select-none min-h-screen"
+      className="w-full bg-[#fcfbf9] ls-section font-sans select-none min-h-screen"
       ref={contentRef}
     >
       <div className="ls-container">

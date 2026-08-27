@@ -13,7 +13,7 @@ export default function IndustryDetailContent({ industry }: { industry: any }) {
   return (
     <div className="w-full bg-white font-sans">
       {/* 1. About the Practice Section */}
-      <section className="ls-container pt-12 pb-10">
+      <section className="ls-container ls-section">
         <div className="grid grid-cols-1 lg:grid-cols-[1.2fr_1fr_0.8fr] gap-8 items-stretch">
           
           {/* Left: About Text */}
@@ -64,7 +64,7 @@ export default function IndustryDetailContent({ industry }: { industry: any }) {
       </div>
 
       {/* 2. Our Services Section */}
-      <section className="ls-container pt-8 pb-4">
+      <section className="ls-container ls-section-sm">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-start">
           
           {/* Left: Services Intro */}
@@ -108,7 +108,7 @@ export default function IndustryDetailContent({ industry }: { industry: any }) {
       </section>
 
       {/* 3. Why Partner With Us Section */}
-      <section className="w-full bg-[#fcfbfa] py-12 lg:py-16">
+      <section className="w-full bg-[#fcfbfa] ls-section">
         <div className="ls-container">
           <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.3fr] gap-10 lg:gap-16 items-center">
             

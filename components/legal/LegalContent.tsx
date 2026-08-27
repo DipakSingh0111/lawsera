@@ -36,7 +36,7 @@ export default function LegalContent({
 
   return (
     <div
-      className="w-full bg-[#f7f5f2] py-10 sm:py-14 lg:py-20 font-sans select-none min-h-screen"
+      className="w-full bg-[#f7f5f2] ls-section font-sans select-none min-h-screen"
       ref={contentRef}
     >
       <div className="ls-container">

@@ -13,7 +13,7 @@ export default function WhyChooseUs(
 ) {
   const whyChooseUs = data || site.whyChooseUs;
   return (
-    <section className="relative w-full bg-white text-[#222222] py-10 lg:py-10 overflow-hidden font-sans select-none">
+    <section className="relative w-full bg-white text-[#222222] ls-section overflow-hidden font-sans select-none">
       <div className="ls-container">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
           {/* Left content */}

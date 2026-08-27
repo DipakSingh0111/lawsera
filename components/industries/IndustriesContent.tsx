@@ -15,7 +15,7 @@ export default function IndustriesContent(
   const ScaleIcon = getIcon("scale");
 
   return (
-    <section className="w-full bg-[#faf8f5] py-14 font-sans">
+    <section className="w-full bg-[#faf8f5] ls-section font-sans">
       <div className="ls-container">
         {/* Header Section */}
         <div className="text-center max-w-3xl mx-auto mb-16">

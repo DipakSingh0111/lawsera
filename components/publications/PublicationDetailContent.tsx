@@ -20,7 +20,7 @@ export default function PublicationDetailContent({ publication, relatedPublicati
   const { details } = publication;
 
   return (
-    <div className="w-full bg-white font-sans py-16">
+    <div className="w-full bg-white font-sans ls-section">
       <div className="ls-container">
         
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_350px] gap-12 lg:gap-16 items-start">

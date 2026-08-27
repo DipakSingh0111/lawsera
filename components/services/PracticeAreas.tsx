@@ -10,7 +10,7 @@ export default function PracticeAreas() {
   const services = site.services;
 
   return (
-    <section className="w-full bg-[#faf8f5] py-16 sm:py-20">
+    <section className="w-full bg-[#faf8f5] ls-section">
       <div className="ls-container">
         <Stagger className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-y-12 gap-x-8">
           {services.items.map((item) => {

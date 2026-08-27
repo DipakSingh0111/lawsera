@@ -60,12 +60,6 @@ export default function JobDetailContent({
   job,
   className,
 }: SectionProps<CareersData> & JobDetailContentProps) {
-  if (!job) return null;
-
-  const careers = data || site.careers;
-  const form = careers.applicationForm;
-  const Icon = getIcon(job.icon);
-
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
@@ -74,6 +68,12 @@ export default function JobDetailContent({
   const [coverLetter, setCoverLetter] = useState("");
   const [resumeName, setResumeName] = useState("");
   const [submitted, setSubmitted] = useState(false);
+
+  if (!job) return null;
+
+  const careers = data || site.careers;
+  const form = careers.applicationForm;
+  const Icon = getIcon(job.icon);
 
   function onResumeChange(e: ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
@@ -89,7 +89,7 @@ export default function JobDetailContent({
     <div className="w-full bg-white font-sans select-none">
       {/* Job header */}
       <section className="border-b border-gray-100">
-        <div className="ls-container py-10 lg:py-14">
+        <div className="ls-container ls-section">
           <div className="flex flex-col sm:flex-row gap-6 sm:gap-8 items-start">
             <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-[#f5efe4] flex items-center justify-center text-[#cda872] flex-shrink-0">
               <Icon size={36} strokeWidth={1.4} />
@@ -127,7 +127,7 @@ export default function JobDetailContent({
       </section>
 
       {/* Body */}
-      <section className="py-12 lg:py-16">
+      <section className="ls-section">
         <div className="ls-container">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
             {/* Left content */}

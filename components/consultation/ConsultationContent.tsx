@@ -7,7 +7,7 @@ import ConsultationSteps from "./ConsultationSteps";
 
 export default function ConsultationContent() {
   return (
-    <div className="w-full bg-[#fdfcfb] py-12 lg:py-16 font-sans">
+    <div className="w-full bg-[#fdfcfb] ls-section font-sans">
       <div className="ls-container">
         
         <ConsultationHeader />

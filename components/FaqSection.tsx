@@ -27,7 +27,7 @@ export default function FaqSection() {
   };
 
   return (
-    <section className="w-full bg-white py-16 lg:py-24 font-sans overflow-hidden">
+    <section className="w-full bg-white ls-section font-sans overflow-hidden">
       <div className="ls-container grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
         <motion.div
           initial={{ opacity: 0, x: -30 }}

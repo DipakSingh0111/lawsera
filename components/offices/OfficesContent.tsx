@@ -13,7 +13,7 @@ export default function OfficesContent(
   const ScaleIcon = getIcon("scale");
 
   return (
-    <div className="w-full bg-[#fcfbf9] py-20 lg:py-28 font-sans">
+    <div className="w-full bg-[#fcfbf9] ls-section font-sans">
       <div className="ls-container">
         
         {/* Header Section */}

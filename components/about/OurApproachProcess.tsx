@@ -167,7 +167,7 @@ export default function OurApproachProcess({
   const ourApproach = data || site.ourApproach;
 
   return (
-    <section className="relative w-full bg-[#faf8f5] pt-14 lg:pt-14 pb-16 lg:pb-16 font-sans select-none overflow-hidden">
+    <section className="relative w-full bg-[#faf8f5] ls-section font-sans select-none overflow-hidden">
       {/* Corner dot grids */}
       <div
         className="absolute top-6 left-6 w-36 h-36 opacity-40 pointer-events-none"

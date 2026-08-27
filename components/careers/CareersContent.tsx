@@ -16,7 +16,7 @@ export default function CareersContent(
   const BriefcaseIcon = getIcon("briefcase");
 
   return (
-    <div className="w-full bg-[#ffffff] pt-10 lg:pt-18 pb-10 font-sans">
+    <div className="w-full bg-[#ffffff] ls-section font-sans">
       <div className="ls-container">
         {/* Header Section */}
         <div className="flex flex-col items-center text-center mb-16 lg:mb-20">

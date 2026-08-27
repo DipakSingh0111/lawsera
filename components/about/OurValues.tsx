@@ -11,7 +11,7 @@ export default function OurValues(
 ) {
   const ourValues = data || site.ourValues;
   return (
-    <section className="relative w-full bg-[#0a2f2c] text-white py-12 lg:py-18 font-sans select-none overflow-hidden">
+    <section className="relative w-full bg-[#0a2f2c] text-white ls-section font-sans select-none overflow-hidden">
       <div className="absolute inset-0 z-0 opacity-[0.12] pointer-events-none">
         <Image
           src={ourValues.backgroundImage}
@@ -41,14 +41,19 @@ export default function OurValues(
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 lg:divide-x divide-white/15">
           {ourValues.items.map((item: any) => {
-            const Icon = getIcon(item.icon);
+            const isCustomIcon = item.icon?.startsWith("/");
+            const Icon = !isCustomIcon ? getIcon(item.icon) : null;
             return (
               <div
                 key={item.title}
                 className="flex flex-col items-center text-center px-6 py-8 lg:py-2"
               >
-                <div className="text-[#cda872] mb-5">
-                  <Icon size={42} strokeWidth={1.35} />
+                <div className="text-[#cda872] mb-5 flex items-center justify-center h-16 w-16">
+                  {isCustomIcon ? (
+                    <img src={item.icon} alt={item.title} className="w-16 h-16 object-contain filter invert-[.75] sepia-[.4] saturate-[.8] hue-rotate-[0deg] brightness-[.9] contrast-[.9]" style={{ filter: 'brightness(0) saturate(100%) invert(75%) sepia(35%) saturate(709%) hue-rotate(5deg) brightness(88%) contrast(85%)' }} />
+                  ) : (
+                    Icon && <Icon size={52} strokeWidth={1.35} />
+                  )}
                 </div>
                 <h3 className="text-xl font-serif font-bold text-white mb-3">
                   {item.title}

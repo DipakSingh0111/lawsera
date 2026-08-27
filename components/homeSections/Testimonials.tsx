@@ -31,7 +31,7 @@ export default function Testimonials({
     <section className="relative w-full bg-[#f7f4ef] font-sans select-none overflow-hidden">
       {!hideFunFacts && (
         <>
-          <div className="relative bg-[#0c1010] text-white pt-10 lg:pt-14 pb-36">
+          <div className="relative bg-[#0c1010] text-white pt-14 lg:pt-20 pb-36">
             {/* Dark Scales Background Overlay */}
             <div className="absolute inset-0 z-0 opacity-15 pointer-events-none">
               <Image
@@ -128,8 +128,8 @@ export default function Testimonials({
       {/* ================= SECTION 2: TESTIMONIALS CAROUSEL ================= */}
       <div
         className={`relative ${
-          hideFunFacts ? "pt-4 lg:pt-8" : "pt-12 lg:pt-16"
-        } pb-22 lg:pb-20 ls-container z-10 bg-[#f7f4ef]`}
+          hideFunFacts ? "ls-section" : "pt-12 lg:pt-16 pb-14 lg:pb-20"
+        } ls-container z-10 bg-[#f7f4ef]`}
       >
         {/* Background Subtle Watermark - Left large quote mark */}
         <div className="absolute left-0 top-[20%] opacity-[0.06] pointer-events-none text-[#cda872]">

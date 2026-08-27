@@ -13,7 +13,7 @@ export default function CallToAction({
   const callToAction = data || site.callToAction;
 
   return (
-    <section className="relative w-full bg-[#fcfbf9] py-16 overflow-hidden">
+    <section className="relative w-full bg-[#fcfbf9] ls-section overflow-hidden">
       <div className="absolute -bottom-6 -right-6 w-48 h-48 opacity-20 pointer-events-none grid grid-cols-6 gap-2">
         {Array.from({ length: 36 }).map((_: any, i: number) => (
           <div key={i} className="w-1.5 h-1.5 rounded-full bg-[#0d1f19]" />
