@@ -5,7 +5,7 @@ import Link from "next/link";
 import { ChevronLeft, ChevronRight, Scale, ArrowRight } from "lucide-react";
 import { site, SectionProps, HeroData } from "@/data";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Navigation, Pagination, Autoplay } from "swiper/modules";
+import { Navigation, Autoplay } from "swiper/modules";
 
 // Import Swiper styles
 import "swiper/css";
@@ -17,26 +17,17 @@ const slidesData = site.hero.slides;
 export default function HeroBanner({ data }: SectionProps<HeroData> = {}) {
   const hero = data || site.hero;
   return (
-    <section className="relative w-full min-h-[70vh] sm:min-h-[75vh] lg:min-h-[90vh] bg-[#080c0c] text-white overflow-hidden select-none">
+    <section className="relative w-full h-[80vh] min-h-[600px] lg:h-[90vh] bg-[#080c0c] text-white overflow-hidden select-none">
       <Swiper
-        modules={[Navigation, Pagination, Autoplay]}
+        modules={[Navigation, Autoplay]}
         speed={500}
         autoplay={{ delay: 5000, disableOnInteraction: false }}
         navigation={{
           prevEl: "#hero-prev",
           nextEl: "#hero-next",
         }}
-        pagination={{
-          el: "#hero-pagination",
-          clickable: true,
-          bulletClass: "hero-bullet",
-          bulletActiveClass: "hero-bullet-active",
-          renderBullet: function (index, className) {
-            return `<button type="button" class="${className} h-2.5 rounded-full transition-all duration-300 w-6 bg-gray-700 hover:bg-gray-500" aria-label="Go to slide ${index + 1}"></button>`;
-          },
-        }}
         loop={true}
-        className="w-full h-full absolute inset-0"
+        className="w-full h-full"
       >
         {slidesData.map((slide: any, index: number) => (
           <SwiperSlide
@@ -57,7 +48,7 @@ export default function HeroBanner({ data }: SectionProps<HeroData> = {}) {
             </div>
 
             {/* Content Container */}
-            <div className="relative z-10 ls-container pt-28 pb-16 sm:pt-32 sm:pb-20 lg:pt-24 lg:pb-0 w-full h-full flex flex-col justify-center">
+            <div className="relative z-10 ls-container pt-16 pb-28 sm:pt-20 sm:pb-32 lg:pt-0 lg:pb-20 w-full h-full flex flex-col justify-center">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
                 {/* Left Content */}
                 <div className="lg:col-span-7 space-y-4 sm:space-y-6">
@@ -151,11 +142,6 @@ export default function HeroBanner({ data }: SectionProps<HeroData> = {}) {
             <ChevronLeft size={18} />
           </button>
 
-          <div
-            id="hero-pagination"
-            className="flex items-center gap-2 pointer-events-auto justify-center"
-          />
-
           <button
             id="hero-next"
             type="button"
@@ -191,17 +177,6 @@ export default function HeroBanner({ data }: SectionProps<HeroData> = {}) {
         />
       </button>
 
-      {/* Global styles for pagination active state */}
-      <style
-        dangerouslySetInnerHTML={{
-          __html: `
-        .hero-bullet-active {
-          width: 2rem !important;
-          background-color: #cda872 !important;
-        }
-      `,
-        }}
-      />
     </section>
   );
 }

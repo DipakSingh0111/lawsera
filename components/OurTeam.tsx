@@ -4,6 +4,7 @@ import { Mail, Phone } from "lucide-react";
 import { FaLinkedinIn } from "react-icons/fa";
 import { getIcon, site, SectionProps, TeamData } from "@/data";
 import SectionHeader from "@/components/ui/SectionHeader";
+import { Stagger, StaggerItem } from "@/components/ui/Reveal";
 
 export default function OurTeam(
   {
@@ -26,11 +27,11 @@ export default function OurTeam(
           className="mb-14 lg:mb-16"
         />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <Stagger className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {team.members.map((member: any) => {
             const BadgeIcon = getIcon(member.icon);
             return (
-              <div
+              <StaggerItem
                 key={member.id}
                 className="bg-white rounded-2xl border border-gray-200/80 p-5 shadow-sm hover:shadow-md transition-shadow duration-300 flex flex-col justify-between h-full"
               >
@@ -107,10 +108,10 @@ export default function OurTeam(
                     <Phone size={14} />
                   </a>
                 </div>
-              </div>
+              </StaggerItem>
             );
           })}
-        </div>
+        </Stagger>
       </div>
     </section>
   );

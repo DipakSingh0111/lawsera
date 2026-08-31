@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <!-- Satisfied client: bust + 3 stars -->
+  <g stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="32" cy="30" r="9"/>
+    <path d="M14 56c2.2-10 9.5-15 18-15s15.8 5 18 15"/>
+    <!-- stars (outline) -->
+    <path d="M32 6l1.6 3.3 3.6.5-2.6 2.5.6 3.6L32 14.1l-3.2 1.8.6-3.6-2.6-2.5 3.6-.5L32 6z"/>
+    <path d="M18 10l1.35 2.75 3 .45-2.2 2.1.5 3-2.65-1.45-2.65 1.45.5-3-2.2-2.1 3-.45L18 10z"/>
+    <path d="M46 10l1.35 2.75 3 .45-2.2 2.1.5 3-2.65-1.45-2.65 1.45.5-3-2.2-2.1 3-.45L46 10z"/>
+  </g>
+</svg>

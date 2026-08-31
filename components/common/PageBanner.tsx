@@ -38,12 +38,10 @@ export default function PageBanner({
       <div className="absolute inset-x-0 top-0 h-[3px] bg-[#0d4a45] z-20" />
 
       <div className="absolute inset-0 z-0">
-        <Image
+        <img
           src={bg}
           alt=""
-          fill
-          priority
-          className="object-cover object-center opacity-50"
+          className="absolute inset-0 w-full h-full object-cover object-center opacity-55"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-[#062422]/90 via-[#0a2f2c]/60 to-[#0a2f2c]/30" />
       </div>
@@ -63,7 +61,7 @@ export default function PageBanner({
         />
       </svg>
 
-      <div className="relative z-10 ls-container py-20 sm:py-24 lg:py-[6.5rem]">
+      <div className="relative z-10 ls-container py-28 sm:py-32 lg:py-40">
         <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-bold tracking-tight text-white leading-tight">
           {title}
         </h1>

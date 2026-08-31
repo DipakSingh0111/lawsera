@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Trophy, ArrowRight, Award } from "lucide-react";
 import { getIcon, site, SectionProps, AwardsRecognitionData } from "@/data";
+import { Reveal, Stagger, StaggerItem } from "@/components/ui/Reveal";
 
 function AwardSeal({
   label,
@@ -50,7 +51,7 @@ export default function AwardsRecognitionContent(
       {/* Intro */}
       <section className="w-full ls-section">
         <div className="ls-container">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-center">
+          <Reveal direction="up" className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-center">
             <div className="lg:pr-8">
               <div className="flex items-center gap-3 mb-4">
                 <Trophy
@@ -92,7 +93,7 @@ export default function AwardsRecognitionContent(
                 priority
               />
             </div>
-          </div>
+          </Reveal>
         </div>
       </section>
 
@@ -100,11 +101,11 @@ export default function AwardsRecognitionContent(
       <section className="w-full pb-14 lg:pb-20">
         <div className="ls-container">
           <div className="bg-[#0a1f1c] rounded-2xl px-4 sm:px-6 py-8 sm:py-10">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
+            <Stagger className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
               {stats.map((stat: any, index: number) => {
                 const Icon = getIcon(stat.icon);
                 return (
-                  <div
+                  <StaggerItem
                     key={stat.id}
                     className={`flex flex-col items-center text-center px-4 py-4 sm:py-2 ${
                       index < stats.length - 1
@@ -123,10 +124,10 @@ export default function AwardsRecognitionContent(
                     <p className="mt-3 text-white/90 text-xs sm:text-[13px] font-light leading-snug max-w-[160px]">
                       {stat.label}
                     </p>
-                  </div>
+                  </StaggerItem>
                 );
               })}
-            </div>
+            </Stagger>
           </div>
         </div>
       </section>
@@ -150,9 +151,9 @@ export default function AwardsRecognitionContent(
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
+          <Stagger className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
             {recentAwards.items.map((award: any) => (
-              <article
+              <StaggerItem
                 key={award.id}
                 className="group bg-white rounded-xl border border-[#ebe6dc] shadow-[0_6px_20px_rgba(10,31,28,0.04)] px-4 py-6 flex flex-col items-center text-center hover:shadow-[0_10px_28px_rgba(197,160,89,0.14)] transition-shadow"
               >
@@ -183,9 +184,9 @@ export default function AwardsRecognitionContent(
                 <p className="mt-4 text-base font-semibold text-[#c5a059]">
                   {award.year}
                 </p>
-              </article>
+              </StaggerItem>
             ))}
-          </div>
+          </Stagger>
         </div>
       </section>
 
@@ -200,11 +201,11 @@ export default function AwardsRecognitionContent(
           </div>
 
           <div className="rounded-2xl border border-[#e8e2d6] bg-[#f7f4ef]/70 px-5 sm:px-8 lg:px-10 py-8 lg:py-10">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-8 lg:gap-y-10">
+            <Stagger className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-8 lg:gap-y-10">
               {memberships.items.map((item: any) => {
                 const Icon = getIcon(item.icon);
                 return (
-                  <div key={item.id} className="flex items-start gap-4">
+                  <StaggerItem key={item.id} className="flex items-start gap-4">
                     <span className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#0a1f1c] text-[#c5a059] flex items-center justify-center flex-shrink-0">
                       <Icon size={22} strokeWidth={1.35} />
                     </span>
@@ -216,10 +217,10 @@ export default function AwardsRecognitionContent(
                         {item.description}
                       </p>
                     </div>
-                  </div>
+                  </StaggerItem>
                 );
               })}
-            </div>
+            </Stagger>
           </div>
         </div>
       </section>

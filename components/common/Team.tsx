@@ -14,6 +14,7 @@ import {
 import { FaLinkedinIn } from "react-icons/fa";
 import { getIcon, site, SectionProps, TeamData } from "@/data";
 import SectionHeader from "@/components/ui/SectionHeader";
+import { Reveal } from "@/components/ui/Reveal";
 
 // Swiper React components & Modules
 import { Swiper, SwiperSlide } from "swiper/react";
@@ -98,7 +99,7 @@ export default function Team(
         </motion.div>
 
         {/* Swiper Container */}
-        <div className="relative mb-8">
+        <Reveal direction="up" delay={0.2} className="relative mb-8">
 
           <Swiper
             modules={[Autoplay, Pagination, Navigation]}
@@ -205,7 +206,7 @@ export default function Team(
               );
             })}
           </Swiper>
-        </div>
+        </Reveal>
 
         {/* Bottom CTA Button */}
         <motion.div

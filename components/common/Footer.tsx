@@ -40,15 +40,9 @@ export default function Footer() {
     <footer className="w-full text-white font-sans">
       {/* Main block */}
       <div className="relative overflow-hidden bg-[#072825]">
-        {/* Full-bleed left panel (matches screenshot) */}
-        <div
-          aria-hidden
-          className="absolute inset-y-0 left-0 hidden w-[34%] bg-[#0e3632] lg:block"
-        />
-
-        <div className="ls-container relative grid grid-cols-1 lg:grid-cols-12">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12">
           {/* LEFT — brand + hours */}
-          <div className="bg-[#0e3632] lg:bg-transparent lg:col-span-4 py-12 lg:py-16 lg:pr-10">
+          <div className="bg-[#0e3632] lg:col-span-4 py-8 px-4 sm:px-6 lg:px-8 lg:pr-12">
             <div className="relative mb-7 h-14 w-[180px]">
               {footer?.logo ? (
                 <Image
@@ -93,7 +87,7 @@ export default function Footer() {
           </div>
 
           {/* RIGHT — newsletter + columns + social */}
-          <div className="lg:col-span-8 py-12 lg:py-16 lg:pl-8 xl:pl-12">
+          <div className="lg:col-span-8 py-12 lg:py-16 px-4 sm:px-6 lg:pl-8 xl:pl-12 lg:pr-8">
             {/* Newsletter */}
             <div className="mb-12 flex flex-col justify-between gap-5 lg:mb-14 xl:flex-row xl:items-center">
               <h2 className="max-w-[400px] font-serif text-[26px] font-semibold leading-[1.3] sm:text-[28px] lg:text-[30px]">

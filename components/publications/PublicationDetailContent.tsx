@@ -128,8 +128,9 @@ export default function PublicationDetailContent({ publication, relatedPublicati
                 </div>
               </div>
 
-              <button className="w-full bg-[#0a2f2c] hover:bg-[#0d3b38] text-white font-bold text-xs tracking-widest uppercase py-4 rounded transition-colors flex items-center justify-center gap-2 mb-4">
-                <Download className="w-4 h-4" />{lawseraData.publications.labels?.downloadPDF}</button>
+              <a href="/dummy.pdf" download="publication.pdf" className="w-full bg-[#0a2f2c] hover:bg-[#0d3b38] text-white font-bold text-xs tracking-widest uppercase py-4 rounded transition-colors flex items-center justify-center gap-2 mb-4">
+                <Download className="w-4 h-4" />{lawseraData.publications.labels?.downloadPDF}
+              </a>
 
               <div className="flex items-start gap-2 text-gray-500">
                 <Lock className="w-3.5 h-3.5 shrink-0 mt-0.5" />

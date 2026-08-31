@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <!-- Scales of justice -->
+  <g stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M32 12v34"/>
+    <path d="M20 46h24"/>
+    <path d="M14 52h36"/>
+    <path d="M18 12h28"/>
+    <path d="M22 12l-8 16"/>
+    <path d="M42 12l8 16"/>
+    <path d="M14 28h16"/>
+    <path d="M34 28h16"/>
+    <path d="M14 28c0 5 3.6 9 8 9s8-4 8-9"/>
+    <path d="M34 28c0 5 3.6 9 8 9s8-4 8-9"/>
+    <circle cx="32" cy="12" r="2.2" fill="#ffffff" stroke="none"/>
+  </g>
+</svg>

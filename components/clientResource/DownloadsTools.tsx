@@ -16,9 +16,10 @@ export default function DownloadsTools(
       {clientResource.downloads.map((item: any) => {
         const IconComponent = getIcon(item.icon as any);
         return (
-          <Link
+          <a
             key={item.id}
-            href="#"
+            href="/dummy.pdf"
+            download={`${item.title.replace(/\s+/g, '-').toLowerCase()}.pdf`}
             className="bg-white border border-gray-100 rounded-lg p-5 flex items-center gap-4 group shadow-[0_2px_10px_rgba(0,0,0,0.02)] hover:shadow-md hover:border-[#cda872]/40 transition-all"
           >
             {/* Left Icon */}
@@ -37,7 +38,7 @@ export default function DownloadsTools(
             <div className="text-[#cda872] shrink-0 group-hover:-translate-y-0.5 transition-transform">
               <Download size={18} strokeWidth={2} />
             </div>
-          </Link>
+          </a>
         );
       })}
     </div>

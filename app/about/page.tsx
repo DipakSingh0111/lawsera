@@ -2,10 +2,9 @@ import PageBanner from "@/components/common/PageBanner";
 import AboutUs from "@/components/common/AboutUs";
 import AboutStats from "@/components/aboutSections/AboutStats";
 import WhyChooseUs from "@/components/aboutSections/WhyChooseUs";
-import OurApproach from "@/components/aboutSections/OurApproach";
 import OurValues from "@/components/aboutSections/OurValues";
 import CallToAction from "@/components/aboutSections/CallToAction";
-import { getPageBanner, pages } from "@/data";
+import { getPageBanner, site } from "@/data";
 
 export default function AboutPage() {
   const page = getPageBanner("about") as {
@@ -15,20 +14,22 @@ export default function AboutPage() {
   };
 
   const breadcrumbs = [
-    { label: "Home", href: "/" },
-    { label: "About Us" },
+    { label: site.pages.homeLabel || "Home", href: "/" },
+    { label: page.title || "About Us" },
   ];
 
   return (
-    <main>
-      <PageBanner title={page.title || "About Lawsera"} breadcrumbs={breadcrumbs} />
+    <main className="bg-white">
+      <PageBanner
+        title={page.title || "About Lawsera"}
+        breadcrumbs={breadcrumbs}
+      />
       <AboutUs
-        ctaHref={page.ctaHref || pages.about?.ctaHref || "/contact"}
-        ctaLabel={page.ctaLabel || pages.about?.ctaLabel || "LEARN MORE"}
+        ctaHref={page.ctaHref || "/contact"}
+        ctaLabel={page.ctaLabel || "LEARN MORE"}
       />
       <AboutStats />
       <WhyChooseUs />
-      <OurApproach />
       <OurValues />
       <CallToAction />
     </main>

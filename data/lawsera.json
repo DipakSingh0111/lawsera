@@ -642,14 +642,15 @@
               "titleLine2": "For Your",
               "titleHighlight": "Freedom",
               "description": "We are a dedicated legal team focused on protecting your rights with integrity, strategy, and clear communication. From investigation through resolution, we stand with you at every step.",
-              "mainImage": "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?q=80&w=900&auto=format&fit=crop",
-              "mainImageAlt": "Legal scales, gavel and law books",
-              "secondaryImage": "https://images.unsplash.com/photo-1505664194779-8beaceb93744?q=80&w=700&auto=format&fit=crop",
-              "secondaryImageAlt": "Law library desk with legal books",
+              "mainImage": "/images/about-lawyers.jpg",
+              "mainImageAlt": "Professional lawyers in the firm office",
+              "secondaryImage": "/images/about-scales.jpg",
+              "secondaryImageAlt": "Justice scales and gavel",
               "badge": {
                 "value": "4356+",
                 "label": "Satisfied Client"
               },
+              "videoSrc": "/images/law-video.mp4",
               "features": [
                 {
                   "icon": "fileContract",
@@ -667,14 +668,14 @@
                   "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit,"
                 },
                 {
-                  "icon": "/icons/book_read.svg",
+                  "icon": "graduationCap",
                   "title": "Professional Liability",
                   "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit,"
                 }
               ],
               "cta": {
                 "label": "LEARN MORE",
-                "href": "/about"
+                "href": "/contact"
               }
             }
           }
@@ -684,24 +685,24 @@
             "LawseraAboutStats1": {
               "items": [
                 {
-                  "icon": "users",
-                  "value": "20+",
-                  "label": "Years of Experience"
+                  "icon": "/icons/stat-scale.svg",
+                  "value": "879+",
+                  "label": "Successful Case"
                 },
                 {
-                  "icon": "scale",
-                  "value": "4356+",
+                  "icon": "/icons/stat-clients.svg",
+                  "value": "650+",
                   "label": "Satisfied Clients"
                 },
                 {
-                  "icon": "gavel",
-                  "value": "98%",
-                  "label": "Success Rate"
+                  "icon": "/icons/stat-attorney.svg",
+                  "value": "650+",
+                  "label": "Expert Attorneys"
                 },
                 {
-                  "icon": "handshake",
-                  "value": "50+",
-                  "label": "Practice Areas"
+                  "icon": "/icons/stat-award.svg",
+                  "value": "89+",
+                  "label": "Award Winning"
                 }
               ]
             }
@@ -714,7 +715,7 @@
               "title": "Your Case is Our",
               "titleHighlight": "Commitment",
               "description": "We combine deep legal expertise with a client-first approach, ensuring every case receives the focus, strategy, and advocacy it deserves from start to finish.",
-              "image": "https://images.unsplash.com/photo-1521791136064-7986c2920216?q=80&w=1200&auto=format&fit=crop",
+              "image": "/images/about-lawyers.jpg",
               "imageAlt": "Professionals shaking hands",
               "points": [
                 "Strategic legal solutions tailored to your needs",
@@ -1028,7 +1029,7 @@
                   "role": "Business Lawyer",
                   "description": "Experienced business lawyer specializing in corporate transactions, commercial contracts, and strategic legal counsel for growing companies.",
                   "icon": "briefcase",
-                  "image": "https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=900&auto=format&fit=crop",
+                  "image": "/images/team_01.avif",
                   "linkedin": "https://www.linkedin.com/",
                   "email": "mailto:michael.mitc@example.com",
                   "phone": "tel:+12085550112",
@@ -1098,7 +1099,7 @@
                   "role": "Senior Advocate",
                   "description": "Over 25 years of experience in criminal law and constitutional matters. Known for her strategic approach and courtroom expertise.",
                   "icon": "scale",
-                  "image": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=900&auto=format&fit=crop",
+                  "image": "/images/team_02.avif",
                   "linkedin": "https://www.linkedin.com/",
                   "email": "mailto:sumona@example.com",
                   "phone": "tel:+1234567890",
@@ -1168,7 +1169,7 @@
                   "role": "Managing Partner",
                   "description": "Specializes in corporate law, mergers & acquisitions, and legal advisory for businesses. Trusted by leading companies nationwide.",
                   "icon": "landmark",
-                  "image": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=900&auto=format&fit=crop",
+                  "image": "/images/team_01.avif",
                   "linkedin": "https://www.linkedin.com/",
                   "email": "mailto:sumon@example.com",
                   "phone": "tel:+1234567891",
@@ -1238,7 +1239,7 @@
                   "role": "Associate Advocate",
                   "description": "Expert in family law, divorce, and child custody cases. Passionate about helping families and protecting their rights.",
                   "icon": "gavel",
-                  "image": "https://images.unsplash.com/photo-1556157382-97eda2d62296?q=80&w=900&auto=format&fit=crop",
+                  "image": "/images/team_02.avif",
                   "linkedin": "https://www.linkedin.com/",
                   "email": "mailto:sarah@example.com",
                   "phone": "tel:+1234567892",
@@ -1308,7 +1309,7 @@
                   "role": "Litigation Counsel",
                   "description": "Seasoned litigator with a strong track record in commercial disputes, arbitration, and appellate advocacy.",
                   "icon": "scale",
-                  "image": "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=900&auto=format&fit=crop",
+                  "image": "/images/team_01.avif",
                   "linkedin": "https://www.linkedin.com/",
                   "email": "mailto:james@example.com",
                   "phone": "tel:+1234567893",
@@ -1378,7 +1379,7 @@
                   "role": "Corporate Counsel",
                   "description": "Advises startups and enterprises on compliance, contracts, and employment matters with a practical business focus.",
                   "icon": "briefcase",
-                  "image": "https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=900&auto=format&fit=crop",
+                  "image": "/images/team_02.avif",
                   "linkedin": "https://www.linkedin.com/",
                   "email": "mailto:emily@example.com",
                   "phone": "tel:+1234567894",
@@ -1467,25 +1468,25 @@
                   "id": 1,
                   "count": "879+",
                   "label": "Successful Case",
-                  "icon": "scale"
+                  "icon": "/icons/stat-scale.svg"
                 },
                 {
                   "id": 2,
                   "count": "650+",
                   "label": "Satisfied Clients",
-                  "icon": "users"
+                  "icon": "/icons/stat-clients.svg"
                 },
                 {
                   "id": 3,
                   "count": "650+",
                   "label": "Expert Attorneys",
-                  "icon": "briefcase"
+                  "icon": "/icons/stat-attorney.svg"
                 },
                 {
                   "id": 4,
                   "count": "89+",
                   "label": "Award Winning",
-                  "icon": "trophy"
+                  "icon": "/icons/stat-award.svg"
                 }
               ],
               "items": [
@@ -1493,7 +1494,7 @@
                   "id": 1,
                   "name": "Teresa Hamilton",
                   "role": "UI/UX DESIGNER",
-                  "image": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=300&auto=format&fit=crop",
+                  "image": "/images/Banner_04.jpg",
                   "rating": 5,
                   "quote": "I had been facing challenges with family law for months until I discovered abc. They not only resolved my issues effectively but also guided me on how to avoid similar problems in the future. Their team is highly skilled, patient, and always prioritizes customer satisfaction. I truly appreciate their support okay this is right for it and would highly recommend them to others."
                 },
@@ -1501,7 +1502,7 @@
                   "id": 2,
                   "name": "Monks Millar",
                   "role": "UI/UX DESIGNER",
-                  "image": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=300&auto=format&fit=crop",
+                  "image": "/images/Banner_05.jpg",
                   "rating": 5,
                   "quote": "I was struggling with family law for months before I found abc. They not only provided me with the solution I needed, but they also educated me on how to prevent the issue from happening again. Their team is incredibly knowledgeable and patient, and they always go the extra mile to ensure customer satisfaction. I am so grateful for their help and would recommend them to anyone."
                 },
@@ -1509,7 +1510,7 @@
                   "id": 3,
                   "name": "Robert Fox",
                   "role": "BUSINESS OWNER",
-                  "image": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=300&auto=format&fit=crop",
+                  "image": "/images/Banner_06.jpg",
                   "rating": 5,
                   "quote": "Exceptional corporate legal advice! Their proactive strategy and deep industry understanding helped protect our business assets seamlessly during a complex acquisition. Highly reliable and professional."
                 },
@@ -1517,7 +1518,7 @@
                   "id": 4,
                   "name": "Eleanor Pena",
                   "role": "FINANCIAL ANALYST",
-                  "image": "https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=300&auto=format&fit=crop",
+                  "image": "/images/law_img_01.jpg",
                   "rating": 5,
                   "quote": "The legal counsel provided was top notch. Clear communication, straightforward options, and a prompt resolution. I felt completely supported throughout the entire legal process."
                 },
@@ -1525,7 +1526,7 @@
                   "id": 5,
                   "name": "Teresa Hamilton",
                   "role": "UI/UX DESIGNER",
-                  "image": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=300&auto=format&fit=crop",
+                  "image": "/images/law_img_02.jpg",
                   "rating": 5,
                   "quote": "I had been facing challenges with family law for months until I discovered abc. They not only resolved my issues effectively but also guided me on how to avoid similar problems in the future. Their team is highly skilled, patient, and always prioritizes customer satisfaction. I truly appreciate their support okay this is right for it and would highly recommend them to others."
                 },
@@ -1533,7 +1534,7 @@
                   "id": 6,
                   "name": "Monks Millar",
                   "role": "UI/UX DESIGNER",
-                  "image": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=300&auto=format&fit=crop",
+                  "image": "/images/law_img_03.jpg",
                   "rating": 5,
                   "quote": "I was struggling with family law for months before I found abc. They not only provided me with the solution I needed, but they also educated me on how to prevent the issue from happening again. Their team is incredibly knowledgeable and patient, and they always go the extra mile to ensure customer satisfaction. I am so grateful for their help and would recommend them to anyone."
                 },
@@ -1541,7 +1542,7 @@
                   "id": 7,
                   "name": "Robert Fox",
                   "role": "BUSINESS OWNER",
-                  "image": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=300&auto=format&fit=crop",
+                  "image": "/images/law_img_04.jpg",
                   "rating": 5,
                   "quote": "Exceptional corporate legal advice! Their proactive strategy and deep industry understanding helped protect our business assets seamlessly during a complex acquisition. Highly reliable and professional."
                 },
@@ -1549,7 +1550,7 @@
                   "id": 8,
                   "name": "Eleanor Pena",
                   "role": "FINANCIAL ANALYST",
-                  "image": "https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=300&auto=format&fit=crop",
+                  "image": "/images/law_img_05.jpg",
                   "rating": 5,
                   "quote": "The legal counsel provided was top notch. Clear communication, straightforward options, and a prompt resolution. I felt completely supported throughout the entire legal process."
                 }
@@ -1601,7 +1602,7 @@
                 "paragraphs": [
                   "At our firm, excellence isn't just a goal—it's a standard. Our awards and recognitions reflect our unwavering dedication to delivering exceptional legal services and achieving outstanding results for our clients."
                 ],
-                "image": "https://f.hubspotusercontent20.net/hubfs/2635471/OLC-Awards-Thumbnail-1200x800.jpg",
+                "image": "/images/law_img_06.jpg",
                 "imageAlt": "Legal awards trophy and law books"
               },
               "stats": [
@@ -1742,7 +1743,7 @@
                   "readTime": "6 Min Read",
                   "title": "Important Things to Know Before Filing for Divorce",
                   "description": "Filing for divorce is a significant decision that comes with legal, emotional, and financial considerations. Here's what you should know...",
-                  "image": "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?q=80&w=800&auto=format&fit=crop",
+                  "image": "/images/law_img_12.jpg",
                   "slug": "important-things-to-know-before-filing-divorce"
                 },
                 {
@@ -1752,7 +1753,7 @@
                   "readTime": "5 Min Read",
                   "title": "How to Start a Business in India: Legal Essentials",
                   "description": "Starting a business in India requires careful planning and compliance with legal requirements. Here are the key steps...",
-                  "image": "https://images.unsplash.com/photo-1589578527966-fdac0f44566c?q=80&w=800&auto=format&fit=crop",
+                  "image": "/images/law_img_13.jpg",
                   "slug": "how-to-start-a-business-in-india-legal-essentials"
                 },
                 {
@@ -1762,7 +1763,7 @@
                   "readTime": "4 Min Read",
                   "title": "Essential Clauses Every Contract Must Have",
                   "description": "A well-drafted contract protects your rights and prevents future disputes. Here are the essential clauses you should include...",
-                  "image": "https://images.unsplash.com/photo-1450133064473-71024230f91b?q=80&w=800&auto=format&fit=crop",
+                  "image": "/images/law_img_14.jpg",
                   "slug": "essential-clauses-every-contract-must-have"
                 },
                 {
@@ -1772,7 +1773,7 @@
                   "readTime": "7 Min Read",
                   "title": "Navigating Real Estate Disputes: A Comprehensive Guide",
                   "description": "Real estate transactions can often lead to disputes. Learn how to protect your property rights and resolve issues effectively.",
-                  "image": "https://images.unsplash.com/photo-1560518883-ce09059eeffa?q=80&w=800&auto=format&fit=crop",
+                  "image": "/images/law_img_15.jpg",
                   "slug": "navigating-real-estate-disputes"
                 },
                 {
@@ -1782,7 +1783,7 @@
                   "readTime": "5 Min Read",
                   "title": "Understanding Intellectual Property Rights for Startups",
                   "description": "Protecting your brand and ideas is crucial for any new business. Here is a quick overview of trademarks, patents, and copyrights.",
-                  "image": "https://images.unsplash.com/photo-1507679799987-c73779587ccf?q=80&w=800&auto=format&fit=crop",
+                  "image": "/images/law_img_16.jpg",
                   "slug": "understanding-intellectual-property-rights"
                 },
                 {
@@ -1792,7 +1793,7 @@
                   "readTime": "6 Min Read",
                   "title": "A Guide to Employment Law: Rights of Employees",
                   "description": "Understanding your rights in the workplace is essential. Discover key aspects of employment law that every employee should know.",
-                  "image": "https://images.unsplash.com/photo-1521791136064-7986c2920216?q=80&w=800&auto=format&fit=crop",
+                  "image": "/images/law_img_17.jpg",
                   "slug": "guide-to-employment-law"
                 },
                 {
@@ -1802,7 +1803,7 @@
                   "readTime": "8 Min Read",
                   "title": "Criminal Defense Strategies Explained",
                   "description": "When facing criminal charges, a strong defense strategy is critical. Explore common tactics used by defense attorneys.",
-                  "image": "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?q=80&w=800&auto=format&fit=crop",
+                  "image": "/images/law_img_18.jpg",
                   "slug": "criminal-defense-strategies-explained"
                 }
               ]
@@ -1833,7 +1834,7 @@
                 "description": "Speak with our attorneys for guidance tailored to your situation.",
                 "buttonLabel": "Get in Touch",
                 "buttonHref": "/contact",
-                "image": "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?q=80&w=1600&auto=format&fit=crop"
+                "image": "/images/law_img_19.jpg"
               },
               "labels": {
                 "viewAllPosts": "View all posts"
@@ -1860,7 +1861,7 @@
                   "title": "Overview of M&A laws in India",
                   "date": "Aug 07, 2026",
                   "description": "An overview of M&A framework in India, key legal developments and practical insights for businesses.",
-                  "image": "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?q=80&w=800&auto=format&fit=crop",
+                  "image": "/images/law_img_20.jpg",
                   "slug": "overview-of-ma-laws-in-india"
                 },
                 {
@@ -1869,7 +1870,7 @@
                   "title": "Data Confidentiality as a Corporate Governance Imperative Protecting the Company's Invisible Assets",
                   "date": "Aug 07, 2026",
                   "description": "Why data confidentiality is now central to corporate governance and how companies can protect invisible assets.",
-                  "image": "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?q=80&w=800&auto=format&fit=crop",
+                  "image": "/images/law_img_21.jpg",
                   "slug": "data-confidentiality-corporate-governance"
                 },
                 {
@@ -1878,7 +1879,7 @@
                   "title": "Recent Developments in Child Custody Laws",
                   "date": "Aug 07, 2026",
                   "description": "The recent amendments to child custody laws aim to prioritize the best interests of the child.",
-                  "image": "https://images.unsplash.com/photo-1505664194779-8beaceb93744?q=80&w=800&auto=format&fit=crop",
+                  "image": "/images/law_img_22.jpg",
                   "slug": "recent-developments-in-child-custody-laws"
                 },
                 {
@@ -1887,7 +1888,7 @@
                   "title": "Understanding Intellectual Property Rights for Startups",
                   "date": "Aug 07, 2026",
                   "description": "A practical guide for startups on protecting trademarks, patents, copyrights, and trade secrets.",
-                  "image": "https://images.unsplash.com/photo-1521791136064-7986c2920216?q=80&w=800&auto=format&fit=crop",
+                  "image": "/images/law_img_23.jpg",
                   "slug": "understanding-ip-rights-for-startups"
                 },
                 {
@@ -1896,7 +1897,7 @@
                   "title": "Navigating International Trade Compliance",
                   "date": "Aug 07, 2026",
                   "description": "Key compliance considerations for businesses engaged in cross-border trade and global supply chains.",
-                  "image": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=800&auto=format&fit=crop",
+                  "image": "/images/law_img_24.jpg",
                   "slug": "navigating-international-trade-compliance"
                 },
                 {
@@ -1905,7 +1906,7 @@
                   "title": "Environmental Regulations and Corporate Responsibility",
                   "date": "Aug 07, 2026",
                   "description": "How evolving environmental regulations shape corporate responsibility and risk management strategies.",
-                  "image": "https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=800&auto=format&fit=crop",
+                  "image": "/images/law_img_25.jpg",
                   "slug": "environmental-regulations-corporate-responsibility"
                 }
               ]
@@ -2525,7 +2526,7 @@
                   "category": "CORPORATE / M&A",
                   "title": "Advised on Cross-Border Acquisition for a Global Tech Company",
                   "description": "We advised a leading global technology company on its cross-border acquisition of a strategic business unit in Europe, handling due diligence, contract negotiations, regulatory approvals, and closing.",
-                  "image": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=800&auto=format&fit=crop",
+                  "image": "/images/law_img_26.jpg",
                   "slug": "cross-border-acquisition-global-tech"
                 },
                 {
@@ -2533,7 +2534,7 @@
                   "category": "LITIGATION",
                   "title": "Successfully Represented Client in High-Stakes Commercial Dispute",
                   "description": "Our litigation team represented the client in a complex commercial dispute involving breach of contract and damages. We secured a favorable judgment, protecting the client's business interests.",
-                  "image": "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?q=80&w=800&auto=format&fit=crop",
+                  "image": "/images/logo.png",
                   "slug": "high-stakes-commercial-dispute"
                 },
                 {
@@ -2541,7 +2542,7 @@
                   "category": "REAL ESTATE",
                   "title": "Assisted in Structuring and Closing a Commercial Real Estate Deal",
                   "description": "We assisted our client in structuring, negotiating, and closing a complex commercial real estate transaction, ensuring compliance with all legal requirements and minimizing risks.",
-                  "image": "https://images.unsplash.com/photo-1560518883-ce09059eeffa?q=80&w=800&auto=format&fit=crop",
+                  "image": "/images/team_01.avif",
                   "slug": "commercial-real-estate-deal"
                 },
                 {
@@ -2549,7 +2550,7 @@
                   "category": "EMPLOYMENT LAW",
                   "title": "Provided Legal Counsel on Workplace Policy and Compliance",
                   "description": "We provided comprehensive legal counsel to update workplace policies, ensure compliance with labor laws, and mitigate potential employment liabilities.",
-                  "image": "https://images.unsplash.com/photo-1589578527966-fdac0f44566c?q=80&w=800&auto=format&fit=crop",
+                  "image": "/images/team_02.avif",
                   "slug": "workplace-policy-and-compliance"
                 },
                 {
@@ -2557,7 +2558,7 @@
                   "category": "CORPORATE / M&A",
                   "title": "Guided a Startup Through Series B Funding and IP Protection",
                   "description": "Our team assisted a rapidly growing tech startup in securing their Series B funding round while establishing robust intellectual property protections globally.",
-                  "image": "https://images.unsplash.com/photo-1589578527966-fdac0f44566c?q=80&w=800&auto=format&fit=crop",
+                  "image": "/images/about-lawyers.jpg",
                   "slug": "startup-series-b-funding"
                 },
                 {
@@ -2565,7 +2566,7 @@
                   "category": "LITIGATION",
                   "title": "Defended Multinational Corporation in Antitrust Class Action",
                   "description": "We successfully defended a multinational corporation against a class-action antitrust lawsuit, resulting in a dismissal of all claims before trial.",
-                  "image": "https://images.unsplash.com/photo-1521791136064-7986c2920216?q=80&w=800&auto=format&fit=crop",
+                  "image": "/images/about-scales.jpg",
                   "slug": "antitrust-class-action-defense"
                 },
                 {
@@ -2573,7 +2574,7 @@
                   "category": "REAL ESTATE",
                   "title": "Navigated Zoning Laws for Major Urban Development Project",
                   "description": "We helped a real estate developer successfully navigate complex zoning and environmental regulations to secure approval for a multi-use urban project.",
-                  "image": "https://images.unsplash.com/photo-1479839672679-a46483c0e7c8?q=80&w=800&auto=format&fit=crop",
+                  "image": "/images/about_01.jpg",
                   "slug": "urban-development-zoning"
                 },
                 {
@@ -2581,7 +2582,7 @@
                   "category": "EMPLOYMENT LAW",
                   "title": "Resolved Executive Compensation Dispute Through Mediation",
                   "description": "Our attorneys facilitated a confidential mediation process to resolve a complex executive compensation and severance dispute, avoiding public litigation.",
-                  "image": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=800&auto=format&fit=crop",
+                  "image": "/images/banner.jpg",
                   "slug": "executive-compensation-mediation"
                 }
               ]
@@ -2659,7 +2660,7 @@
                   "location": "Delhi",
                   "title": "Legal Awareness Seminar on Family Law",
                   "description": "Join our expert lawyers in this seminar to understand your rights and legal remedies under family law.",
-                  "image": "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?q=80&w=800&auto=format&fit=crop",
+                  "image": "/images/Banner_01.jpg",
                   "slug": "legal-awareness-seminar",
                   "details": {
                     "dayStr": "Wednesday",
@@ -2746,7 +2747,7 @@
                   "location": "Online (Zoom)",
                   "title": "Webinar on Business Law & Compliance",
                   "description": "An interactive webinar for businesses to stay updated on legal compliance and regulatory changes.",
-                  "image": "https://images.unsplash.com/photo-1505373877841-8d25f7d46678?q=80&w=800&auto=format&fit=crop",
+                  "image": "/images/Banner_02.jpg",
                   "slug": "business-law-webinar"
                 },
                 {
@@ -2759,7 +2760,7 @@
                   "location": "Hyderabad",
                   "title": "Workshop on Contract Drafting Skills",
                   "description": "Hands-on workshop for law students and professionals to improve contract drafting and negotiation skills.",
-                  "image": "https://images.unsplash.com/photo-1505373877841-8d25f7d46678?q=80&w=800&auto=format&fit=crop",
+                  "image": "/images/Banner_03.jpg",
                   "slug": "contract-drafting-workshop"
                 },
                 {
@@ -2772,7 +2773,7 @@
                   "location": "Mumbai",
                   "title": "Annual Legal Conference 2025",
                   "description": "Bringing together legal experts, policymakers, and professionals to discuss emerging legal trends.",
-                  "image": "https://images.unsplash.com/photo-1505373877841-8d25f7d46678?q=80&w=800&auto=format&fit=crop",
+                  "image": "/images/Banner_04.jpg",
                   "slug": "annual-legal-conference-2025"
                 }
               ],
@@ -2885,7 +2886,7 @@
                 "description": "We're always looking for talented and motivated individuals. Send us your resume and we'll keep you in mind for future opportunities.",
                 "buttonLabel": "SEND YOUR RESUME",
                 "buttonHref": "/contact",
-                "image": "https://images.unsplash.com/photo-1589829085413-56de8ae18c73?q=80&w=600&auto=format&fit=crop"
+                "image": "/images/Banner_05.jpg"
               },
               "features": [
                 {
@@ -3030,7 +3031,7 @@
                   "address": "123 Justice Way, Suite 500\nNew York, NY 10001, USA",
                   "phone": "(212) 555-7890",
                   "email": "ny@lawsera.com",
-                  "image": "https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?q=80&w=800&auto=format&fit=crop"
+                  "image": "/images/Banner_06.jpg"
                 },
                 {
                   "id": 2,
@@ -3039,7 +3040,7 @@
                   "address": "200 N. LaSalle St., Suite 1500\nChicago, IL 60601, USA",
                   "phone": "(312) 875-4100",
                   "email": "chicago@lawsera.com",
-                  "image": "https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?q=80&w=800&auto=format&fit=crop"
+                  "image": "/images/law_img_01.jpg"
                 },
                 {
                   "id": 3,
@@ -3048,7 +3049,7 @@
                   "address": "555 S. Flower St., Suite 2700\nLos Angeles, CA 90071, USA",
                   "phone": "(213) 785-6200",
                   "email": "la@lawsera.com",
-                  "image": "https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?q=80&w=800&auto=format&fit=crop"
+                  "image": "/images/law_img_02.jpg"
                 },
                 {
                   "id": 4,
@@ -3057,7 +3058,7 @@
                   "address": "1625 Broadway, Suite 1600\nDenver, CO 80202, USA",
                   "phone": "(303) 555-0145",
                   "email": "denver@lawsera.com",
-                  "image": "https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?q=80&w=800&auto=format&fit=crop"
+                  "image": "/images/law_img_03.jpg"
                 }
               ]
             }
@@ -3070,7 +3071,7 @@
               "titleLine1": "Helpful Resources",
               "titleLine2": "for Our Clients",
               "description": "We believe informed clients make confident decisions. Explore our guides, checklists, and tools designed to help you understand your legal rights and navigate the process with ease.",
-              "image": "https://images.unsplash.com/photo-1589829085413-56de8ae18c73?q=80&w=1000&auto=format&fit=crop",
+              "image": "/images/law_img_04.jpg",
               "topics": [
                 {
                   "id": 1,
@@ -3131,7 +3132,7 @@
                     "subCategory": "Legal Guides & Forms",
                     "pdfSize": "840 KB"
                   },
-                  "image": "https://images.unsplash.com/photo-1589829085413-56de8ae18c73?q=80&w=1000&auto=format&fit=crop",
+                  "image": "/images/law_img_05.jpg",
                   "date": "Aug 15, 2026",
                   "category": "CLIENT RESOURCE"
                 },
@@ -3152,7 +3153,7 @@
                     "subCategory": "Legal Guides & Forms",
                     "pdfSize": "840 KB"
                   },
-                  "image": "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?q=80&w=1000&auto=format&fit=crop",
+                  "image": "/images/law_img_06.jpg",
                   "date": "Aug 14, 2026",
                   "category": "CLIENT RESOURCE"
                 },
@@ -3173,7 +3174,7 @@
                     "subCategory": "Legal Guides & Forms",
                     "pdfSize": "840 KB"
                   },
-                  "image": "https://images.unsplash.com/photo-1521791136064-7986c2920216?q=80&w=1000&auto=format&fit=crop",
+                  "image": "/images/law_img_07.jpg",
                   "date": "Aug 13, 2026",
                   "category": "CLIENT RESOURCE"
                 },
@@ -3194,7 +3195,7 @@
                     "subCategory": "Legal Guides & Forms",
                     "pdfSize": "840 KB"
                   },
-                  "image": "https://images.unsplash.com/photo-1507679799987-c73779587ccf?q=80&w=1000&auto=format&fit=crop",
+                  "image": "/images/law_img_08.jpg",
                   "date": "Aug 12, 2026",
                   "category": "CLIENT RESOURCE"
                 },
@@ -3215,7 +3216,7 @@
                     "subCategory": "Legal Guides & Forms",
                     "pdfSize": "840 KB"
                   },
-                  "image": "https://images.unsplash.com/photo-1505664159858-380721340156?q=80&w=1000&auto=format&fit=crop",
+                  "image": "/images/law_img_09.jpg",
                   "date": "Aug 11, 2026",
                   "category": "CLIENT RESOURCE"
                 },
@@ -3236,7 +3237,7 @@
                     "subCategory": "Legal Guides & Forms",
                     "pdfSize": "840 KB"
                   },
-                  "image": "https://images.unsplash.com/photo-1436450412740-6b988f486c6b?q=80&w=1000&auto=format&fit=crop",
+                  "image": "/images/law_img_10.jpg",
                   "date": "Aug 10, 2026",
                   "category": "CLIENT RESOURCE"
                 }
@@ -3627,7 +3628,7 @@
                   "title": "Corporate & Commercial",
                   "description": "End-to-end legal support for businesses at every stage of growth.",
                   "icon": "faBuilding",
-                  "image": "https://hls-global.in/wp-content/uploads/sites/7/2023/05/legal-newsletter-768x512.jpg",
+                  "image": "/images/law_img_11.jpg",
                   "link": "/industries/corporate-commercial",
                   "slug": "corporate-commercial"
                 },
@@ -3636,7 +3637,7 @@
                   "title": "Banking & Financial Services",
                   "description": "Regulatory compliance, risk management, and transactional advisory.",
                   "icon": "faLandmark",
-                  "image": "https://hls-global.in/wp-content/uploads/sites/7/2023/05/legal-newsletter-768x512.jpg",
+                  "image": "/images/law_img_12.jpg",
                   "link": "/industries/banking-financial-services",
                   "slug": "banking-financial-services"
                 },
@@ -3645,7 +3646,7 @@
                   "title": "E-Commerce & Retail",
                   "description": "Legal solutions for digital businesses and retail enterprises.",
                   "icon": "faShoppingCart",
-                  "image": "https://hls-global.in/wp-content/uploads/sites/7/2023/05/legal-newsletter-768x512.jpg",
+                  "image": "/images/law_img_13.jpg",
                   "link": "/industries/e-commerce-retail",
                   "slug": "e-commerce-retail"
                 },
@@ -3654,7 +3655,7 @@
                   "title": "Real Estate & Construction",
                   "description": "Advisory across property transactions, development, and disputes.",
                   "icon": "faHardHat",
-                  "image": "https://hls-global.in/wp-content/uploads/sites/7/2023/05/legal-newsletter-768x512.jpg",
+                  "image": "/images/law_img_14.jpg",
                   "link": "/industries/real-estate-construction",
                   "slug": "real-estate-construction"
                 },
@@ -3663,7 +3664,7 @@
                   "title": "Healthcare & Life Sciences",
                   "description": "Legal guidance for healthcare providers, pharma, and biotech companies.",
                   "icon": "faHeartbeat",
-                  "image": "https://hls-global.in/wp-content/uploads/sites/7/2023/05/legal-newsletter-768x512.jpg",
+                  "image": "/images/law_img_15.jpg",
                   "link": "/industries/healthcare-life-sciences",
                   "slug": "healthcare-life-sciences"
                 },
@@ -3672,7 +3673,7 @@
                   "title": "Technology, Media & Telecommunications",
                   "description": "IP protection, data privacy, contracts, and tech advisory.",
                   "icon": "faLaptopCode",
-                  "image": "https://hls-global.in/wp-content/uploads/sites/7/2023/05/legal-newsletter-768x512.jpg",
+                  "image": "/images/law_img_16.jpg",
                   "link": "/industries/technology-media-telecommunications",
                   "slug": "technology-media-telecommunications"
                 },
@@ -3681,7 +3682,7 @@
                   "title": "Education",
                   "description": "Advisory for educational institutions, EdTech, and training organizations.",
                   "icon": "faGraduationCap",
-                  "image": "https://hls-global.in/wp-content/uploads/sites/7/2023/05/legal-newsletter-768x512.jpg",
+                  "image": "/images/law_img_17.jpg",
                   "link": "/industries/education",
                   "slug": "education"
                 },
@@ -3690,7 +3691,7 @@
                   "title": "Startups & Entrepreneurs",
                   "description": "From incorporation to funding – legal support at every step.",
                   "icon": "faRocket",
-                  "image": "https://hls-global.in/wp-content/uploads/sites/7/2023/05/legal-newsletter-768x512.jpg",
+                  "image": "/images/law_img_18.jpg",
                   "link": "/industries/startups-entrepreneurs",
                   "slug": "startups-entrepreneurs"
                 },
@@ -3699,7 +3700,7 @@
                   "title": "Manufacturing",
                   "description": "Supporting manufacturers with contracts, compliance, supply chain, and operational legal needs.",
                   "icon": "faIndustry",
-                  "image": "https://hls-global.in/wp-content/uploads/sites/7/2023/05/legal-newsletter-768x512.jpg",
+                  "image": "/images/law_img_19.jpg",
                   "link": "/industries/manufacturing",
                   "slug": "manufacturing"
                 },
@@ -3708,7 +3709,7 @@
                   "title": "Government & Public Sector",
                   "description": "Legal advisory on policy, contracts, regulations, and public procurement.",
                   "icon": "faUniversity",
-                  "image": "https://hls-global.in/wp-content/uploads/sites/7/2023/05/legal-newsletter-768x512.jpg",
+                  "image": "/images/law_img_20.jpg",
                   "link": "/industries/government-public-sector",
                   "slug": "government-public-sector"
                 },
@@ -3717,7 +3718,7 @@
                   "title": "Litigation & Dispute Resolution",
                   "description": "Strategic representation in arbitration, litigation, and alternative dispute resolution.",
                   "icon": "faGavel",
-                  "image": "https://hls-global.in/wp-content/uploads/sites/7/2023/05/legal-newsletter-768x512.jpg",
+                  "image": "/images/law_img_21.jpg",
                   "link": "/industries/litigation-dispute-resolution",
                   "slug": "litigation-dispute-resolution"
                 },
@@ -3726,7 +3727,7 @@
                   "title": "International Business & Cross-Border",
                   "description": "Cross-border transactions, international compliance, and global legal advisory.",
                   "icon": "faGlobe",
-                  "image": "https://hls-global.in/wp-content/uploads/sites/7/2023/05/legal-newsletter-768x512.jpg",
+                  "image": "/images/law_img_22.jpg",
                   "link": "/industries/international-business-cross-border",
                   "slug": "international-business-cross-border"
                 }
@@ -3933,7 +3934,7 @@
               "buttonLabel": "GET IN TOUCH",
               "buttonHref": "/contact",
               "phoneLabel": "Call Us Now",
-              "image": "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?q=80&w=1200&auto=format&fit=crop",
+              "image": "/images/law_img_23.jpg",
               "imageAlt": "Legal gavel and Lady Justice statue"
             }
           }
@@ -4165,7 +4166,7 @@
                   "id": 1,
                   "title": "New Corporate Compliance Rules Coming into Effect in 2024",
                   "date": "25 Sep, 2024",
-                  "image": "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?q=80&w=800&auto=format&fit=crop",
+                  "image": "/images/law_img_24.jpg",
                   "logoText": "NEWS 24",
                   "logoSub": "Think First",
                   "badgeBg": "bg-[#0b2265]",
@@ -4196,7 +4197,7 @@
                   "id": 2,
                   "title": "Supreme Court Delivers Landmark Judgment on Employment Rights",
                   "date": "25 Sep, 2024",
-                  "image": "https://images.unsplash.com/photo-1541872703-74c5e44368f9?q=80&w=800&auto=format&fit=crop",
+                  "image": "/images/law_img_25.jpg",
                   "logoText": "आज तक",
                   "badgeBg": "bg-[#e20613]",
                   "slug": "supreme-court-employment-rights",
@@ -4226,7 +4227,7 @@
                   "id": 3,
                   "title": "Our Firm Successfully Represents Client in High-Profile Case",
                   "date": "25 Sep, 2024",
-                  "image": "https://images.unsplash.com/photo-1521791136064-7986c2920216?q=80&w=800&auto=format&fit=crop",
+                  "image": "/images/law_img_26.jpg",
                   "logoText": "दैनिक जागरण",
                   "badgeBg": "bg-white",
                   "isJagran": true,
@@ -4257,7 +4258,7 @@
                   "id": 4,
                   "title": "What the Latest Tax Amendments Mean for Individuals and Businesses",
                   "date": "25 Sep, 2024",
-                  "image": "https://images.unsplash.com/photo-1450133064473-71024230f91b?q=80&w=800&auto=format&fit=crop",
+                  "image": "/images/logo.png",
                   "logoText": "LALLANTOP",
                   "badgeBg": "bg-[#e20613]",
                   "slug": "tax-amendments-individuals-businesses",
@@ -4287,7 +4288,7 @@
                   "id": 5,
                   "title": "Upcoming Webinar: Navigating Legal Challenges in 2024",
                   "date": "25 Sep, 2024",
-                  "image": "https://images.unsplash.com/photo-1475721027785-f74eccf877e2?q=80&w=800&auto=format&fit=crop",
+                  "image": "/images/team_01.avif",
                   "logoText": "NEWS INDIA",
                   "badgeBg": "bg-[#002b66]",
                   "slug": "webinar-legal-challenges-2024",
@@ -4317,7 +4318,7 @@
                   "id": 6,
                   "title": "Changes in Arbitration Laws: What You Need to Know",
                   "date": "25 Sep, 2024",
-                  "image": "https://images.unsplash.com/photo-1589578527966-fdac0f44566c?q=80&w=800&auto=format&fit=crop",
+                  "image": "/images/team_02.avif",
                   "logoText": "INDIA TV",
                   "badgeBg": "bg-[#ee4326]",
                   "slug": "arbitration-law-changes",
@@ -4347,7 +4348,7 @@
                   "id": 7,
                   "title": "New Corporate Compliance Rules Coming into Effect in 2024",
                   "date": "20 Sep, 2024",
-                  "image": "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?q=80&w=800&auto=format&fit=crop",
+                  "image": "/images/about-lawyers.jpg",
                   "logoText": "NEWS 24",
                   "logoSub": "Think First",
                   "badgeBg": "bg-[#0b2265]",
@@ -4378,7 +4379,7 @@
                   "id": 8,
                   "title": "Supreme Court Delivers Landmark Judgment on Employment Rights",
                   "date": "18 Sep, 2024",
-                  "image": "https://images.unsplash.com/photo-1541872703-74c5e44368f9?q=80&w=800&auto=format&fit=crop",
+                  "image": "/images/about-scales.jpg",
                   "logoText": "आज तक",
                   "badgeBg": "bg-[#e20613]",
                   "slug": "employment-rights-judgment-analysis",
@@ -4408,7 +4409,7 @@
                   "id": 9,
                   "title": "Our Firm Successfully Represents Client in High-Profile Case",
                   "date": "15 Sep, 2024",
-                  "image": "https://images.unsplash.com/photo-1521791136064-7986c2920216?q=80&w=800&auto=format&fit=crop",
+                  "image": "/images/about_01.jpg",
                   "logoText": "दैनिक जागरण",
                   "badgeBg": "bg-white",
                   "isJagran": true,
@@ -4439,7 +4440,7 @@
                   "id": 10,
                   "title": "What the Latest Tax Amendments Mean for Individuals and Businesses",
                   "date": "12 Sep, 2024",
-                  "image": "https://images.unsplash.com/photo-1450133064473-71024230f91b?q=80&w=800&auto=format&fit=crop",
+                  "image": "/images/banner.jpg",
                   "logoText": "LALLANTOP",
                   "badgeBg": "bg-[#e20613]",
                   "slug": "tax-amendments-practical-guide",
@@ -4469,7 +4470,7 @@
                   "id": 11,
                   "title": "Upcoming Webinar: Navigating Legal Challenges in 2024",
                   "date": "08 Sep, 2024",
-                  "image": "https://images.unsplash.com/photo-1475721027785-f74eccf877e2?q=80&w=800&auto=format&fit=crop",
+                  "image": "/images/Banner_01.jpg",
                   "logoText": "NEWS INDIA",
                   "badgeBg": "bg-[#002b66]",
                   "slug": "legal-challenges-webinar-recap",
@@ -4499,7 +4500,7 @@
                   "id": 12,
                   "title": "Changes in Arbitration Laws: What You Need to Know",
                   "date": "01 Sep, 2024",
-                  "image": "https://images.unsplash.com/photo-1589578527966-fdac0f44566c?q=80&w=800&auto=format&fit=crop",
+                  "image": "/images/Banner_02.jpg",
                   "logoText": "INDIA TV",
                   "badgeBg": "bg-[#ee4326]",
                   "slug": "arbitration-laws-key-takeaways",

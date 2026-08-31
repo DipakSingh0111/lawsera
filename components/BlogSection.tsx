@@ -13,6 +13,7 @@ import {
   ChevronRight,
 } from "lucide-react";
 import { site, SectionProps, BlogData } from "@/data";
+import { section } from "framer-motion/client";
 
 export default function BlogSection({
   data: data,

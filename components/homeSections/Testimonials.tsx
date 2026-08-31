@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { FaQuoteLeft } from "react-icons/fa";
 import { getIcon, site, SectionProps, TestimonialsData } from "@/data";
+import { Reveal } from "@/components/ui/Reveal";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation } from "swiper/modules";
 import "swiper/css";
@@ -93,7 +94,9 @@ export default function Testimonials({
           <div className="ls-container relative z-20 -mt-24">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
               {testimonials.stats.map((stat: any, index: number) => {
-                const IconComp = getIcon(stat.icon);
+                const isCustomIcon =
+                  typeof stat.icon === "string" && stat.icon.startsWith("/");
+                const IconComp = !isCustomIcon ? getIcon(stat.icon) : null;
                 return (
                   <motion.div
                     key={stat.id}
@@ -103,19 +106,28 @@ export default function Testimonials({
                     transition={{ duration: 0.5, delay: index * 0.1 }}
                     className="relative bg-white rounded-2xl p-8 pt-12 shadow-[0_15px_30px_rgba(0,0,0,0.06)] border border-gray-100 flex flex-col items-center text-center group hover:shadow-[0_20px_40px_rgba(205,168,114,0.15)] transition-all duration-300"
                   >
-                    {/* Top Circular Gold Badge Overlay */}
-                    <div className="absolute -top-7 left-1/2 -translate-x-1/2 w-14 h-14 rounded-full bg-[#cda872] text-white flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300">
-                      <IconComp size={24} strokeWidth={1.5} />
+                    <div className="absolute -top-7 left-1/2 -translate-x-1/2 w-14 h-14 rounded-full bg-[#c9b89a] text-white flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300">
+                      {isCustomIcon ? (
+                        <Image
+                          src={stat.icon}
+                          alt=""
+                          width={28}
+                          height={28}
+                          className="w-7 h-7 object-contain"
+                        />
+                      ) : (
+                        IconComp && <IconComp size={24} strokeWidth={1.5} />
+                      )}
                     </div>
 
-                    {/* Big Counter Value */}
-                    <h3 className="text-4xl font-serif font-bold text-[#111111] mb-3 mt-1">
+                    <h3 className="text-4xl font-bold text-[#111111] mb-3 mt-1">
                       {stat.count}
                     </h3>
 
-                    {/* Label Box */}
-                    <div className="px-4 py-1.5 rounded-md bg-[#faf8f5] text-xs font-semibold text-gray-600 tracking-wide">
-                      {stat.label}
+                    <div className="px-4 py-1.5 rounded-md bg-[#faf8f5]">
+                      <p className="font-serif text-sm text-[#1a1a1a] font-medium">
+                        {stat.label}
+                      </p>
                     </div>
                   </motion.div>
                 );
@@ -141,7 +153,7 @@ export default function Testimonials({
         </div>
 
         {/* Section Header — tagline, heading, divider only */}
-        <div className="text-center max-w-3xl mx-auto mb-6 space-y-4">
+        <Reveal direction="up" className="text-center max-w-3xl mx-auto mb-6 space-y-4">
           {/* Tagline: lines + scale icon + text */}
           <div className="flex items-center justify-center gap-3">
             <span className="w-10 h-[1px] bg-[#cda872]"></span>
@@ -156,10 +168,10 @@ export default function Testimonials({
           <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-serif font-bold text-[#111111]">
             {testimonials.title}
           </h2>
-        </div>
+        </Reveal>
 
         {/* Description + Arrows */}
-        <div className="flex flex-col sm:flex-row items-center gap-4 mb-12 lg:mb-14 w-full">
+        <Reveal direction="up" delay={0.1} className="flex flex-col sm:flex-row items-center gap-4 mb-12 lg:mb-14 w-full">
           <div className="hidden sm:block flex-1" />
           <p className="text-gray-500 text-base sm:text-base font-light text-center max-w-xl">
             {testimonials.description}
@@ -182,10 +194,10 @@ export default function Testimonials({
               <ChevronRight size={18} />
             </button>
           </div>
-        </div>
+        </Reveal>
 
         {/* Carousel wrapper */}
-        <div className="relative">
+        <Reveal direction="up" delay={0.2} className="relative">
           <Swiper
             modules={[Navigation]}
             spaceBetween={32}
@@ -248,7 +260,7 @@ export default function Testimonials({
               </SwiperSlide>
             ))}
           </Swiper>
-        </div>
+        </Reveal>
       </div>
     </section>
   );
