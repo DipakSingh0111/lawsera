@@ -219,7 +219,7 @@ export default function Footer() {
       </div>
 
       {/* Bottom bar */}
-      <div className="bg-[#050f0e] py-[14px] text-[12px] text-white/55">
+      <div className="bg-[#050f0e] py-[14px] text-[14px] text-white/55">
         <div className="ls-container flex flex-col items-center justify-between gap-3 sm:flex-row">
           <p>{footer?.copyright}</p>
           <nav className="flex flex-wrap items-center justify-center gap-5 sm:gap-7">

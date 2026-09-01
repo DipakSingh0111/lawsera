@@ -31,14 +31,14 @@ export default function AboutUs({ ctaHref, ctaLabel }: AboutUsProps) {
       </div>
 
       <div className="ls-container relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 xl:gap-20 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-2 lg:gap-16 xl:gap-20 items-center">
           {/* LEFT — image collage */}
           <motion.div
             initial={{ opacity: 0, x: -36 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.65, ease: "easeOut" }}
-            className="relative flex justify-center lg:justify-start"
+            className="relative flex justify-center lg:justify-start -mb-8 lg:mb-0"
           >
             <div className="relative w-full max-w-[520px] aspect-[4/5] sm:aspect-[5/6]">
               {/* Gold geometric frame */}

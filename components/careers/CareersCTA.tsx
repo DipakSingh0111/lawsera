@@ -49,14 +49,16 @@ export default function CareersCTA(
 
       {/* Right Image (Courthouse Illustration) */}
       <div className="hidden lg:block absolute right-0 bottom-0 top-0 w-[280px] z-0 pointer-events-none">
-        <div className="absolute inset-0 flex items-end justify-end opacity-[0.15] mix-blend-multiply">
+        <div className="absolute inset-0 flex items-end justify-end opacity-[0.6]">
            <Image
-            src={careers.cta.image}
-            alt="Courthouse"
+            src="/careers-cta.jpg"
+            alt="Careers at Lawsera"
             fill
-            className="object-cover object-right-bottom"
+            className="object-cover object-center"
           />
         </div>
+        {/* Left fade overlay */}
+        <div className="absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-[#fcf9f5] to-transparent z-10" />
       </div>
 
     </div>

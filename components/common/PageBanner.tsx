@@ -41,11 +41,15 @@ export default function PageBanner({
         <img
           src={bg}
           alt=""
-          className="absolute inset-0 w-full h-full object-cover object-center opacity-55"
+          className="absolute inset-0 w-full h-full object-cover object-center opacity-60"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#062422]/90 via-[#0a2f2c]/60 to-[#0a2f2c]/30" />
+        {/* Dark overlay — left heavy */}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#051a18]/95 via-[#0a2f2c]/75 to-[#0a2f2c]/40" />
+        {/* Bottom fade */}
+        <div className="absolute inset-0 bg-gradient-to-t from-[#051a18]/60 via-transparent to-transparent" />
+        {/* Top fade */}
+        <div className="absolute inset-0 bg-gradient-to-b from-[#051a18]/30 via-transparent to-transparent" />
       </div>
-
       <svg
         className="absolute bottom-5 right-8 sm:right-16 w-16 h-6 text-[#cda872] opacity-80 pointer-events-none z-10"
         viewBox="0 0 64 24"

@@ -83,10 +83,10 @@ export default function HeroBanner({ data }: SectionProps<HeroData> = {}) {
                     </p>
                   </div>
 
-                  <div className="pt-2 sm:pt-4 flex flex-row flex-wrap items-center gap-3 sm:gap-4">
+                  <div className="pt-2 sm:pt-4 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 sm:gap-4 w-full sm:w-auto">
                     <Link
                       href={slide.ctaPrimary.href}
-                      className="group inline-flex items-center justify-center gap-3 px-5 sm:px-6 py-3 sm:py-3.5 bg-gradient-to-r from-[#d8a45f] to-[#be8a48] hover:from-[#c29352] hover:to-[#aa783a] text-[#050808] font-bold text-xs sm:text-sm tracking-wider uppercase rounded-lg shadow-lg hover:shadow-xl transition-all duration-300"
+                      className="group inline-flex w-full sm:w-auto items-center justify-center gap-3 px-5 sm:px-6 py-3 sm:py-3.5 bg-gradient-to-r from-[#d8a45f] to-[#be8a48] hover:from-[#c29352] hover:to-[#aa783a] text-[#050808] font-bold text-xs sm:text-sm tracking-wider uppercase rounded-lg shadow-lg hover:shadow-xl transition-all duration-300"
                     >
                       <Scale size={18} className="text-[#050808] shrink-0" />
                       <span>{slide.ctaPrimary.label}</span>
@@ -98,7 +98,7 @@ export default function HeroBanner({ data }: SectionProps<HeroData> = {}) {
 
                     <Link
                       href={slide.ctaSecondary.href}
-                      className="group inline-flex items-center justify-center gap-3 px-5 sm:px-6 py-3 sm:py-3.5 bg-transparent border border-[#cda872]/60 hover:border-[#cda872] text-white hover:text-[#cda872] font-semibold text-xs sm:text-sm tracking-wider uppercase rounded-lg transition-all duration-300"
+                      className="group inline-flex w-full sm:w-auto items-center justify-center gap-3 px-5 sm:px-6 py-3 sm:py-3.5 bg-transparent border border-[#cda872]/60 hover:border-[#cda872] text-white hover:text-[#cda872] font-semibold text-xs sm:text-sm tracking-wider uppercase rounded-lg transition-all duration-300"
                     >
                       <span>{slide.ctaSecondary.label}</span>
                       <ArrowRight

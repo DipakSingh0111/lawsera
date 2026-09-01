@@ -127,6 +127,7 @@ export type FaqCategory = any;
 export type CareerItem = (typeof sections.Careers.variants.LawseraCareers1.jobs)[number];
 export type OfficeLocation = (typeof sections.Offices.variants.LawseraOffices1.items)[number];
 export type SitemapCategory = (typeof sections.Sitemap.variants.LawseraSitemap1.categories)[number];
+export type EventItem = (typeof sections.Events.variants.LawseraEvents1.items)[number];
 
 export const navbar = site.navbar;
 export const contact = site.contact;
