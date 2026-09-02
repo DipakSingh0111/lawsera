@@ -25,6 +25,7 @@ export default async function EventDetailPage({
   }
 
   const breadcrumbs = buildBreadcrumbs(
+    { label: "Resources", href: "/client-resource" },
     { label: pageBannerTitle("events", "Events"), href: "/events" },
     { label: event.title }
   );

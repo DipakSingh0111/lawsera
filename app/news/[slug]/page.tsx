@@ -26,6 +26,7 @@ export default async function NewsDetailPage({ params }: PageProps) {
   }
 
   const breadcrumbs: BreadcrumbItem[] = buildBreadcrumbs(
+    { label: "Resources", href: "/client-resource" },
     { label: pageBannerTitle("news", "News & Media"), href: "/news" },
     { label: post.title }
   );

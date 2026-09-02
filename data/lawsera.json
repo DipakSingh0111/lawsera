@@ -540,16 +540,16 @@
                     {
                       "label": "Publications",
                       "href": "/publications"
+                    },
+                    {
+                      "label": "News & Media",
+                      "href": "/news"
+                    },
+                    {
+                      "label": "Events",
+                      "href": "/events"
                     }
                   ]
-                },
-                {
-                  "label": "News & Media",
-                  "href": "/news"
-                },
-                {
-                  "label": "Events",
-                  "href": "/events"
                 },
                 {
                   "label": "Blogs",

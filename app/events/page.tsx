@@ -3,9 +3,10 @@ import { buildBreadcrumbs, pageBannerTitle } from "@/data";
 import EventsContent from "@/components/events/EventsContent";
 
 export default function EventsPage() {
-  const breadcrumbs = buildBreadcrumbs({
-    label: pageBannerTitle("events", "Events"),
-  });
+  const breadcrumbs = buildBreadcrumbs(
+    { label: "Resources", href: "/client-resource" },
+    { label: pageBannerTitle("events", "Events") }
+  );
 
   return (
     <main>
