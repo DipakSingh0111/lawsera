@@ -142,6 +142,9 @@ export default function Footer() {
                       <Link
                         href={link.href}
                         className="transition-colors hover:text-[#c5a059]"
+                        onClick={() => {
+                          window.scrollTo({ top: 0, behavior: "smooth" });
+                        }}
                       >
                         {link.label}
                       </Link>
@@ -158,6 +161,9 @@ export default function Footer() {
                       <Link
                         href={link.href}
                         className="transition-colors hover:text-[#c5a059]"
+                        onClick={() => {
+                          window.scrollTo({ top: 0, behavior: "smooth" });
+                        }}
                       >
                         {link.label}
                       </Link>
@@ -241,6 +247,9 @@ export default function Footer() {
                 key={link.label}
                 href={link.href}
                 className="transition-colors hover:text-[#c5a059]"
+                onClick={() => {
+                  window.scrollTo({ top: 0, behavior: "smooth" });
+                }}
               >
                 {link.label}
               </Link>

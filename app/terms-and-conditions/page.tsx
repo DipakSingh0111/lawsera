@@ -1,19 +1,15 @@
 import PageBanner from "@/components/common/PageBanner";
-import { buildBreadcrumbs, pageBannerTitle } from "@/data";
+import { buildBreadcrumbs, pageBannerTitle, site } from "@/data";
 import TermsContent from "@/components/terms/TermsContent";
 
 export default function TermsAndConditions() {
-  const breadcrumbs = buildBreadcrumbs({
-    label: pageBannerTitle("terms-and-conditions", "Terms & Conditions"),
-  });
+  const title = pageBannerTitle("terms-and-conditions", "Terms & Conditions");
+  const breadcrumbs = buildBreadcrumbs({ label: title });
 
   return (
     <main>
-      <PageBanner
-        title={pageBannerTitle("terms-and-conditions", "Terms & Conditions")}
-        breadcrumbs={breadcrumbs}
-      />
-      <TermsContent />
+      <PageBanner title={title} breadcrumbs={breadcrumbs} />
+      <TermsContent key="terms-and-conditions" data={site.terms} />
     </main>
   );
 }

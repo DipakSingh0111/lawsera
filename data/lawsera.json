@@ -3657,6 +3657,73 @@
             }
           }
         },
+        "Privacy": {
+          "variants": {
+            "LawseraPrivacy1": {
+              "titleLine1": "Privacy",
+              "titleLine2": "Policy",
+              "lastUpdated": "May 20, 2024",
+              "intro": "This Privacy Policy explains how Lawsera collects, uses, stores, and protects your personal information when you visit our website or contact us for legal services.",
+              "sections": [
+                {
+                  "id": 1,
+                  "title": "Information We Collect",
+                  "content": "We may collect personal details you provide through forms, consultation requests, emails, or phone calls — such as your name, contact information, and case-related details. We may also collect limited technical data such as browser type and pages visited."
+                },
+                {
+                  "id": 2,
+                  "title": "How We Use Your Information",
+                  "content": "We use your information to respond to inquiries, schedule consultations, provide legal services, improve our website, and communicate important updates related to your request."
+                },
+                {
+                  "id": 3,
+                  "title": "Confidentiality",
+                  "content": "As a law firm, we treat client and prospective-client information with professional care. Submitting information through this website does not automatically create an attorney-client relationship, but we still handle your details responsibly."
+                },
+                {
+                  "id": 4,
+                  "title": "Cookies & Analytics",
+                  "content": "Our website may use cookies or similar technologies to understand site performance and improve user experience. You can control cookies through your browser settings."
+                },
+                {
+                  "id": 5,
+                  "title": "Sharing of Information",
+                  "content": "We do not sell your personal information. We may share information only with trusted service providers who help us operate our website or with authorities when required by law."
+                },
+                {
+                  "id": 6,
+                  "title": "Data Security",
+                  "content": "We take reasonable administrative and technical measures to protect your information from unauthorized access, loss, or misuse. No method of transmission over the internet is completely secure."
+                },
+                {
+                  "id": 7,
+                  "title": "Data Retention",
+                  "content": "We retain personal information only as long as needed for the purposes described in this policy, to comply with legal obligations, or to resolve disputes."
+                },
+                {
+                  "id": 8,
+                  "title": "Your Rights",
+                  "content": "Depending on applicable law, you may request access to, correction of, or deletion of your personal information. Contact us if you wish to exercise these rights."
+                },
+                {
+                  "id": 9,
+                  "title": "Third-Party Links",
+                  "content": "Our website may include links to external sites. Their privacy practices are not covered by this policy, so please review their policies separately."
+                },
+                {
+                  "id": 10,
+                  "title": "Policy Updates",
+                  "content": "We may update this Privacy Policy from time to time. Any changes will be posted on this page with an updated “Last Updated” date."
+                },
+                {
+                  "id": 11,
+                  "title": "Contact Us",
+                  "content": "If you have questions about this Privacy Policy or how we handle your information, please contact us using the details on our Contact page."
+                }
+              ]
+            }
+          }
+        },
         "Sitemap": {
           "variants": {
             "LawseraSitemap1": {
@@ -3843,7 +3910,7 @@
                     },
                     {
                       "label": "Privacy Policy",
-                      "href": "/privacy"
+                      "href": "/privacy-policy"
                     },
                     {
                       "label": "Terms & Conditions",
@@ -4280,7 +4347,7 @@
                 },
                 {
                   "label": "Privacy Policy",
-                  "href": "/terms-and-conditions"
+                  "href": "/privacy-policy"
                 },
                 {
                   "label": "Support",
@@ -4384,6 +4451,9 @@
               },
               "terms-and-conditions": {
                 "title": "Terms & Conditions"
+              },
+              "privacy-policy": {
+                "title": "Privacy Policy"
               },
               "sitemap": {
                 "title": "Sitemap"

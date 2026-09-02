@@ -34,6 +34,7 @@ export type OfficesData = typeof sections.Offices.variants.LawseraOffices1;
 export type ClientResourceData = typeof sections.ClientResource.variants.LawseraClientResource1;
 export type ConsultationData = typeof sections.Consultation.variants.LawseraConsultation1;
 export type TermsData = typeof sections.Terms.variants.LawseraTerms1;
+export type PrivacyData = typeof sections.Privacy.variants.LawseraPrivacy1;
 export type SitemapData = typeof sections.Sitemap.variants.LawseraSitemap1;
 export type IndustriesData = typeof sections.Industries.variants.LawseraIndustries1;
 export type CallToActionData = typeof sections.CallToAction.variants.LawseraCallToAction1;
@@ -78,6 +79,7 @@ export const site = {
   clientResource: sections.ClientResource.variants.LawseraClientResource1,
   consultation: sections.Consultation.variants.LawseraConsultation1,
   terms: sections.Terms.variants.LawseraTerms1,
+  privacy: sections.Privacy.variants.LawseraPrivacy1,
   sitemap: sections.Sitemap.variants.LawseraSitemap1,
   industries: sections.Industries.variants.LawseraIndustries1,
   industryDetail: sections.IndustryDetail.variants.LawseraIndustryDetail1,

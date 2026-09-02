@@ -4,14 +4,16 @@ import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 
 /**
- * Keeps CSS smooth scrolling, resets to top on route change,
- * and adds scroll-padding for the sticky header.
+ * Resets to top on every route change (instant — no smooth delay),
+ * and keeps scroll-padding for the sticky header.
  */
 export default function SmoothScroll() {
   const pathname = usePathname();
 
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: "auto" });
+    window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
   }, [pathname]);
 
   useEffect(() => {
