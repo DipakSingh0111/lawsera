@@ -111,7 +111,7 @@ export default function EventsContent(
         <div className="flex flex-col lg:flex-row gap-10 lg:gap-12">
           
           {/* Sidebar */}
-          <div className="w-full lg:w-[35%] xl:w-[30%]">
+          <div className="w-full lg:w-[35%] xl:w-[30%] sticky top-36 self-start z-10">
             <EventsSidebar />
           </div>
 
