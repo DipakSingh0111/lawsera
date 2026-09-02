@@ -3,9 +3,10 @@ import PublicationsContent from "@/components/publications/PublicationsContent";
 import { buildBreadcrumbs, pageBannerTitle } from "@/data";
 
 export default function PublicationsPage() {
-  const breadcrumbs = buildBreadcrumbs({
-    label: pageBannerTitle("publications", "Publications"),
-  });
+  const breadcrumbs = buildBreadcrumbs(
+    { label: "Resources", href: "/client-resource" },
+    { label: pageBannerTitle("publications", "Publications") }
+  );
 
   return (
     <main>

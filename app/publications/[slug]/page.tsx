@@ -35,6 +35,7 @@ export default async function PublicationDetailPage({
     .slice(0, 4);
 
   const breadcrumbs = buildBreadcrumbs(
+    { label: "Resources", href: "/client-resource" },
     {
       label: pageBannerTitle("publications", "Publications"),
       href: "/publications",

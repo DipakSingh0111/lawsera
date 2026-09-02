@@ -3,9 +3,10 @@ import { buildBreadcrumbs, pageBannerTitle } from "@/data";
 import OfficesContent from "@/components/offices/OfficesContent";
 
 export default function OfficesPage() {
-  const breadcrumbs = buildBreadcrumbs({
-    label: pageBannerTitle("offices", "Our Offices"),
-  });
+  const breadcrumbs = buildBreadcrumbs(
+    { label: "Resources", href: "/client-resource" },
+    { label: pageBannerTitle("offices", "Our Offices") }
+  );
 
   return (
     <main>

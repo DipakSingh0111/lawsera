@@ -3,9 +3,10 @@ import { buildBreadcrumbs, pageBannerTitle } from "@/data";
 import FaqSection from "@/components/FaqSection";
 
 export default function FaqsPage() {
-  const breadcrumbs = buildBreadcrumbs({
-    label: pageBannerTitle("faqs", "Faq's"),
-  });
+  const breadcrumbs = buildBreadcrumbs(
+    { label: "Resources", href: "/client-resource" },
+    { label: pageBannerTitle("faqs", "Faq's") }
+  );
 
   return (
     <main>

@@ -28,6 +28,7 @@ export default async function ClientResourceDetailPage({ params }: PageProps) {
   }
 
   const breadcrumbs: BreadcrumbItem[] = buildBreadcrumbs(
+    { label: "Resources", href: "/client-resource" },
     {
       label: pageBannerTitle("client-resource", "Client Resource"),
       href: "/client-resource",

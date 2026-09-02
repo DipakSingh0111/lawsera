@@ -26,6 +26,7 @@ export default async function IndustryDetailPage({ params }: PageProps) {
   }
 
   const breadcrumbs: BreadcrumbItem[] = buildBreadcrumbs(
+    { label: "Resources", href: "/client-resource" },
     {
       label: pageBannerTitle("industries", "Industries"),
       href: "/industries",

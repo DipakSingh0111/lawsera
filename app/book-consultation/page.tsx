@@ -3,9 +3,10 @@ import { buildBreadcrumbs, pageBannerTitle } from "@/data";
 import ConsultationContent from "@/components/consultation/ConsultationContent";
 
 export default function BookConsultation() {
-  const breadcrumbs = buildBreadcrumbs({
-    label: pageBannerTitle("book-consultation", "Book Consultation"),
-  });
+  const breadcrumbs = buildBreadcrumbs(
+    { label: "Resources", href: "/client-resource" },
+    { label: pageBannerTitle("book-consultation", "Book Consultation") }
+  );
 
   return (
     <main>

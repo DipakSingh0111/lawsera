@@ -4,9 +4,10 @@ import PageBanner from "@/components/common/PageBanner";
 import { buildBreadcrumbs, pageBannerTitle } from "@/data";
 
 export default function ClientResource() {
-  const breadcrumbs = buildBreadcrumbs({
-    label: pageBannerTitle("client-resource", "Client Resource"),
-  });
+  const breadcrumbs = buildBreadcrumbs(
+    { label: "Resources", href: "/client-resource" },
+    { label: pageBannerTitle("client-resource", "Client Resource") }
+  );
 
   return (
     <div>

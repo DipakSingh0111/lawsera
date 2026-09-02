@@ -3,9 +3,10 @@ import IndustriesContent from "@/components/industries/IndustriesContent";
 import { buildBreadcrumbs, pageBannerTitle } from "@/data";
 
 export default function IndustriesPage() {
-  const breadcrumbs = buildBreadcrumbs({
-    label: pageBannerTitle("industries", "Industries"),
-  });
+  const breadcrumbs = buildBreadcrumbs(
+    { label: "Resources", href: "/client-resource" },
+    { label: pageBannerTitle("industries", "Industries") }
+  );
 
   return (
     <main>
