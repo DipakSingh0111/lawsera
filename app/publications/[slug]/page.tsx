@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { site } from "@/data";
+import { buildBreadcrumbs, pageBannerTitle, site } from "@/data";
 import PageBanner from "@/components/common/PageBanner";
 import PublicationDetailContent from "@/components/publications/PublicationDetailContent";
 
@@ -17,7 +17,7 @@ export default async function PublicationDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const resolvedParams = await params;
-  
+
   const publication = site.publications.items.find(
     (item: any) => item.slug === resolvedParams.slug
   );
@@ -34,24 +34,25 @@ export default async function PublicationDetailPage({
     .filter((item: any) => item.id !== publication.id)
     .slice(0, 4);
 
-  const breadcrumbs = [
-    { label: "Home", href: "/" },
-    { label: "Services", href: "/services" },
-    { label: "Publications", href: "/publications" },
-    { label: publication.title },
-  ];
+  const breadcrumbs = buildBreadcrumbs(
+    {
+      label: pageBannerTitle("publications", "Publications"),
+      href: "/publications",
+    },
+    { label: publication.title }
+  );
 
   return (
     <main className="min-h-screen bg-[#fcfaf7]">
-      <PageBanner 
-        title="Publications Detail" 
-        breadcrumbs={breadcrumbs} 
+      <PageBanner
+        title={pageBannerTitle("publication-detail", "Publications Detail")}
+        breadcrumbs={breadcrumbs}
         backgroundImage={publication.image}
       />
 
-      <PublicationDetailContent 
-        publication={publication} 
-        relatedPublications={relatedPublications} 
+      <PublicationDetailContent
+        publication={publication}
+        relatedPublications={relatedPublications}
       />
     </main>
   );

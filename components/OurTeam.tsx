@@ -36,24 +36,27 @@ export default function OurTeam(
                 className="bg-white rounded-2xl border border-gray-200/80 p-5 shadow-sm hover:shadow-md transition-shadow duration-300 flex flex-col justify-between h-full"
               >
                 <div className="flex-grow flex flex-col">
-                  <div className="relative w-full h-64 mb-8">
-                    <Link
-                      href={`/team/${member.slug}`}
-                      className="relative block w-full h-full rounded-xl overflow-hidden"
-                    >
-                      <Image
-                        src={member.image}
-                        alt={member.name}
-                        fill
-                        className="object-cover object-center"
-                      />
-                    </Link>
+                  <div className="flex flex-col items-center pt-4 pb-2">
+                    <div className="relative mb-8">
+                      <Link
+                        href={`/team/${member.slug}`}
+                        className="relative block w-32 h-32 sm:w-36 sm:h-36 rounded-full overflow-hidden border-[3px] border-gold/40 shadow-md bg-gray-100"
+                      >
+                        <Image
+                          src={member.image}
+                          alt={member.name}
+                          fill
+                          sizes="144px"
+                          className="object-cover object-top"
+                        />
+                      </Link>
 
-                    <div className="absolute -bottom-5 left-1/2 -translate-x-1/2 w-12 h-12 bg-white rounded-full border border-gold/40 flex items-center justify-center shadow-md z-10">
-                      <BadgeIcon
-                        className="w-6 h-6 text-gold"
-                        strokeWidth={1.25}
-                      />
+                      <div className="absolute -bottom-5 left-1/2 -translate-x-1/2 w-12 h-12 bg-white rounded-full border border-gold/40 flex items-center justify-center shadow-md z-10">
+                        <BadgeIcon
+                          className="w-6 h-6 text-gold"
+                          strokeWidth={1.25}
+                        />
+                      </div>
                     </div>
                   </div>
 

@@ -106,7 +106,7 @@ export default function FaqSection() {
               <Shield size={18} />
             </div>
             <div>
-              <h4 className="text-xs font-serif font-bold text-[#111111]">
+              <h4 className="text-[15px] font-serif font-bold text-[#111111]">
                 {faq.helpCard.securityTitle}
               </h4>
               <p className="text-[10px] text-gray-600 font-normal leading-tight mt-0.5">

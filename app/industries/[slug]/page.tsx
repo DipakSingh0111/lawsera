@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import PageBanner, { BreadcrumbItem } from "@/components/common/PageBanner";
 import IndustryDetailContent from "@/components/industries/IndustryDetailContent";
-import { site } from "@/data";
+import { buildBreadcrumbs, pageBannerTitle, site } from "@/data";
 
 interface PageProps {
   params: Promise<{
@@ -25,16 +25,20 @@ export default async function IndustryDetailPage({ params }: PageProps) {
     notFound();
   }
 
-  const breadcrumbs: BreadcrumbItem[] = [
-    { label: "Home", href: "/" },
-    { label: "Services", href: "/services" },
-    { label: "Industries", href: "/industries" },
-    { label: industry.title },
-  ];
+  const breadcrumbs: BreadcrumbItem[] = buildBreadcrumbs(
+    {
+      label: pageBannerTitle("industries", "Industries"),
+      href: "/industries",
+    },
+    { label: (industry as any).name || industry.title }
+  );
 
   return (
     <main>
-      <PageBanner title="Industry Details" breadcrumbs={breadcrumbs} />
+      <PageBanner
+        title={pageBannerTitle("industry-detail", "Industries Detail")}
+        breadcrumbs={breadcrumbs}
+      />
       <IndustryDetailContent industry={industry} />
     </main>
   );

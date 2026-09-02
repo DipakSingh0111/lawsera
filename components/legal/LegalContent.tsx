@@ -14,17 +14,34 @@ export default function LegalContent({
 }: SectionProps<LegalUpdateData> = {}) {
   const legalUpdates = data || site.legalUpdates;
   const [currentPage, setCurrentPage] = useState(1);
+  const [selectedCategory, setSelectedCategory] = useState("All Practice Areas");
   const contentRef = useRef<HTMLDivElement>(null);
 
-  const totalPages = Math.ceil(legalUpdates.posts.length / ITEMS_PER_PAGE);
+  const filteredPosts = selectedCategory === "All Practice Areas"
+    ? legalUpdates.posts
+    : legalUpdates.posts.filter((post: any) => post.category?.toLowerCase() === selectedCategory.toLowerCase());
+
+  const totalPages = Math.ceil(filteredPosts.length / ITEMS_PER_PAGE);
   const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
-  const paginatedPosts = legalUpdates.posts.slice(
+  const paginatedPosts = filteredPosts.slice(
     startIndex,
     startIndex + ITEMS_PER_PAGE
   );
 
   const handlePageChange = (page: number) => {
     setCurrentPage(page);
+    if (contentRef.current) {
+      const y =
+        contentRef.current.getBoundingClientRect().top +
+        window.pageYOffset -
+        100;
+      window.scrollTo({ top: y, behavior: "smooth" });
+    }
+  };
+
+  const handleCategoryChange = (category: string) => {
+    setSelectedCategory(category);
+    setCurrentPage(1);
     if (contentRef.current) {
       const y =
         contentRef.current.getBoundingClientRect().top +
@@ -42,9 +59,12 @@ export default function LegalContent({
       <div className="ls-container">
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_320px] xl:grid-cols-[1fr_340px] gap-8 lg:gap-12 items-start">
           <div className="min-w-0">
-            {legalUpdates.posts.length > 0 ? (
+            {filteredPosts.length > 0 ? (
               <>
-                <Stagger className="space-y-5">
+                <Stagger
+                  key={`${selectedCategory}-${currentPage}`}
+                  className="space-y-5"
+                >
                   {paginatedPosts.map((post: any) => (
                     <StaggerItem key={post.id}>
                       <LegalCard post={post} />
@@ -63,14 +83,31 @@ export default function LegalContent({
             ) : (
               <div className="text-center py-20 bg-white border border-gray-100 rounded-lg">
                 <h3 className="text-xl font-serif text-[#0a2f2c] font-bold">
-                  No updates available
+                  {selectedCategory === "All Practice Areas"
+                    ? "No updates available"
+                    : `No updates found for ${selectedCategory
+                        .toLowerCase()
+                        .replace(/\b\w/g, (s) => s.toUpperCase())}`}
                 </h3>
+                {selectedCategory !== "All Practice Areas" && (
+                  <button
+                    type="button"
+                    onClick={() => handleCategoryChange("All Practice Areas")}
+                    className="mt-4 text-sm font-semibold text-[#cda872] hover:text-[#0a2f2c] transition-colors"
+                  >
+                    View all practice areas
+                  </button>
+                )}
               </div>
             )}
           </div>
 
           <Reveal direction="right">
-            <LegalSidebar data={legalUpdates} />
+            <LegalSidebar 
+              data={legalUpdates} 
+              selectedCategory={selectedCategory}
+              onSelectCategory={handleCategoryChange}
+            />
           </Reveal>
         </div>
       </div>

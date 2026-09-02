@@ -88,6 +88,10 @@
                   "component": "LawseraWhyChooseUs1"
                 },
                 {
+                  "key": "OurApproach",
+                  "component": "LawseraOurApproach1"
+                },
+                {
                   "key": "OurValues",
                   "component": "LawseraOurValues1"
                 }
@@ -502,7 +506,11 @@
                 },
                 {
                   "label": "Services",
-                  "href": "/services",
+                  "href": "/services"
+                },
+                {
+                  "label": "Resources",
+                  "href": "/client-resource",
                   "hasDropdown": true,
                   "dropdownItems": [
                     {
@@ -558,7 +566,7 @@
               ],
               "cta": {
                 "label": "FREE CONSULTATION",
-                "href": "/contact"
+                "href": "/book-consultation"
               }
             }
           }
@@ -685,24 +693,24 @@
             "LawseraAboutStats1": {
               "items": [
                 {
-                  "icon": "/icons/stat-scale.svg",
-                  "value": "879+",
-                  "label": "Successful Case"
+                  "icon": "users",
+                  "value": "20+",
+                  "label": "Years of Experience"
                 },
                 {
-                  "icon": "/icons/stat-clients.svg",
-                  "value": "650+",
+                  "icon": "scale",
+                  "value": "4356+",
                   "label": "Satisfied Clients"
                 },
                 {
-                  "icon": "/icons/stat-attorney.svg",
-                  "value": "650+",
-                  "label": "Expert Attorneys"
+                  "icon": "gavel",
+                  "value": "98%",
+                  "label": "Success Rate"
                 },
                 {
-                  "icon": "/icons/stat-award.svg",
-                  "value": "89+",
-                  "label": "Award Winning"
+                  "icon": "handshake",
+                  "value": "50+",
+                  "label": "Practice Areas"
                 }
               ]
             }
@@ -737,25 +745,25 @@
                   "number": "01",
                   "title": "Listen & Understand",
                   "description": "We start by listening carefully to understand your unique situation and goals.",
-                  "icon": "search"
+                  "icon": "/icons/appro-listen.svg"
                 },
                 {
                   "number": "02",
                   "title": "Strategize",
                   "description": "Our team builds a customized legal strategy tailored to your case and objectives.",
-                  "icon": "lightbulb"
+                  "icon": "/icons/appro-strategize.svg"
                 },
                 {
                   "number": "03",
                   "title": "Take Action",
                   "description": "We take decisive legal action and work relentlessly to protect your rights.",
-                  "icon": "scale"
+                  "icon": "/icons/appro-action.svg"
                 },
                 {
                   "number": "04",
                   "title": "Deliver Results",
                   "description": "We pursue the best possible outcome and keep you informed every step.",
-                  "icon": "trophy"
+                  "icon": "/icons/appro-results.svg"
                 }
               ]
             }
@@ -1029,7 +1037,7 @@
                   "role": "Business Lawyer",
                   "description": "Experienced business lawyer specializing in corporate transactions, commercial contracts, and strategic legal counsel for growing companies.",
                   "icon": "briefcase",
-                  "image": "/images/law_img_07.jpg",
+                  "image": "/images/team_01.avif",
                   "linkedin": "https://www.linkedin.com/",
                   "email": "mailto:michael.mitc@example.com",
                   "phone": "tel:+12085550112",
@@ -1099,7 +1107,7 @@
                   "role": "Senior Advocate",
                   "description": "Over 25 years of experience in criminal law and constitutional matters. Known for her strategic approach and courtroom expertise.",
                   "icon": "scale",
-                  "image": "/images/law_img_05.jpg",
+                  "image": "/images/team_02.avif",
                   "linkedin": "https://www.linkedin.com/",
                   "email": "mailto:sumona@example.com",
                   "phone": "tel:+1234567890",
@@ -1169,7 +1177,7 @@
                   "role": "Managing Partner",
                   "description": "Specializes in corporate law, mergers & acquisitions, and legal advisory for businesses. Trusted by leading companies nationwide.",
                   "icon": "landmark",
-                  "image": "/images/law_img_07.jpg",
+                  "image": "/images/law_img_06.jpg",
                   "linkedin": "https://www.linkedin.com/",
                   "email": "mailto:sumon@example.com",
                   "phone": "tel:+1234567891",
@@ -1239,7 +1247,7 @@
                   "role": "Associate Advocate",
                   "description": "Expert in family law, divorce, and child custody cases. Passionate about helping families and protecting their rights.",
                   "icon": "gavel",
-                  "image": "/images/law_img_05.jpg",
+                  "image": "/images/law_img_08.jpg",
                   "linkedin": "https://www.linkedin.com/",
                   "email": "mailto:sarah@example.com",
                   "phone": "tel:+1234567892",
@@ -1309,7 +1317,7 @@
                   "role": "Litigation Counsel",
                   "description": "Seasoned litigator with a strong track record in commercial disputes, arbitration, and appellate advocacy.",
                   "icon": "scale",
-                  "image": "/images/law_img_07.jpg",
+                  "image": "/images/law_img_09.jpg",
                   "linkedin": "https://www.linkedin.com/",
                   "email": "mailto:james@example.com",
                   "phone": "tel:+1234567893",
@@ -1379,7 +1387,7 @@
                   "role": "Corporate Counsel",
                   "description": "Advises startups and enterprises on compliance, contracts, and employment matters with a practical business focus.",
                   "icon": "briefcase",
-                  "image": "/images/law_img_05.jpg",
+                  "image": "/images/law_img_10.jpg",
                   "linkedin": "https://www.linkedin.com/",
                   "email": "mailto:emily@example.com",
                   "phone": "tel:+1234567894",
@@ -1600,7 +1608,10 @@
                 "title": "Honored for Excellence.",
                 "titleHighlight": "Committed to You.",
                 "paragraphs": [
-                  "At our firm, excellence isn't just a goal—it's a standard. Our awards and recognitions reflect our unwavering dedication to delivering exceptional legal services and achieving outstanding results for our clients."
+                  "At our firm, excellence isn't just a goal—it's a standard. Our awards and recognitions reflect our unwavering dedication to delivering exceptional legal services and achieving outstanding results for our clients.",
+                  "Over the years, leading legal publications, industry bodies, and peer-review platforms have recognized our advocacy, client service, and professional integrity. These honors motivate us to raise the bar with every case we handle.",
+                  "From courtroom victories to trusted counsel for businesses and families, every recognition affirms our client-first approach—strategic thinking, clear communication, and results that stand the test of time.",
+                  "We remain committed to continuous improvement, ethical practice, and the communities we serve. Our awards are not an endpoint; they are a promise to keep delivering excellence with the same care and dedication that earned them."
                 ],
                 "image": "/images/law_img_06.jpg",
                 "imageAlt": "Legal awards trophy and law books"
@@ -2365,45 +2376,265 @@
                   "image": "/images/law_img_12.jpg",
                   "slug": "labor-law-updates",
                   "legalDetails": {
-                    "introParagraph": "Child custody matters can be emotionally challenging for everyone involved. To ensure that the best interests of the child remain the top priority, Bangladesh has introduced updated guidelines that bring more clarity and fairness to custody decisions.",
+                    "introParagraph": "Recent labor law reforms bring clearer obligations for employers and stronger protections for workers. Staying compliant reduces risk and builds a healthier workplace culture.",
                     "sections": [
                       {
                         "title": "1. What Has Changed?",
                         "paragraphs": [
-                          "The new guidelines emphasize the child's well-being above all else. Courts will now evaluate factors such as the child's emotional needs, stability, education, and the ability of each parent to provide a nurturing environment."
+                          "Updated rules clarify working hours, leave entitlements, workplace safety duties, and fair termination procedures that every employer should review."
                         ]
                       },
                       {
-                        "title": "2. Key Factors Considered by Courts",
+                        "title": "2. Key Compliance Priorities",
                         "listItems": [
                           {
-                            "bold": "Child's Best Interests:",
-                            "text": " The primary consideration in all custody decisions."
+                            "bold": "Written Policies:",
+                            "text": " Maintain clear employment policies that reflect current law."
                           },
                           {
-                            "bold": "Parental Involvement:",
-                            "text": " Encouraging both parents to remain actively involved."
+                            "bold": "Fair Process:",
+                            "text": " Follow documented procedures for disciplinary and exit processes."
                           },
                           {
-                            "bold": "Living Conditions:",
-                            "text": " Assessing the quality and stability of each parent's home."
+                            "bold": "Workplace Safety:",
+                            "text": " Meet statutory health and safety obligations."
                           },
                           {
-                            "bold": "Child's Preference:",
-                            "text": " For older children, their preferences may be considered."
+                            "bold": "Record Keeping:",
+                            "text": " Keep accurate employment and payroll records."
                           }
                         ]
                       },
                       {
-                        "title": "3. Joint Custody Encouraged",
+                        "title": "3. Practical Next Steps",
                         "paragraphs": [
-                          "Where possible, the courts now encourage joint custody arrangements to ensure children maintain strong relationships with both parents."
+                          "Audit your contracts and HR policies, train managers on the new requirements, and seek legal advice where obligations remain unclear."
                         ]
                       },
                       {
-                        "title": "4. How This Impacts Parents",
+                        "title": "4. Why It Matters",
                         "paragraphs": [
-                          "These updates aim to reduce conflicts and promote cooperative parenting. It's important for parents to understand their rights and responsibilities under the new guidelines and seek legal advice to navigate the process smoothly."
+                          "Early compliance helps avoid penalties, disputes, and reputational harm while supporting a fair and productive workplace."
+                        ]
+                      }
+                    ]
+                  }
+                },
+                {
+                  "id": 6,
+                  "category": "REAL ESTATE",
+                  "date": "April 22, 2025",
+                  "author": "Rafiq Ahmed",
+                  "readTime": "6 min read",
+                  "title": "Property Registration Reforms: What Buyers and Sellers Must Know",
+                  "description": "New registration procedures affect timelines, documentation, and due diligence for property transactions across the country.",
+                  "image": "/images/law_img_06.jpg",
+                  "slug": "property-registration-reforms",
+                  "legalDetails": {
+                    "introParagraph": "Property registration reforms are designed to make land transactions more transparent and secure. Buyers and sellers should understand the updated steps before signing any agreement.",
+                    "sections": [
+                      {
+                        "title": "1. What Has Changed?",
+                        "paragraphs": [
+                          "Authorities have tightened documentation checks, clarified stamp duty expectations, and improved digital filing options for faster registration."
+                        ]
+                      },
+                      {
+                        "title": "2. Key Points for Parties",
+                        "listItems": [
+                          {
+                            "bold": "Title Verification:",
+                            "text": " Confirm ownership history and encumbrances before payment."
+                          },
+                          {
+                            "bold": "Complete Documents:",
+                            "text": " Incomplete paperwork can delay or reject registration."
+                          },
+                          {
+                            "bold": "Digital Filing:",
+                            "text": " Many offices now accept online submission for faster processing."
+                          },
+                          {
+                            "bold": "Timeline Planning:",
+                            "text": " Build realistic closing timelines around verification steps."
+                          }
+                        ]
+                      },
+                      {
+                        "title": "3. Due Diligence Tips",
+                        "paragraphs": [
+                          "Work with a lawyer to review the deed, tax receipts, mutation records, and any pending disputes linked to the property."
+                        ]
+                      },
+                      {
+                        "title": "4. How This Helps You",
+                        "paragraphs": [
+                          "Following the updated process reduces fraud risk and helps ensure your ownership rights are properly recorded."
+                        ]
+                      }
+                    ]
+                  }
+                },
+                {
+                  "id": 7,
+                  "category": "CRIMINAL LAW",
+                  "date": "April 16, 2025",
+                  "author": "Nadia Chowdhury",
+                  "readTime": "5 min read",
+                  "title": "Bail Guidelines Clarified: Rights of the Accused Explained",
+                  "description": "Recent clarifications on bail standards help defendants and counsel understand when release pending trial may be granted.",
+                  "image": "/images/law_img_10.jpg",
+                  "slug": "bail-guidelines-clarified",
+                  "legalDetails": {
+                    "introParagraph": "Clear bail guidelines help protect personal liberty while ensuring the integrity of criminal proceedings. Knowing the standards early can shape an effective defense strategy.",
+                    "sections": [
+                      {
+                        "title": "1. What Has Changed?",
+                        "paragraphs": [
+                          "Courts have restated the factors used to grant or deny bail, emphasizing proportionality, flight risk, and the seriousness of the alleged offence."
+                        ]
+                      },
+                      {
+                        "title": "2. Key Factors Considered",
+                        "listItems": [
+                          {
+                            "bold": "Nature of Offence:",
+                            "text": " Severity and surrounding circumstances remain central."
+                          },
+                          {
+                            "bold": "Flight Risk:",
+                            "text": " Likelihood that the accused will appear for trial."
+                          },
+                          {
+                            "bold": "Evidence Strength:",
+                            "text": " Preliminary assessment of the prosecution case."
+                          },
+                          {
+                            "bold": "Personal Circumstances:",
+                            "text": " Health, family ties, and prior record may matter."
+                          }
+                        ]
+                      },
+                      {
+                        "title": "3. Practical Guidance",
+                        "paragraphs": [
+                          "Accused persons should seek counsel promptly, prepare supporting documents, and avoid any conduct that could be seen as interference with witnesses."
+                        ]
+                      },
+                      {
+                        "title": "4. Why Clarity Matters",
+                        "paragraphs": [
+                          "Better-defined standards promote consistency in bail decisions and protect the fundamental right to liberty pending trial."
+                        ]
+                      }
+                    ]
+                  }
+                },
+                {
+                  "id": 8,
+                  "category": "TAX LAW",
+                  "date": "April 10, 2025",
+                  "author": "Kamal Uddin",
+                  "readTime": "7 min read",
+                  "title": "Corporate Tax Filing Updates for the New Fiscal Year",
+                  "description": "Updated filing rules and documentation standards mean companies should review their tax calendars and compliance checklists now.",
+                  "image": "/images/law_img_14.jpg",
+                  "slug": "corporate-tax-filing-updates",
+                  "legalDetails": {
+                    "introParagraph": "The new fiscal year brings refined corporate tax filing requirements. Early preparation helps companies avoid penalties and last-minute compliance gaps.",
+                    "sections": [
+                      {
+                        "title": "1. What Has Changed?",
+                        "paragraphs": [
+                          "Authorities have updated reporting formats, clarified deductible expense rules, and introduced tighter deadlines for supporting schedules."
+                        ]
+                      },
+                      {
+                        "title": "2. Compliance Checklist",
+                        "listItems": [
+                          {
+                            "bold": "Updated Forms:",
+                            "text": " Use the latest return templates and schedules."
+                          },
+                          {
+                            "bold": "Expense Evidence:",
+                            "text": " Keep invoices and contracts ready for review."
+                          },
+                          {
+                            "bold": "Deadline Tracking:",
+                            "text": " Map internal cutoffs before statutory due dates."
+                          },
+                          {
+                            "bold": "Advisory Review:",
+                            "text": " Complex transactions may need specialist tax advice."
+                          }
+                        ]
+                      },
+                      {
+                        "title": "3. Risk Areas",
+                        "paragraphs": [
+                          "Related-party transactions, transfer pricing documentation, and incomplete withholding records remain common sources of assessment disputes."
+                        ]
+                      },
+                      {
+                        "title": "4. Recommended Action",
+                        "paragraphs": [
+                          "Run an internal tax health check now so filings are accurate, complete, and submitted on time."
+                        ]
+                      }
+                    ]
+                  }
+                },
+                {
+                  "id": 9,
+                  "category": "INTELLECTUAL PROPERTY",
+                  "date": "April 4, 2025",
+                  "author": "Lamia Kabir",
+                  "readTime": "6 min read",
+                  "title": "Trademark Enforcement Trends: Protecting Your Brand Online",
+                  "description": "Brand owners face rising online infringement. Recent enforcement trends show how faster action can protect reputation and market share.",
+                  "image": "/images/law_img_18.jpg",
+                  "slug": "trademark-enforcement-trends",
+                  "legalDetails": {
+                    "introParagraph": "Online marketplaces and social platforms have made brand misuse easier and faster. Strong trademark enforcement strategies help businesses respond before damage spreads.",
+                    "sections": [
+                      {
+                        "title": "1. What Has Changed?",
+                        "paragraphs": [
+                          "Rights holders are using notice-and-takedown tools more aggressively, while courts continue to recognize the commercial harm caused by digital brand misuse."
+                        ]
+                      },
+                      {
+                        "title": "2. Practical Enforcement Steps",
+                        "listItems": [
+                          {
+                            "bold": "Register Early:",
+                            "text": " Secure trademark protection in key markets and classes."
+                          },
+                          {
+                            "bold": "Monitor Online:",
+                            "text": " Track lookalike names, listings, and social handles."
+                          },
+                          {
+                            "bold": "Act Quickly:",
+                            "text": " Send notices and preserve evidence of infringement."
+                          },
+                          {
+                            "bold": "Escalate Wisely:",
+                            "text": " Use litigation when platform remedies are not enough."
+                          }
+                        ]
+                      },
+                      {
+                        "title": "3. Common Pitfalls",
+                        "paragraphs": [
+                          "Delayed responses, incomplete registrations, and weak evidence collection often undermine otherwise strong infringement claims."
+                        ]
+                      },
+                      {
+                        "title": "4. Bottom Line",
+                        "paragraphs": [
+                          "A proactive brand-protection plan combining registration, monitoring, and swift enforcement is essential in today's digital marketplace."
                         ]
                       }
                     ]
@@ -2642,12 +2873,14 @@
                 "haveEventInMind": "Have an Event in Mind?",
                 "partnerWithUs": "Partner with Lawsera to organize legal seminars, webinars, or workshops.",
                 "contactUs": "CONTACT US",
+                "contactHref": "/contact",
                 "upcomingEvents": "Upcoming Events",
                 "viewAllEvents": "VIEW ALL EVENTS",
                 "stayUpdated": "Stay Updated",
                 "subscribeNewsletter": "Subscribe to our newsletter to get the latest updates about our events.",
                 "emailPlaceholder": "Enter your email",
-                "subscribeButton": "Subscribe"
+                "subscribeButton": "Subscribe",
+                "yourInfoSafe": "Your information is safe with us. We will never share your details."
               },
               "items": [
                 {
@@ -3071,6 +3304,11 @@
               "titleLine1": "Helpful Resources",
               "titleLine2": "for Our Clients",
               "description": "We believe informed clients make confident decisions. Explore our guides, checklists, and tools designed to help you understand your legal rights and navigate the process with ease.",
+              "paragraphs": [
+                "We believe informed clients make confident decisions. Explore our guides, checklists, and tools designed to help you understand your legal rights and navigate the process with ease.",
+                "From practical downloadable templates to in-depth explainers on key legal topics, these resources are built to support you before, during, and after your engagement with our firm.",
+                "Whether you are preparing for a consultation, reviewing a contract, or simply staying updated on your rights, our client resources give you clear, actionable information you can trust."
+              ],
               "image": "/images/law_img_04.jpg",
               "topics": [
                 {
@@ -3273,43 +3511,48 @@
               "tagline": "BOOK A",
               "title": "Consultation",
               "description": "Schedule a confidential consultation with our experienced attorneys and take the first step toward the right legal solution.",
+              "form": {
+                "title": "Consultation Details",
+                "intro": "Please fill out the form below and our team will get back to you to confirm your appointment.",
+                "submitLabel": "REQUEST CONSULTATION"
+              },
               "sidebar": {
                 "title": "Why Consult With Us?",
                 "features": [
                   {
                     "id": 1,
                     "title": "Experienced Attorneys",
-                    "description": "Our legal team brings years of experience and a strong track record of successful outcomes.",
+                    "description": "Our legal team brings years of experience and a strong track record of successful outcomes across complex legal matters.",
                     "icon": "user"
                   },
                   {
                     "id": 2,
                     "title": "Confidential & Secure",
-                    "description": "Your information is always kept strictly confidential and handled with the utmost care.",
-                    "icon": "shield"
+                    "description": "Your information is always kept strictly confidential and handled with the utmost care and professional discretion.",
+                    "icon": "shieldCheck"
                   },
                   {
                     "id": 3,
                     "title": "Personalized Approach",
-                    "description": "We take the time to understand your unique situation and provide tailored legal solutions.",
+                    "description": "We take the time to understand your unique situation and provide tailored legal solutions that fit your goals.",
                     "icon": "messageCircle"
                   },
                   {
                     "id": 4,
                     "title": "Results Driven",
-                    "description": "We are committed to protecting your rights and achieving the best possible results.",
+                    "description": "We are committed to protecting your rights and achieving the best possible results for every client we represent.",
                     "icon": "scale"
                   },
                   {
                     "id": 5,
                     "title": "Transparent Pricing",
-                    "description": "We believe in clear, upfront communication about costs with no hidden fees.",
+                    "description": "We believe in clear, upfront communication about costs with no hidden fees or unexpected surprises.",
                     "icon": "fileContract"
                   },
                   {
                     "id": 6,
                     "title": "Timely Communication",
-                    "description": "We keep you informed at every step of your case, promptly answering your questions.",
+                    "description": "We keep you informed at every step of your case and respond promptly whenever you need guidance.",
                     "icon": "phone"
                   }
                 ],
@@ -3621,6 +3864,8 @@
             "LawseraIndustries1": {
               "tagline": "INDUSTRIES",
               "title": "Industries We Serve",
+              "titleBefore": "Industries We",
+              "titleHighlight": "Serve",
               "description": "We work with businesses, organizations, and individuals across a wide range of sectors, helping them navigate complex legal challenges with confidence.",
               "items": [
                 {
@@ -3756,6 +4001,11 @@
                   "tagline": "OUR SERVICES",
                   "title": "End-to-End Legal Support for Your Business",
                   "description": "We provide a full spectrum of legal services tailored to the needs of corporate and commercial clients, helping you operate confidently, seize opportunities and stay ahead in an evolving market.",
+                  "paragraphs": [
+                    "Whether you are launching a new venture, expanding into new markets, or managing complex commercial relationships, our team delivers advice that is clear, practical, and aligned with your business goals.",
+                    "We work closely with founders, executives, and in-house teams to identify risks early, structure transactions efficiently, and resolve disputes before they disrupt operations.",
+                    "From day-to-day contract support to high-stakes corporate transactions, we provide responsive counsel designed to protect your interests and support sustainable growth."
+                  ],
                   "items": [
                     {
                       "number": "01",
@@ -3788,7 +4038,7 @@
                   "tagline": "WHY PARTNER WITH US",
                   "title": "Your Goals. Our Legal Expertise.",
                   "description": "We combine deep commercial insight with strong legal foundations to help businesses make confident decisions, solve complex challenges and achieve their ambitions.",
-                  "image": "/images/about-scales.jpg",
+                  "image": "/images/law_img_11.jpg",
                   "features": [
                     {
                       "number": "01",
@@ -3880,21 +4130,25 @@
               "features": [
                 {
                   "icon": "Users",
+                  "iconSrc": "/icons/feat-clients.svg",
                   "title": "Client Focused",
                   "description": "Your case. Your goals. Our priority."
                 },
                 {
                   "icon": "ShieldCheck",
+                  "iconSrc": "/icons/feat-secure.svg",
                   "title": "Confidential & Secure",
                   "description": "We ensure complete privacy and data protection."
                 },
                 {
                   "icon": "Award",
+                  "iconSrc": "/icons/feat-experience.svg",
                   "title": "Experienced Team",
                   "description": "Decades of combined legal expertise on your side."
                 },
                 {
                   "icon": "History",
+                  "iconSrc": "/icons/feat-response.svg",
                   "title": "Quick Response",
                   "description": "We respond promptly and are always here to help."
                 }
@@ -4141,10 +4395,13 @@
                 "title": "Industries"
               },
               "industry-detail": {
-                "title": "Industry Detail"
+                "title": "Industries Detail"
               },
               "awards-recognition": {
                 "title": "Awards Recognition"
+              },
+              "event-register": {
+                "title": "Event Registration"
               }
             }
           }
@@ -4558,7 +4815,7 @@
                 "iAgreeTo": "I agree to the ",
                 "privacyPolicy": "Privacy Policy",
                 "allowInfoUse": " and allow to use my information.",
-                "yourInfoSafeMessage": "Your information is safe with us. We respect your privacy.",
+                "yourInfoSafeMessage": "Your information is safe with us. We will never share your details.",
                 "yourName": "Your Name *",
                 "yourEmail": "Your Email *",
                 "phoneNumberOptional": "Phone Number",

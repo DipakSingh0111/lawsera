@@ -23,13 +23,24 @@ export default function IndustriesContent(
             <span className="ls-tagline">{industries.tagline}</span>
             <span className="ls-tagline-divider" />
           </div>
-          <h2 className="ls-title mb-6">{industries.title}</h2>
+          <h2 className="ls-title mb-6">
+            {industries.titleBefore && industries.titleHighlight ? (
+              <>
+                {industries.titleBefore}{" "}
+                <span className="ls-title-highlight">
+                  {industries.titleHighlight}
+                </span>
+              </>
+            ) : (
+              industries.title
+            )}
+          </h2>
           <div className="flex items-center justify-center gap-3 mb-6">
             <div className="h-[1px] w-12 bg-[#c5a059]"></div>
             <div className="w-2 h-2 border border-[#c5a059] rotate-45"></div>
             <div className="h-[1px] w-12 bg-[#c5a059]"></div>
           </div>
-          <p className="text-gray-500 text-[16px] leading-relaxed">
+          <p className="text-[#3d3d3d] text-base sm:text-[17px] font-medium leading-relaxed">
             {industries.description}
           </p>
         </div>
@@ -56,7 +67,7 @@ export default function IndustriesContent(
                       className="text-[#0a2f2c] group-hover:text-white transition-colors duration-300"
                     />
                   </div>
-                  <h3 className="font-serif font-bold text-[19px] text-[#0a2f2c] leading-tight group-hover:text-[#c5a059] transition-colors duration-300">
+                  <h3 className="font-serif font-bold text-[20px] sm:text-[21px] text-[#0a2f2c] leading-tight group-hover:text-[#c5a059] transition-colors duration-300">
                     {industry.title}
                   </h3>
                 </div>

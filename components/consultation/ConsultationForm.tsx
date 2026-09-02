@@ -1,124 +1,166 @@
 "use client";
 
-import { Calendar, ChevronDown } from "lucide-react";
-import { site as lawseraData } from "@/data";
+import { ChevronDown } from "lucide-react";
+import { site } from "@/data";
 
 export default function ConsultationForm() {
+  const form =
+    (site.consultation as { form?: { title?: string; intro?: string; submitLabel?: string } })
+      .form || {};
+  const practiceOptions =
+    site.contact?.form?.practiceAreaOptions || [
+      { value: "business", label: "Business Law" },
+      { value: "family", label: "Family Law" },
+      { value: "criminal", label: "Criminal Law" },
+      { value: "real-estate", label: "Real Estate Law" },
+    ];
+  const forms = site.ui.forms;
+
+  const fieldClass =
+    "flex-1 w-full border border-gray-200 rounded-md px-4 py-3 text-[14px] outline-none focus:border-[#c5a059] focus:ring-1 focus:ring-[#c5a059]/40 transition-all bg-white";
+
   return (
-    <div className="bg-white border border-gray-200 rounded-lg p-8 shadow-sm h-full">
-      
-      {/* Form Header */}
-      <h3 className="text-2xl font-serif font-bold text-[#111111] mb-4">
-        Consultation Details
+    <div className="h-full p-6 sm:p-8 lg:p-10 lg:border-r border-gray-200">
+      <h3 className="text-[22px] sm:text-2xl font-serif font-bold text-[#0a2f2c] mb-3">
+        {form.title || "Consultation Details"}
       </h3>
-      <div className="w-full h-[1px] bg-gray-100 mb-4"></div>
-      <p className="text-gray-600 text-[13px] font-medium leading-relaxed mb-8">
-        Please fill out the form below and our team will get back to you to confirm your appointment.
+      <div className="w-full h-px bg-gray-100 mb-4" />
+      <p className="text-[#555555] text-[13px] sm:text-[14px] leading-relaxed mb-8">
+        {form.intro ||
+          "Please fill out the form below and our team will get back to you to confirm your appointment."}
       </p>
 
-      {/* Form Layout */}
-      <form className="space-y-5">
-        
-        {/* Full Name */}
-        <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
-          <label className="text-[13px] font-bold text-[#111111] sm:w-1/3">{lawseraData.ui.forms.fullName}</label>
+      <form className="space-y-5" onSubmit={(e) => e.preventDefault()}>
+        <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6">
+          <label className="text-[13px] font-semibold text-[#0a2f2c] sm:w-[34%] shrink-0">
+            {forms.fullName}
+          </label>
           <input
             type="text"
             placeholder="Enter your full name"
-            className="flex-1 w-full border border-gray-200 rounded-md px-4 py-3 text-[14px] outline-none focus:border-[#cda872] focus:ring-1 focus:ring-[#cda872] transition-all bg-[#fafafa]"
+            className={fieldClass}
+            required
           />
         </div>
 
-        {/* Email Address */}
-        <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
-          <label className="text-[13px] font-bold text-[#111111] sm:w-1/3">{lawseraData.ui.forms.emailAddress}</label>
+        <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6">
+          <label className="text-[13px] font-semibold text-[#0a2f2c] sm:w-[34%] shrink-0">
+            {forms.emailAddress}
+          </label>
           <input
             type="email"
             placeholder="Enter your email address"
-            className="flex-1 w-full border border-gray-200 rounded-md px-4 py-3 text-[14px] outline-none focus:border-[#cda872] focus:ring-1 focus:ring-[#cda872] transition-all bg-[#fafafa]"
+            className={fieldClass}
+            required
           />
         </div>
 
-        {/* Phone Number */}
-        <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
-          <label className="text-[13px] font-bold text-[#111111] sm:w-1/3">{lawseraData.ui.forms.phoneNumber}</label>
+        <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6">
+          <label className="text-[13px] font-semibold text-[#0a2f2c] sm:w-[34%] shrink-0">
+            {forms.phoneNumber}
+          </label>
           <input
             type="tel"
             placeholder="Enter your phone number"
-            className="flex-1 w-full border border-gray-200 rounded-md px-4 py-3 text-[14px] outline-none focus:border-[#cda872] focus:ring-1 focus:ring-[#cda872] transition-all bg-[#fafafa]"
+            className={fieldClass}
+            required
           />
         </div>
 
-        {/* Practice Area */}
-        <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
-          <label className="text-[13px] font-bold text-[#111111] sm:w-1/3">{lawseraData.ui.forms.practiceArea}</label>
+        <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6">
+          <label className="text-[13px] font-semibold text-[#0a2f2c] sm:w-[34%] shrink-0">
+            {forms.practiceArea}
+          </label>
           <div className="flex-1 w-full relative">
-            <select className="w-full border border-gray-200 rounded-md px-4 py-3 text-[14px] outline-none focus:border-[#cda872] focus:ring-1 focus:ring-[#cda872] transition-all bg-[#fafafa] appearance-none text-gray-500">
-              <option value="">{lawseraData.ui.forms.selectPracticeArea}</option>
-              <option value="business">Business Law</option>
-              <option value="family">Family Law</option>
-              <option value="criminal">Criminal Law</option>
+            <select className={`${fieldClass} appearance-none text-gray-500`}>
+              <option value="">{forms.selectPracticeArea}</option>
+              {practiceOptions.map(
+                (opt: { value: string; label: string }) => (
+                  <option key={opt.value} value={opt.value}>
+                    {opt.label}
+                  </option>
+                ),
+              )}
             </select>
-            <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none" size={16} />
+            <ChevronDown
+              className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none"
+              size={16}
+            />
           </div>
         </div>
 
-        {/* Preferred Date */}
-        <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
-          <label className="text-[13px] font-bold text-[#111111] sm:w-1/3">{lawseraData.ui.forms.preferredDate}</label>
+        <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6">
+          <label className="text-[13px] font-semibold text-[#0a2f2c] sm:w-[34%] shrink-0">
+            {forms.preferredDate}
+          </label>
           <div className="flex-1 w-full relative">
             <input
-              type="text"
-              placeholder="Select date"
-              className="w-full border border-gray-200 rounded-md px-4 py-3 text-[14px] outline-none focus:border-[#cda872] focus:ring-1 focus:ring-[#cda872] transition-all bg-[#fafafa]"
+              type="date"
+              className={`${fieldClass} text-gray-600`}
+              required
             />
-            <Calendar className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none" size={16} />
           </div>
         </div>
 
-        {/* Preferred Time */}
-        <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
-          <label className="text-[13px] font-bold text-[#111111] sm:w-1/3">{lawseraData.ui.forms.preferredTime}</label>
+        <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6">
+          <label className="text-[13px] font-semibold text-[#0a2f2c] sm:w-[34%] shrink-0">
+            {forms.preferredTime}
+          </label>
           <div className="flex-1 w-full relative">
-            <select className="w-full border border-gray-200 rounded-md px-4 py-3 text-[14px] outline-none focus:border-[#cda872] focus:ring-1 focus:ring-[#cda872] transition-all bg-[#fafafa] appearance-none text-gray-500">
-              <option value="">{lawseraData.ui.forms.selectTime}</option>
+            <select className={`${fieldClass} appearance-none text-gray-500`}>
+              <option value="">{forms.selectTime}</option>
               <option value="morning">Morning (9AM - 12PM)</option>
               <option value="afternoon">Afternoon (1PM - 4PM)</option>
+              <option value="evening">Evening (4PM - 6PM)</option>
             </select>
-            <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none" size={16} />
+            <ChevronDown
+              className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none"
+              size={16}
+            />
           </div>
         </div>
 
-        {/* Briefly Describe Your Case */}
-        <div className="flex flex-col gap-2 pt-2">
-          <label className="text-[13px] font-bold text-[#111111]">{lawseraData.ui.forms.briefDescription}</label>
+        <div className="flex flex-col gap-2 pt-1">
+          <label className="text-[13px] font-semibold text-[#0a2f2c]">
+            {forms.briefDescription}
+          </label>
           <textarea
             placeholder="Tell us more about your legal matter (optional)"
             rows={4}
-            className="w-full border border-gray-200 rounded-md px-4 py-3 text-[14px] outline-none focus:border-[#cda872] focus:ring-1 focus:ring-[#cda872] transition-all bg-[#fafafa] resize-none"
-          ></textarea>
+            className={`${fieldClass} resize-none`}
+          />
         </div>
 
-        {/* Privacy Policy Checkbox */}
-        <div className="flex items-start gap-3 pt-2">
+        <div className="flex items-start gap-3 pt-1">
           <input
             type="checkbox"
             id="privacy"
-            className="mt-1 w-4 h-4 rounded border-gray-300 text-[#0a2f2c] focus:ring-[#0a2f2c] cursor-pointer"
+            className="mt-1 w-4 h-4 rounded border-gray-300 text-[#0a2f2c] focus:ring-[#0a2f2c] cursor-pointer accent-[#0a2f2c]"
+            required
           />
-          <label htmlFor="privacy" className="text-[12px] font-medium text-gray-600 leading-relaxed cursor-pointer select-none">{lawseraData.ui.forms.iAgreeTo}<span className="text-[#d87d2b]">{lawseraData.ui.forms.privacyPolicy}</span>{lawseraData.ui.forms.allowInfoUse}</label>
+          <label
+            htmlFor="privacy"
+            className="text-[12px] sm:text-[13px] text-[#555] leading-relaxed cursor-pointer select-none"
+          >
+            {forms.iAgreeTo}
+            <span className="text-[#c5a059] font-medium">
+              {forms.privacyPolicy}
+            </span>
+            {forms.allowInfoUse}
+          </label>
         </div>
 
-        {/* Submit Button */}
-        <div className="pt-4">
+        <div className="pt-3">
           <button
-            type="button"
-            className="w-full sm:w-auto px-8 py-3.5 bg-[#0a2f2c] text-white text-[12px] font-bold uppercase tracking-wider rounded-sm hover:bg-[#0d3b38] transition-colors"
-          >{lawseraData.ui.buttons.requestConsultation}</button>
+            type="submit"
+            className="w-full py-3.5 bg-[#0a2f2c] hover:bg-[#0d3b38] text-white text-[12px] sm:text-[13px] font-bold uppercase tracking-[0.14em] rounded-sm transition-colors"
+          >
+            {form.submitLabel ||
+              site.ui.buttons.requestConsultation ||
+              "REQUEST CONSULTATION"}
+          </button>
         </div>
-
       </form>
-
     </div>
   );
 }

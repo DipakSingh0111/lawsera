@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { site, getEventBySlug } from "@/data";
+import { buildBreadcrumbs, getEventBySlug, pageBannerTitle, site } from "@/data";
 import PageBanner from "@/components/common/PageBanner";
 import EventRegisterContent from "@/components/events/EventRegisterContent";
 
@@ -23,17 +23,19 @@ export default async function EventRegisterPage({
     notFound();
   }
 
-  const breadcrumbs = [
-    { label: "Home", href: "/" },
-    { label: "Events", href: "/events" },
-    { label: (event as any).title, href: `/events/${resolvedParams.slug}` },
-    { label: "Register" },
-  ];
+  const breadcrumbs = buildBreadcrumbs(
+    { label: pageBannerTitle("events", "Events"), href: "/events" },
+    {
+      label: (event as any).title,
+      href: `/events/${resolvedParams.slug}`,
+    },
+    { label: "Register" }
+  );
 
   return (
     <main className="min-h-screen bg-[#fcfaf7]">
       <PageBanner
-        title="Event Registration"
+        title={pageBannerTitle("event-register", "Event Registration")}
         breadcrumbs={breadcrumbs}
         backgroundImage={(event as any).image}
       />

@@ -30,8 +30,8 @@ export default function ContactInfo() {
 
       <div className="space-y-7 mt-10 sm:mt-12">
         <div className="flex items-start gap-4">
-          <div className="w-12 h-12 rounded-full border border-[#c59a63]/55 flex items-center justify-center text-[#c59a63] shrink-0">
-            <MapPin size={22} strokeWidth={1.5} />
+          <div className="w-16 h-16 rounded-full border border-[#c59a63]/55 flex items-center justify-center text-[#c59a63] shrink-0">
+            <MapPin size={26} strokeWidth={1.5} />
           </div>
           <div className="pt-1">
             <h4 className="text-[15px] font-sans font-bold text-[#111111] mb-1.5">
@@ -44,8 +44,8 @@ export default function ContactInfo() {
         </div>
 
         <div className="flex items-start gap-4">
-          <div className="w-12 h-12 rounded-full border border-[#c59a63]/55 flex items-center justify-center text-[#c59a63] shrink-0">
-            <Phone size={22} strokeWidth={1.5} />
+          <div className="w-16 h-16 rounded-full border border-[#c59a63]/55 flex items-center justify-center text-[#c59a63] shrink-0">
+            <Phone size={26} strokeWidth={1.5} />
           </div>
           <div className="pt-1">
             <h4 className="text-[15px] font-sans font-bold text-[#111111] mb-1.5">
@@ -62,8 +62,8 @@ export default function ContactInfo() {
         </div>
 
         <div className="flex items-start gap-4">
-          <div className="w-12 h-12 rounded-full border border-[#c59a63]/55 flex items-center justify-center text-[#c59a63] shrink-0">
-            <Mail size={22} strokeWidth={1.5} />
+          <div className="w-16 h-16 rounded-full border border-[#c59a63]/55 flex items-center justify-center text-[#c59a63] shrink-0">
+            <Mail size={26} strokeWidth={1.5} />
           </div>
           <div className="pt-1">
             <h4 className="text-[15px] font-sans font-bold text-[#111111] mb-1.5">
@@ -80,8 +80,8 @@ export default function ContactInfo() {
         </div>
 
         <div className="flex items-start gap-4">
-          <div className="w-12 h-12 rounded-full border border-[#c59a63]/55 flex items-center justify-center text-[#c59a63] shrink-0">
-            <Clock size={22} strokeWidth={1.5} />
+          <div className="w-16 h-16 rounded-full border border-[#c59a63]/55 flex items-center justify-center text-[#c59a63] shrink-0">
+            <Clock size={26} strokeWidth={1.5} />
           </div>
           <div className="pt-1">
             <h4 className="text-[15px] font-sans font-bold text-[#111111] mb-1.5">

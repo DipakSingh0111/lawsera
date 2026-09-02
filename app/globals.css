@@ -22,7 +22,7 @@
 }
 
 :root {
-  --background: #ffffff;
+  --background: #f7f5f2;
   --foreground: #1a1a1a;
 }
 
@@ -30,6 +30,7 @@ html {
   scroll-behavior: smooth;
   overflow-x: clip;
   scroll-padding-top: 96px;
+  background: var(--background);
 }
 
 body {
@@ -77,6 +78,30 @@ body {
 
 .ls-section-sm {
   @apply py-8 lg:py-10;
+}
+
+/* Inner page banner — fixed consistent height sitewide */
+.ls-page-banner {
+  @apply relative flex items-center;
+  min-height: 200px;
+  padding-top: 2.5rem;
+  padding-bottom: 2.5rem;
+}
+
+@media (min-width: 640px) {
+  .ls-page-banner {
+    min-height: 220px;
+    padding-top: 2.75rem;
+    padding-bottom: 2.75rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .ls-page-banner {
+    min-height: 240px;
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+  }
 }
 
 /* Shared interactive polish */

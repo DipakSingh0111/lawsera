@@ -18,7 +18,7 @@ export default function PublicationsContent(
             <Link
               key={item.id}
               href={`/publications/${item.slug}`}
-              className="group bg-white rounded-2xl overflow-hidden shadow-[0_8px_30px_rgba(0,0,0,0.04)] border border-gray-100/80 hover:shadow-[0_14px_40px_rgba(0,0,0,0.08)] transition-all duration-300 flex flex-col"
+              className="group bg-white rounded-2xl overflow-hidden shadow-[0_8px_30px_rgba(0,0,0,0.04)] border border-gray-100/80 hover:shadow-[0_14px_40px_rgba(0,0,0,0.08)] transition-all duration-300 flex flex-col h-full"
             >
               {/* Image + badge */}
               <div className="relative w-full h-[200px] sm:h-[210px] overflow-hidden bg-gray-100">
@@ -36,23 +36,23 @@ export default function PublicationsContent(
 
               {/* Body */}
               <div className="p-5 sm:p-6 flex flex-col flex-1">
-                <h3 className="text-lg sm:text-xl font-serif font-bold text-[#0a2f2c] leading-snug group-hover:text-[#cda872] transition-colors">
+                <h3 className="text-lg sm:text-xl font-serif font-bold text-[#0a2f2c] leading-snug min-h-[3.25rem] sm:min-h-[3.5rem] line-clamp-2 group-hover:text-[#cda872] transition-colors">
                   {item.title}
                 </h3>
 
                 {/* Short gold underline under title */}
-                <span className="mt-3 mb-4 block w-12 h-[2px] bg-[#d4a017]" />
+                <span className="mt-3 mb-4 block w-12 h-[2px] bg-[#d4a017] shrink-0" />
 
-                <div className="flex items-center gap-2 text-[#c47a2c] text-base mb-3">
+                <div className="flex items-center gap-2 text-[#c47a2c] text-base mb-3 shrink-0">
                   <Calendar size={15} strokeWidth={1.75} />
                   <span className="font-medium">{item.date}</span>
                 </div>
 
-                <p className="text-gray-500 text-base leading-relaxed font-light flex-1">
+                <p className="text-gray-500 text-base leading-relaxed font-light min-h-[4.75rem] line-clamp-3">
                   {item.description}
                 </p>
 
-                <div className="mt-5 flex justify-end">
+                <div className="mt-auto pt-5 flex justify-end">
                   <span className="w-8 h-8 rounded-full flex items-center justify-center text-[#0a2f2c] group-hover:text-[#cda872] transition-colors">
                     <ArrowRight size={18} strokeWidth={2} />
                   </span>

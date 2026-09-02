@@ -1,17 +1,19 @@
 import PageBanner from "@/components/common/PageBanner";
-import { getPageBanner, site } from "@/data";
+import { buildBreadcrumbs, pageBannerTitle } from "@/data";
 import CaseStudyContent from "@/components/caseStudy/CaseStudyContent";
 
 export default function CaseStudyPage() {
-  const breadcrumbs = [
-    { label: "Home", href: "/" },
+  const breadcrumbs = buildBreadcrumbs(
     { label: "About Us", href: "/about" },
-    { label: getPageBanner("case-study").title || "Case Study" },
-  ];
+    { label: pageBannerTitle("case-study", "Case Study") }
+  );
 
   return (
     <main>
-      <PageBanner title={getPageBanner("case-study").title || "Case Study"} breadcrumbs={breadcrumbs} />
+      <PageBanner
+        title={pageBannerTitle("case-study", "Case Study")}
+        breadcrumbs={breadcrumbs}
+      />
       <CaseStudyContent />
     </main>
   );

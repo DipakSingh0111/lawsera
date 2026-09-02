@@ -1,165 +1,17 @@
 "use client";
 
-import type { SVGProps } from "react";
+import Image from "next/image";
 import { motion } from "framer-motion";
-import { site, type SectionProps, type OurApproachData } from "@/data";
+import { getIcon, site, type SectionProps, type OurApproachData } from "@/data";
 
 const GOLD = "#c5a059";
-const GREEN = "#0a2f2c";
 
-type IconProps = SVGProps<SVGSVGElement>;
-
-/** Document + magnifying glass — matches screenshot step 01 */
-function IconListen(props: IconProps) {
-  return (
-    <svg viewBox="0 0 48 48" fill="none" aria-hidden {...props}>
-      <rect
-        x="10"
-        y="8"
-        width="20"
-        height="28"
-        rx="2"
-        stroke="currentColor"
-        strokeWidth="1.6"
-      />
-      <path
-        d="M15 16h10M15 21h10M15 26h6"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-      />
-      <circle cx="30" cy="30" r="7" stroke="currentColor" strokeWidth="1.6" />
-      <path
-        d="M35 35l5 5"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-      />
-    </svg>
-  );
-}
-
-/** Strategy board with X / O / arrow — matches screenshot step 02 */
-function IconStrategize(props: IconProps) {
-  return (
-    <svg viewBox="0 0 48 48" fill="none" aria-hidden {...props}>
-      <rect
-        x="9"
-        y="9"
-        width="30"
-        height="30"
-        rx="2"
-        stroke="currentColor"
-        strokeWidth="1.6"
-      />
-      <path
-        d="M18 18l5 5M23 18l-5 5"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-      />
-      <circle cx="30" cy="20" r="3.2" stroke="currentColor" strokeWidth="1.6" />
-      <path
-        d="M16 32c6-1 10-4 14-10"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-        fill="none"
-      />
-      <path
-        d="M27 20l3.5 2.5L34 18"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        fill="none"
-      />
-    </svg>
-  );
-}
-
-/** Scales of justice — matches screenshot step 03 */
-function IconAction(props: IconProps) {
-  return (
-    <svg viewBox="0 0 48 48" fill="none" aria-hidden {...props}>
-      <path
-        d="M24 10v24"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-      />
-      <path
-        d="M14 16h20"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-      />
-      <path
-        d="M14 16l-6 12h12L14 16zM34 16l-6 12h12L34 16z"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinejoin="round"
-      />
-      <circle cx="14" cy="16" r="1.8" fill="currentColor" />
-      <circle cx="34" cy="16" r="1.8" fill="currentColor" />
-      <rect
-        x="19"
-        y="34"
-        width="10"
-        height="3"
-        rx="0.5"
-        stroke="currentColor"
-        strokeWidth="1.6"
-      />
-      <path
-        d="M16 40h16"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-      />
-    </svg>
-  );
-}
-
-/** Trophy cup — matches screenshot step 04 */
-function IconResults(props: IconProps) {
-  return (
-    <svg viewBox="0 0 48 48" fill="none" aria-hidden {...props}>
-      <path
-        d="M16 12h16v10c0 5.5-3.6 10-8 10s-8-4.5-8-10V12z"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M16 14H12c0 5 2.5 7.5 6 8.5M32 14h4c0 5-2.5 7.5-6 8.5"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-      />
-      <path
-        d="M24 32v4"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-      />
-      <path
-        d="M18 40h12"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-      />
-      <path
-        d="M20 36h8"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-      />
-    </svg>
-  );
-}
-
-const stepIcons = [IconListen, IconStrategize, IconAction, IconResults];
+const defaultStepIcons = [
+  "/icons/appro-listen.svg",
+  "/icons/appro-strategize.svg",
+  "/icons/appro-action.svg",
+  "/icons/appro-results.svg",
+];
 
 export default function OurApproachProcess({
   data,
@@ -204,13 +56,21 @@ export default function OurApproachProcess({
         <div className="relative">
           {/* Dashed connector through icon centers */}
           <div
-            className="hidden lg:block absolute top-[52px] left-[11%] right-[11%] border-t border-dashed z-0"
+            className="hidden lg:block absolute top-[56px] left-[11%] right-[11%] border-t border-dashed z-0"
             style={{ borderColor: `${GOLD}99` }}
           />
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8 relative z-10">
             {ourApproach.steps.map((step, index) => {
-              const Icon = stepIcons[index] ?? IconAction;
+              const iconSrc =
+                typeof step.icon === "string" && step.icon.startsWith("/")
+                  ? step.icon
+                  : defaultStepIcons[index];
+              const LucideIcon =
+                typeof step.icon === "string" && !step.icon.startsWith("/")
+                  ? getIcon(step.icon)
+                  : null;
+
               return (
                 <motion.div
                   key={step.number}
@@ -223,10 +83,26 @@ export default function OurApproachProcess({
                   {/* Icon circle + tip */}
                   <div className="relative mb-5">
                     <div
-                      className="w-[104px] h-[104px] rounded-full bg-[#faf8f5] flex items-center justify-center"
-                      style={{ border: `1.75px solid ${GOLD}` }}
+                      className="w-[112px] h-[112px] rounded-full bg-[#faf8f5] flex items-center justify-center"
+                      style={{ border: `2px solid ${GOLD}` }}
                     >
-                      <Icon width={40} height={40} className="text-[#c5a059]" />
+                      {iconSrc ? (
+                        <Image
+                          src={iconSrc}
+                          alt=""
+                          width={52}
+                          height={52}
+                          className="w-[52px] h-[52px] object-contain"
+                        />
+                      ) : (
+                        LucideIcon && (
+                          <LucideIcon
+                            size={52}
+                            strokeWidth={1.75}
+                            className="text-[#c5a059]"
+                          />
+                        )
+                      )}
                     </div>
                     <span
                       className="absolute -bottom-[5px] left-1/2 -translate-x-1/2 w-0 h-0 border-l-[6px] border-r-[6px] border-t-[7px] border-l-transparent border-r-transparent"

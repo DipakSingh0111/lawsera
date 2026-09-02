@@ -1,17 +1,18 @@
 import PageBanner from "@/components/common/PageBanner";
-import { getPageBanner, site } from "@/data";
+import { buildBreadcrumbs, pageBannerTitle } from "@/data";
 import TestimonialsContent from "@/components/testimonials/TestimonialsContent";
 
 export default function TestimonialsPage() {
-  const breadcrumbs = [
-    { label: "Home", href: "/" },
-    { label: "Services", href: "/services" },
-    { label: getPageBanner("testimonials").title || "Testimonials" },
-  ];
+  const breadcrumbs = buildBreadcrumbs({
+    label: pageBannerTitle("testimonials", "Testimonials"),
+  });
 
   return (
     <main>
-      <PageBanner title={getPageBanner("testimonials").title || "Testimonials"} breadcrumbs={breadcrumbs} />
+      <PageBanner
+        title={pageBannerTitle("testimonials", "Testimonials")}
+        breadcrumbs={breadcrumbs}
+      />
       <TestimonialsContent />
     </main>
   );

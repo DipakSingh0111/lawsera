@@ -2,9 +2,10 @@ import PageBanner from "@/components/common/PageBanner";
 import AboutUs from "@/components/common/AboutUs";
 import AboutStats from "@/components/aboutSections/AboutStats";
 import WhyChooseUs from "@/components/aboutSections/WhyChooseUs";
+import OurApproach from "@/components/aboutSections/OurApproach";
 import OurValues from "@/components/aboutSections/OurValues";
 import CallToAction from "@/components/aboutSections/CallToAction";
-import { getPageBanner, site } from "@/data";
+import { buildBreadcrumbs, getPageBanner, pageBannerTitle } from "@/data";
 
 export default function AboutPage() {
   const page = getPageBanner("about") as {
@@ -13,15 +14,14 @@ export default function AboutPage() {
     ctaLabel?: string;
   };
 
-  const breadcrumbs = [
-    { label: site.pages.homeLabel || "Home", href: "/" },
-    { label: page.title || "About Us" },
-  ];
+  const breadcrumbs = buildBreadcrumbs({
+    label: pageBannerTitle("about", "About Lawsera"),
+  });
 
   return (
     <main className="bg-white">
       <PageBanner
-        title={page.title || "About Lawsera"}
+        title={pageBannerTitle("about", "About Lawsera")}
         breadcrumbs={breadcrumbs}
       />
       <AboutUs
@@ -30,6 +30,7 @@ export default function AboutPage() {
       />
       <AboutStats />
       <WhyChooseUs />
+      <OurApproach />
       <OurValues />
       <CallToAction />
     </main>

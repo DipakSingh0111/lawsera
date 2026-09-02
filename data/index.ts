@@ -117,7 +117,7 @@ export const ui = {
 export type UIConfig = typeof ui;
 
 export type ServiceItem = (typeof sections.Services.variants.LawseraServices1.items)[number];
-export type ServiceDetail = any;
+export type ServiceDetail = any; 
 export type TeamMember = (typeof sections.Team.variants.LawseraTeam1.members)[number];
 export type TestimonialItem = (typeof sections.Testimonial.variants.LawseraTestimonial1.items)[number];
 export type BlogPost = (typeof sections.Blog.variants.LawseraBlog1.posts)[number];
@@ -196,4 +196,24 @@ export function getPageBanner(key: keyof typeof site.pages | string) {
     return entry;
   }
   return { title: typeof entry === "string" ? entry : String(key) };
+}
+
+export type BreadcrumbItem = {
+  label: string;
+  href?: string;
+};
+
+/** Always starts with Home — then any parent/current crumbs. */
+export function buildBreadcrumbs(
+  ...items: BreadcrumbItem[]
+): BreadcrumbItem[] {
+  return [
+    { label: site.pages.homeLabel || "Home", href: "/" },
+    ...items,
+  ];
+}
+
+/** Banner title from pages config with safe fallback. */
+export function pageBannerTitle(key: string, fallback?: string) {
+  return getPageBanner(key).title || fallback || key;
 }

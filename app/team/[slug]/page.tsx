@@ -3,7 +3,12 @@ import PageBanner, {
   type BreadcrumbItem,
 } from "@/components/common/PageBanner";
 import TeamDetailContent from "@/components/team/TeamDetailContent";
-import { getTeamMemberBySlug, getAllTeamSlugs } from "@/data";
+import {
+  buildBreadcrumbs,
+  getTeamMemberBySlug,
+  getAllTeamSlugs,
+  pageBannerTitle,
+} from "@/data";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -21,16 +26,18 @@ export default async function TeamDetailPage({ params }: PageProps) {
     notFound();
   }
 
-  const breadcrumbs: BreadcrumbItem[] = [
-    { label: "Home", href: "/" },
+  const breadcrumbs: BreadcrumbItem[] = buildBreadcrumbs(
     { label: "About Us", href: "/about" },
-    { label: "Our Team", href: "/team" },
-    { label: member.name },
-  ];
+    { label: pageBannerTitle("team", "Our Team"), href: "/team" },
+    { label: member.name }
+  );
 
   return (
     <main>
-      <PageBanner title="Team Details" breadcrumbs={breadcrumbs} />
+      <PageBanner
+        title={pageBannerTitle("team-detail", "Team Detail")}
+        breadcrumbs={breadcrumbs}
+      />
       <TeamDetailContent member={member} />
     </main>
   );

@@ -64,23 +64,6 @@ export default function EventsContent(
         {/* Top Bar */}
         <div className="flex flex-col md:flex-row justify-between items-center gap-6 mb-10 pb-6 border-b border-gray-200/60">
           
-          {/* Categories Tab */}
-          <div className="flex items-center gap-2 overflow-x-auto pb-1 -mx-1 px-1 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
-            {events.categories.map((cat: any) => (
-              <button
-                key={cat}
-                onClick={() => handleCategoryChange(cat)}
-                className={`px-5 py-2.5 rounded-sm text-[13px] font-bold transition-colors whitespace-nowrap shrink-0 ${
-                  categoryFilter === cat
-                    ? "bg-[#0a2f2c] text-white"
-                    : "bg-[#f5f2ec] text-gray-700 hover:bg-[#eae4d9]"
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
-          </div>
-
           {/* View Toggles */}
           <div className="flex items-center gap-2">
             <button
@@ -106,10 +89,32 @@ export default function EventsContent(
               <List size={20} />
             </button>
           </div>
+
+          {/* Categories Tab */}
+          <div className="flex items-center gap-2 overflow-x-auto pb-1 -mx-1 px-1 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+            {events.categories.map((cat: any) => (
+              <button
+                key={cat}
+                onClick={() => handleCategoryChange(cat)}
+                className={`px-5 py-2.5 rounded-sm text-[13px] font-bold transition-colors whitespace-nowrap shrink-0 ${
+                  categoryFilter === cat
+                    ? "bg-[#0a2f2c] text-white"
+                    : "bg-[#f5f2ec] text-gray-700 hover:bg-[#eae4d9]"
+                }`}
+              >
+                {cat}
+              </button>
+            ))}
+          </div>
         </div>
 
         <div className="flex flex-col lg:flex-row gap-10 lg:gap-12">
           
+          {/* Sidebar */}
+          <div className="w-full lg:w-[35%] xl:w-[30%]">
+            <EventsSidebar />
+          </div>
+
           {/* Main Posts Area */}
           <div className="w-full lg:w-[65%] xl:w-[70%]">
             {filteredItems.length > 0 ? (
@@ -136,11 +141,6 @@ export default function EventsContent(
                 No events found for this category.
               </div>
             )}
-          </div>
-
-          {/* Sidebar */}
-          <div className="w-full lg:w-[35%] xl:w-[30%]">
-            <EventsSidebar />
           </div>
 
         </div>

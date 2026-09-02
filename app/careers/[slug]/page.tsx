@@ -3,7 +3,12 @@ import PageBanner, {
   type BreadcrumbItem,
 } from "@/components/common/PageBanner";
 import JobDetailContent from "@/components/careers/JobDetailContent";
-import { getAllJobSlugs, getJobBySlug , getPageBanner } from "@/data";
+import {
+  buildBreadcrumbs,
+  getAllJobSlugs,
+  getJobBySlug,
+  pageBannerTitle,
+} from "@/data";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -21,15 +26,17 @@ export default async function CareerDetailPage({ params }: PageProps) {
     notFound();
   }
 
-  const breadcrumbs: BreadcrumbItem[] = [
-    { label: "Home", href: "/" },
-    { label: "Career", href: "/careers" },
-    { label: job.title },
-  ];
+  const breadcrumbs: BreadcrumbItem[] = buildBreadcrumbs(
+    { label: pageBannerTitle("careers", "Careers"), href: "/careers" },
+    { label: job.title }
+  );
 
   return (
     <main>
-      <PageBanner title={getPageBanner("career-detail").title || "Career Details"} breadcrumbs={breadcrumbs} />
+      <PageBanner
+        title={pageBannerTitle("career-detail", "Career Details")}
+        breadcrumbs={breadcrumbs}
+      />
       <JobDetailContent job={job} />
     </main>
   );

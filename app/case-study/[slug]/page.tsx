@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import PageBanner, { BreadcrumbItem } from "@/components/common/PageBanner";
 import CaseStudyDetailContent from "@/components/case-study/CaseStudyDetailContent";
-import { site , getPageBanner } from "@/data";
+import { buildBreadcrumbs, pageBannerTitle, site } from "@/data";
 
 interface PageProps {
   params: Promise<{
@@ -25,16 +25,18 @@ export default async function CaseStudyDetailPage({ params }: PageProps) {
     notFound();
   }
 
-  const breadcrumbs: BreadcrumbItem[] = [
-    { label: "Home", href: "/" },
+  const breadcrumbs: BreadcrumbItem[] = buildBreadcrumbs(
     { label: "About Us", href: "/about" },
-    { label: "Case Study", href: "/case-study" },
-    { label: caseStudy.title },
-  ];
+    { label: pageBannerTitle("case-study", "Case Study"), href: "/case-study" },
+    { label: caseStudy.title }
+  );
 
   return (
     <main>
-      <PageBanner title={getPageBanner("case-study-detail").title || "Case Study Detail"} breadcrumbs={breadcrumbs} />
+      <PageBanner
+        title={pageBannerTitle("case-study-detail", "Case Study Detail")}
+        breadcrumbs={breadcrumbs}
+      />
       <CaseStudyDetailContent caseStudy={caseStudy} />
     </main>
   );

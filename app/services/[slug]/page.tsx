@@ -1,9 +1,7 @@
 import { notFound } from "next/navigation";
 import PageBanner, { BreadcrumbItem } from "@/components/common/PageBanner";
 import ServiceDetailContent from "@/components/services/ServiceDetailContent";
-import { getServiceBySlug } from "@/data";
-
-
+import { buildBreadcrumbs, getServiceBySlug, pageBannerTitle } from "@/data";
 
 interface PageProps {
   params: Promise<{
@@ -19,15 +17,17 @@ export default async function ServiceDetailPage({ params }: PageProps) {
     notFound();
   }
 
-  const breadcrumbs: BreadcrumbItem[] = [
-    { label: "Home", href: "/" },
-    { label: "Services", href: "/services" },
-    { label: service.title },
-  ];
+  const breadcrumbs: BreadcrumbItem[] = buildBreadcrumbs(
+    { label: pageBannerTitle("services", "Our Services"), href: "/services" },
+    { label: service.title }
+  );
 
   return (
     <main>
-      <PageBanner title="Service Details" breadcrumbs={breadcrumbs} />
+      <PageBanner
+        title={pageBannerTitle("service-detail", "Service Detail")}
+        breadcrumbs={breadcrumbs}
+      />
       <ServiceDetailContent service={service} />
     </main>
   );

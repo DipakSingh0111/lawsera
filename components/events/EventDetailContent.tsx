@@ -297,10 +297,12 @@ export default function EventDetailContent({ event }: Props) {
                     <ArrowRight className="w-4 h-4" />
                   </button>
                 </form>
-                <div className="flex items-start gap-3 mt-6 p-4 bg-green-50 rounded-md">
-                  <Lock className="w-4 h-4 text-green-700 mt-0.5 shrink-0" />
-                  <p className="text-[11px] leading-relaxed text-green-800 font-medium">
-                    {lawseraData.ui.forms.yourInfoSafe}
+                <div className="flex items-start gap-3 mt-6">
+                  <Lock className="w-4 h-4 text-[#0a2f2c] mt-0.5 shrink-0" />
+                  <p className="text-[12px] sm:text-[13px] leading-relaxed text-gray-500">
+                    {lawseraData.events.labels?.yourInfoSafe ||
+                      lawseraData.ui.forms.yourInfoSafeMessage ||
+                      "Your information is safe with us. We will never share your details."}
                   </p>
                 </div>
               </div>
@@ -314,10 +316,16 @@ export default function EventDetailContent({ event }: Props) {
               <p className="text-gray-500 text-sm leading-relaxed mb-6">
                 {lawseraData.events.labels?.partnerWithUs}
               </p>
-              <button className="w-full bg-transparent border-2 border-[#0a2f2c] text-[#0a2f2c] hover:bg-[#0a2f2c] hover:text-white font-bold text-xs tracking-widest uppercase py-3.5 rounded transition-colors flex items-center justify-center gap-2">
+              <Link
+                href={
+                  (lawseraData.events.labels as { contactHref?: string })
+                    ?.contactHref || "/contact"
+                }
+                className="w-full bg-[#0a2f2c] hover:bg-[#0d3b38] text-white font-bold text-xs tracking-widest uppercase py-3.5 rounded transition-colors flex items-center justify-center gap-2"
+              >
                 {lawseraData.events.labels?.contactUs}
                 <ArrowRight className="w-4 h-4" />
-              </button>
+              </Link>
             </div>
           </aside>
         </div>

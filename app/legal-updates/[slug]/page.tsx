@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import PageBanner, { BreadcrumbItem } from "@/components/common/PageBanner";
 import LegalUpdateDetailContent from "@/components/legal-updates/LegalUpdateDetailContent";
-import { site , getPageBanner } from "@/data";
+import { buildBreadcrumbs, pageBannerTitle, site } from "@/data";
 
 interface PageProps {
   params: Promise<{
@@ -25,16 +25,24 @@ export default async function LegalUpdateDetailPage({ params }: PageProps) {
     notFound();
   }
 
-  const breadcrumbs: BreadcrumbItem[] = [
-    { label: "Home", href: "/" },
-    { label: "Legal Updates", href: "/legal-updates" },
-    { label: post.title },
-  ];
+  const breadcrumbs: BreadcrumbItem[] = buildBreadcrumbs(
+    {
+      label: pageBannerTitle("legal-updates", "Legal Updates"),
+      href: "/legal-updates",
+    },
+    { label: post.title }
+  );
 
   return (
     <main>
-      <PageBanner title={getPageBanner("legal-update-detail").title || "Legal Updates Detail"} breadcrumbs={breadcrumbs} />
-      <LegalUpdateDetailContent post={post} relatedPosts={site.legalUpdates.posts} />
+      <PageBanner
+        title={pageBannerTitle("legal-update-detail", "Legal Updates Detail")}
+        breadcrumbs={breadcrumbs}
+      />
+      <LegalUpdateDetailContent
+        post={post}
+        relatedPosts={site.legalUpdates.posts}
+      />
     </main>
   );
 }

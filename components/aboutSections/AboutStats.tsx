@@ -1,8 +1,61 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { motion, useInView, useMotionValue, useSpring } from "framer-motion";
+import { Fragment, useEffect, useRef } from "react";
 import { getIcon, site, SectionProps, AboutStatsData } from "@/data";
+
+const parseValue = (value: string) => {
+  if (!value) return { prefix: "", num: 0, suffix: "" };
+  const match = value.match(/^(\D*)(\d+)(\D*)$/);
+  if (match) {
+    return { prefix: match[1], num: parseInt(match[2], 10), suffix: match[3] };
+  }
+  return { prefix: "", num: 0, suffix: value };
+};
+
+function AnimatedCounter({
+  value,
+  prefix,
+  suffix,
+}: {
+  value: number;
+  prefix: string;
+  suffix: string;
+}) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const inView = useInView(ref, { once: true, margin: "-40px" });
+  const motionValue = useMotionValue(0);
+  const springValue = useSpring(motionValue, {
+    damping: 40,
+    stiffness: 80,
+  });
+
+  useEffect(() => {
+    if (inView) motionValue.set(value);
+  }, [inView, value, motionValue]);
+
+  useEffect(() => {
+    return springValue.on("change", (latest) => {
+      if (ref.current) {
+        ref.current.textContent = `${prefix}${Intl.NumberFormat("en-US").format(
+          Math.floor(latest),
+        )}`;
+      }
+    });
+  }, [springValue, prefix]);
+
+  return (
+    <span className="inline-flex items-baseline justify-center gap-0.5">
+      <span ref={ref}>
+        {prefix}0
+      </span>
+      {suffix ? (
+        <span className="text-[#cda872] font-serif font-bold">{suffix}</span>
+      ) : null}
+    </span>
+  );
+}
 
 export default function AboutStats({
   data,
@@ -11,54 +64,77 @@ export default function AboutStats({
   const items = aboutStats.items ?? [];
 
   return (
-    <section className="relative w-full overflow-hidden select-none">
-      {/* Split background: dark top / light bottom */}
+    <section className="relative w-full overflow-hidden bg-[#052821] text-white select-none">
       <div className="absolute inset-0 pointer-events-none" aria-hidden>
-        <div className="h-[52%] bg-[#0c1010]" />
-        <div className="h-[48%] bg-[#f7f4ef]" />
+        <div className="absolute inset-0 opacity-[0.08] bg-[url('/images/bannerbg.svg')] bg-cover bg-center" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#031a17] via-transparent to-[#031a17]" />
+        <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-[#cda872]/50 to-transparent" />
+        <div className="absolute bottom-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-[#cda872]/40 to-transparent" />
       </div>
 
-      <div className="ls-container relative z-10 py-16 lg:py-20">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-6 pt-8">
+      <div className="ls-container relative z-10 py-10 sm:py-12 lg:py-14">
+        <div className="flex flex-col lg:flex-row lg:items-stretch">
           {items.map((stat: any, index: number) => {
             const isCustomIcon =
               typeof stat.icon === "string" && stat.icon.startsWith("/");
             const Icon = !isCustomIcon ? getIcon(stat.icon) : null;
+            const parsed = parseValue(stat.value);
 
             return (
-              <motion.div
-                key={`${stat.label}-${index}`}
-                initial={{ opacity: 0, y: 28 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.45, delay: index * 0.08 }}
-                className="relative bg-white rounded-2xl px-6 pt-12 pb-7 shadow-[0_12px_36px_rgba(0,0,0,0.08)] border border-black/[0.03] flex flex-col items-center text-center"
-              >
-                {/* Icon circle overlapping top edge */}
-                <div className="absolute -top-8 left-1/2 -translate-x-1/2 w-[64px] h-[64px] rounded-full bg-[#c9b89a] text-white flex items-center justify-center shadow-[0_8px_20px_rgba(0,0,0,0.12)]">
-                  {isCustomIcon ? (
-                    <Image
-                      src={stat.icon}
-                      alt=""
-                      width={30}
-                      height={30}
-                      className="w-[30px] h-[30px] object-contain"
-                    />
-                  ) : (
-                    Icon && <Icon size={26} strokeWidth={1.5} />
-                  )}
-                </div>
+              <Fragment key={`${stat.label}-${index}`}>
+                <motion.div
+                  initial={{ opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.45, delay: index * 0.08 }}
+                  className={`group flex flex-1 flex-col items-center justify-center text-center px-5 sm:px-6 py-6 lg:py-2 ${
+                    index < items.length - 1
+                      ? "border-b border-[#cda872]/25 lg:border-b-0"
+                      : ""
+                  }`}
+                >
+                  <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full border border-[#cda872]/45 bg-[#0a3530] text-[#cda872] shadow-[0_0_0_4px_rgba(205,168,114,0.08)] transition-transform duration-300 group-hover:scale-105">
+                    {isCustomIcon ? (
+                      <Image
+                        src={stat.icon}
+                        alt=""
+                        width={26}
+                        height={26}
+                        className="h-[26px] w-[26px] object-contain brightness-0 invert sepia saturate-[8] hue-rotate-[5deg]"
+                      />
+                    ) : (
+                      Icon && <Icon size={26} strokeWidth={1.35} />
+                    )}
+                  </div>
 
-                <p className="text-[34px] sm:text-[36px] font-bold text-[#111111] tracking-tight leading-none mt-1">
-                  {stat.value}
-                </p>
+                  <p className="text-[42px] sm:text-[46px] lg:text-[52px] font-serif font-bold text-white tracking-tight leading-none">
+                    {parsed.num > 0 ? (
+                      <AnimatedCounter
+                        value={parsed.num}
+                        prefix={parsed.prefix}
+                        suffix={parsed.suffix}
+                      />
+                    ) : (
+                      stat.value
+                    )}
+                  </p>
 
-                <div className="mt-4 px-4 py-1.5 rounded-md bg-[#f3f1ed]">
-                  <p className="font-serif text-[15px] sm:text-base text-[#1a1a1a] font-medium whitespace-nowrap">
+                  <span className="mt-3 mb-3 block h-[2px] w-8 bg-[#cda872]/70" />
+
+                  <p className="text-[11px] sm:text-xs uppercase tracking-[0.18em] text-white/75 font-medium leading-snug">
                     {stat.label}
                   </p>
-                </div>
-              </motion.div>
+                </motion.div>
+
+                {index < items.length - 1 && (
+                  <div
+                    className="hidden lg:flex items-center shrink-0 px-1"
+                    aria-hidden
+                  >
+                    <div className="w-px h-24 bg-gradient-to-b from-transparent via-[#cda872]/55 to-transparent" />
+                  </div>
+                )}
+              </Fragment>
             );
           })}
         </div>

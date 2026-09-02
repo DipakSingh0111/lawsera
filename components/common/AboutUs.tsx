@@ -77,7 +77,7 @@ export default function AboutUs({ ctaHref, ctaLabel }: AboutUsProps) {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.45, delay: 0.25 }}
-                className="absolute top-[5%] right-0 z-30 flex items-center gap-2.5 sm:gap-3 bg-white pl-3 pr-4 sm:pl-3.5 sm:pr-5 py-2 sm:py-2.5 rounded-2xl shadow-[0_12px_32px_rgba(0,0,0,0.12)] border border-[#eee6d8]"
+                className="absolute top-[5%] right-0 z-30 flex items-center gap-2.5 sm:gap-3 bg-[#0a2f2c] pl-3 pr-4 sm:pl-3.5 sm:pr-5 py-2 sm:py-2.5 rounded-2xl shadow-[0_12px_32px_rgba(0,0,0,0.12)] border border-[#0a2f2c]"
               >
                 <Scale
                   size={22}
@@ -85,10 +85,10 @@ export default function AboutUs({ ctaHref, ctaLabel }: AboutUsProps) {
                   className="text-[#cda872] shrink-0"
                 />
                 <div className="leading-none">
-                  <p className="text-[20px] sm:text-[22px] font-serif font-bold text-[#1a1512]">
+                  <p className="text-[20px] sm:text-[22px] font-serif font-bold text-white">
                     {aboutUs.badge.value}
                   </p>
-                  <p className="text-[11px] sm:text-[12px] text-[#6b7280] font-medium mt-1">
+                  <p className="text-[11px] sm:text-[12px] text-white/75 font-medium mt-1">
                     {aboutUs.badge.label}
                   </p>
                 </div>
@@ -112,7 +112,11 @@ export default function AboutUs({ ctaHref, ctaLabel }: AboutUsProps) {
                   type="button"
                   onClick={() => setIsVideoOpen(true)}
                   aria-label="Play Video"
-                  whileHover={{ scale: 1.06 }}
+                  whileHover={{
+                    scale: 1.06,
+                    opacity: [1, 0.3, 1],
+                    transition: { duration: 0.6, repeat: Infinity, ease: "easeInOut" }
+                  }}
                   transition={{ duration: 0.2 }}
                   className="absolute z-40 left-0 top-[68%] -translate-x-1/2 -translate-y-1/2 w-[54px] h-[54px] sm:w-[60px] sm:h-[60px] rounded-full bg-white shadow-[0_10px_28px_rgba(0,0,0,0.18)] flex items-center justify-center cursor-pointer"
                 >

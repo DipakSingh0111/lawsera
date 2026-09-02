@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import PageBanner, { BreadcrumbItem } from "@/components/common/PageBanner";
 import ClientResourceDetailContent from "@/components/clientResource/ClientResourceDetailContent";
-import { site } from "@/data";
+import { buildBreadcrumbs, pageBannerTitle, site } from "@/data";
 
 interface PageProps {
   params: Promise<{
@@ -19,18 +19,21 @@ export async function generateStaticParams() {
 
 export default async function ClientResourceDetailPage({ params }: PageProps) {
   const { slug } = await params;
-  const resource = site.clientResource.popularResources.find((r: any) => r.slug === slug);
+  const resource = site.clientResource.popularResources.find(
+    (r: any) => r.slug === slug
+  );
 
   if (!resource) {
     notFound();
   }
 
-  const breadcrumbs: BreadcrumbItem[] = [
-    { label: "Home", href: "/" },
-    { label: "Services", href: "/services" },
-    { label: "Client Resource", href: "/client-resource" },
-    { label: resource.title },
-  ];
+  const breadcrumbs: BreadcrumbItem[] = buildBreadcrumbs(
+    {
+      label: pageBannerTitle("client-resource", "Client Resource"),
+      href: "/client-resource",
+    },
+    { label: resource.title }
+  );
 
   // Get recent/related resources (excluding the current one)
   const relatedResources = site.clientResource.popularResources
@@ -39,10 +42,13 @@ export default async function ClientResourceDetailPage({ params }: PageProps) {
 
   return (
     <main>
-      <PageBanner title="Client Resource Details" breadcrumbs={breadcrumbs} />
-      <ClientResourceDetailContent 
-        resource={resource} 
-        relatedResources={relatedResources} 
+      <PageBanner
+        title={pageBannerTitle("client-resource-detail", "Resource Detail")}
+        breadcrumbs={breadcrumbs}
+      />
+      <ClientResourceDetailContent
+        resource={resource}
+        relatedResources={relatedResources}
       />
     </main>
   );

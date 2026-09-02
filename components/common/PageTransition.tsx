@@ -1,30 +1,21 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
 import { usePathname } from "next/navigation";
-import { easeOut } from "@/lib/motion";
 
+/**
+ * Stable page shell — no fade-out on route change (avoids white flash).
+ * Keyed by pathname so React remounts page content cleanly.
+ */
 export default function PageTransition({
   children,
 }: {
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
-  const reduceMotion = useReducedMotion();
-
-  if (reduceMotion) {
-    return <div className="flex-1 flex flex-col">{children}</div>;
-  }
 
   return (
-    <motion.div
-      key={pathname}
-      initial={{ opacity: 0, y: 12 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.4, ease: easeOut }}
-      className="flex-1 flex flex-col"
-    >
+    <div key={pathname} className="flex-1 flex flex-col bg-[#f7f5f2]">
       {children}
-    </motion.div>
+    </div>
   );
 }

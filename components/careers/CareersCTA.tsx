@@ -28,10 +28,10 @@ export default function CareersCTA(
 
       {/* Text Content */}
       <div className="flex-1 text-center md:text-left relative z-10 md:ml-2 lg:ml-4 min-w-0">
-        <h3 className="text-[22px] sm:text-[26px] font-serif font-bold text-[#111111] mb-2">
+        <h3 className="text-[24px] sm:text-[28px] font-serif font-bold text-[#0a2f2c] mb-2 leading-snug">
           {careers.cta.title}
         </h3>
-        <p className="text-gray-600 text-[13px] sm:text-[14px] font-medium leading-relaxed max-w-[360px] mx-auto md:mx-0">
+        <p className="text-[#555] text-[15px] sm:text-base font-normal leading-[1.7] max-w-[380px] mx-auto md:mx-0">
           {careers.cta.description}
         </p>
       </div>

@@ -2,15 +2,15 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { motion, useInView, useMotionValue, useSpring } from "framer-motion";
 import {
   Scale,
   ArrowRight,
   ChevronLeft,
   ChevronRight,
-  Star,
 } from "lucide-react";
 import { FaQuoteLeft } from "react-icons/fa";
+import { useEffect, useRef } from "react";
 import { getIcon, site, SectionProps, TestimonialsData } from "@/data";
 import { Reveal } from "@/components/ui/Reveal";
 import { Swiper, SwiperSlide } from "swiper/react";
@@ -20,6 +20,48 @@ import "swiper/css/navigation";
 
 interface TestimonialsProps {
   hideFunFacts?: boolean;
+}
+
+const parseCount = (value: string) => {
+  if (!value) return { prefix: "", num: 0, suffix: "" };
+  const match = value.match(/^(\D*)(\d+)(\D*)$/);
+  if (match) {
+    return { prefix: match[1], num: parseInt(match[2], 10), suffix: match[3] };
+  }
+  return { prefix: "", num: 0, suffix: value };
+};
+
+function StatCounter({ value }: { value: string }) {
+  const { prefix, num, suffix } = parseCount(value);
+  const ref = useRef<HTMLSpanElement>(null);
+  const inView = useInView(ref, { once: true, margin: "-40px" });
+  const motionValue = useMotionValue(0);
+  const springValue = useSpring(motionValue, { damping: 40, stiffness: 80 });
+
+  useEffect(() => {
+    if (inView && num > 0) motionValue.set(num);
+  }, [inView, num, motionValue]);
+
+  useEffect(() => {
+    return springValue.on("change", (latest) => {
+      if (ref.current) {
+        ref.current.textContent = `${prefix}${Intl.NumberFormat("en-US").format(
+          Math.floor(latest),
+        )}`;
+      }
+    });
+  }, [springValue, prefix]);
+
+  if (num <= 0) return <>{value}</>;
+
+  return (
+    <span className="inline-flex items-baseline justify-center">
+      <span ref={ref}>
+        {prefix}0
+      </span>
+      {suffix ? <span className="text-[#cda872]">{suffix}</span> : null}
+    </span>
+  );
 }
 
 export default function Testimonials({
@@ -104,31 +146,31 @@ export default function Testimonials({
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.5, delay: index * 0.1 }}
-                    className="relative bg-white rounded-2xl p-8 pt-12 shadow-[0_15px_30px_rgba(0,0,0,0.06)] border border-gray-100 flex flex-col items-center text-center group hover:shadow-[0_20px_40px_rgba(205,168,114,0.15)] transition-all duration-300"
+                    className="relative bg-white rounded-xl px-6 pb-8 pt-12 border border-[#e8e2d8] flex flex-col items-center text-center group hover:border-[#cda872]/50 hover:shadow-[0_16px_36px_rgba(5,40,33,0.08)] transition-all duration-300"
                   >
-                    <div className="absolute -top-7 left-1/2 -translate-x-1/2 w-14 h-14 rounded-full bg-[#c9b89a] text-white flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300">
+                    <div className="absolute -top-7 left-1/2 -translate-x-1/2 w-14 h-14 rounded-full bg-[#052821] text-[#cda872] flex items-center justify-center border border-[#cda872]/40 shadow-[0_8px_20px_rgba(5,40,33,0.25)] group-hover:scale-105 transition-transform duration-300">
                       {isCustomIcon ? (
                         <Image
                           src={stat.icon}
                           alt=""
-                          width={28}
-                          height={28}
-                          className="w-7 h-7 object-contain"
+                          width={26}
+                          height={26}
+                          className="w-[26px] h-[26px] object-contain brightness-0 invert sepia saturate-[8] hue-rotate-[5deg]"
                         />
                       ) : (
-                        IconComp && <IconComp size={24} strokeWidth={1.5} />
+                        IconComp && <IconComp size={24} strokeWidth={1.4} />
                       )}
                     </div>
 
-                    <h3 className="text-4xl font-bold text-[#111111] mb-3 mt-1">
-                      {stat.count}
+                    <h3 className="text-[40px] sm:text-[42px] font-serif font-bold text-[#0a2f2c] mb-3 mt-1 leading-none tracking-tight">
+                      <StatCounter value={stat.count} />
                     </h3>
 
-                    <div className="px-4 py-1.5 rounded-md bg-[#faf8f5]">
-                      <p className="font-serif text-sm text-[#1a1a1a] font-medium">
-                        {stat.label}
-                      </p>
-                    </div>
+                    <span className="mb-3 block h-[2px] w-8 bg-[#cda872]/70" />
+
+                    <p className="font-serif text-sm text-[#3d3d3d] font-medium">
+                      {stat.label}
+                    </p>
                   </motion.div>
                 );
               })}
@@ -173,7 +215,7 @@ export default function Testimonials({
         {/* Description + Arrows */}
         <Reveal direction="up" delay={0.1} className="flex flex-col sm:flex-row items-center gap-4 mb-12 lg:mb-14 w-full">
           <div className="hidden sm:block flex-1" />
-          <p className="text-gray-500 text-base sm:text-base font-light text-center max-w-xl">
+          <p className="text-[#3d3d3d] text-base sm:text-[17px] font-medium text-center max-w-xl leading-relaxed">
             {testimonials.description}
           </p>
           <div className="flex-1 flex justify-center sm:justify-end gap-3">
@@ -227,7 +269,7 @@ export default function Testimonials({
                     />
                   </div>
 
-                  {/* Avatar + Name + Role + Stars */}
+                  {/* Avatar + Name + Role */}
                   <div className="flex items-center gap-4">
                     <div className="relative w-16 h-16 rounded-full overflow-hidden flex-shrink-0 border-2 border-[#cda872]/40">
                       <Image
@@ -241,19 +283,14 @@ export default function Testimonials({
                       <h3 className="text-lg font-serif font-bold text-[#111111] leading-tight">
                         {item.name}
                       </h3>
-                      <p className="ls-tagline mt-0.5 mb-2">
+                      <p className="ls-tagline mt-0.5">
                         {item.role}
                       </p>
-                      <div className="flex items-center gap-0.5 text-[#cda872]">
-                        {[...Array(item.rating)].map((_: any, i: number) => (
-                          <Star key={i} size={14} className="fill-current" />
-                        ))}
-                      </div>
                     </div>
                   </div>
 
                   {/* Quote text */}
-                  <p className="text-gray-600 text-base leading-relaxed font-light flex-1 overflow-hidden line-clamp-7">
+                  <p className="text-[#1a1a1a] text-base sm:text-[17px] leading-[1.75] font-serif font-medium text-justify flex-1 overflow-hidden line-clamp-7">
                     &ldquo;{item.quote}&rdquo;
                   </p>
                 </div>

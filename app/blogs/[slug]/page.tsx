@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import PageBanner, { BreadcrumbItem } from "@/components/common/PageBanner";
 import BlogDetailContent from "@/components/blogs/BlogDetailContent";
-import { site , getPageBanner } from "@/data";
+import { buildBreadcrumbs, pageBannerTitle, site } from "@/data";
 
 interface PageProps {
   params: Promise<{
@@ -28,15 +28,17 @@ export default async function BlogDetailPage({ params }: PageProps) {
   // Attach shared details
   blogPost.details = site.blogDetail.shared;
 
-  const breadcrumbs: BreadcrumbItem[] = [
-    { label: "Home", href: "/" },
-    { label: "Blog", href: "/blogs" },
-    { label: blogPost.title },
-  ];
+  const breadcrumbs: BreadcrumbItem[] = buildBreadcrumbs(
+    { label: pageBannerTitle("blogs", "Blogs"), href: "/blogs" },
+    { label: blogPost.title }
+  );
 
   return (
     <main>
-      <PageBanner title={getPageBanner("blog-detail").title || "Blogs Details"} breadcrumbs={breadcrumbs} />
+      <PageBanner
+        title={pageBannerTitle("blog-detail", "Blogs Details")}
+        breadcrumbs={breadcrumbs}
+      />
       <BlogDetailContent post={blogPost} recentPosts={site.blog.posts} />
     </main>
   );

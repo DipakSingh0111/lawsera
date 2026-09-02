@@ -7,9 +7,21 @@ import { site, type SectionProps, type LegalUpdateData } from "@/data";
 
 export default function LegalSidebar({
   data,
-}: SectionProps<LegalUpdateData> = {}) {
+  selectedCategory = "All Practice Areas",
+  onSelectCategory,
+}: SectionProps<LegalUpdateData> & {
+  selectedCategory?: string;
+  onSelectCategory?: (category: string) => void;
+} = {}) {
   const legalUpdates = data || site.legalUpdates;
   const labels = legalUpdates.labels;
+
+  const categories = Array.from(
+    new Set(legalUpdates.posts.map((p: any) => p.category).filter(Boolean))
+  ) as string[];
+
+  const toTitleCase = (str: string) =>
+    str.toLowerCase().replace(/\b\w/g, (s) => s.toUpperCase());
 
   return (
     <aside className="space-y-6 w-full lg:sticky lg:top-28">
@@ -46,20 +58,48 @@ export default function LegalSidebar({
           {labels?.practiceAreas}
         </h3>
         <ul className="space-y-1">
-          {legalUpdates.practiceAreas.map((area: string, index: number) => (
-            <li key={index}>
-              <Link
-                href="#"
-                className="flex items-center justify-between py-2.5 text-[14px] text-gray-600 font-medium hover:text-[#cda872] transition-colors group"
-              >
-                {area}
-                <ChevronRight
-                  size={15}
-                  className="text-gray-300 group-hover:text-[#cda872] transition-colors"
-                />
-              </Link>
-            </li>
-          ))}
+          <li>
+            <button
+              onClick={() => onSelectCategory?.("All Practice Areas")}
+              className={`w-full flex items-center justify-between py-2.5 text-[14px] font-medium transition-colors group ${
+                selectedCategory === "All Practice Areas"
+                  ? "text-[#cda872]"
+                  : "text-gray-600 hover:text-[#cda872]"
+              }`}
+            >
+              All Practice Areas
+              <ChevronRight
+                size={15}
+                className={`${
+                  selectedCategory === "All Practice Areas"
+                    ? "text-[#cda872]"
+                    : "text-gray-300 group-hover:text-[#cda872]"
+                } transition-colors`}
+              />
+            </button>
+          </li>
+          {categories.map((category) => {
+            const isSelected =
+              selectedCategory.toLowerCase() === category.toLowerCase();
+            return (
+              <li key={category}>
+                <button
+                  onClick={() => onSelectCategory?.(category)}
+                  className={`w-full flex items-center justify-between py-2.5 text-[14px] font-medium transition-colors group ${
+                    isSelected ? "text-[#cda872]" : "text-gray-600 hover:text-[#cda872]"
+                  }`}
+                >
+                  {toTitleCase(category)}
+                  <ChevronRight
+                    size={15}
+                    className={`${
+                      isSelected ? "text-[#cda872]" : "text-gray-300 group-hover:text-[#cda872]"
+                    } transition-colors`}
+                  />
+                </button>
+              </li>
+            );
+          })}
         </ul>
       </div>
 

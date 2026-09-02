@@ -1,17 +1,18 @@
 import PageBanner from "@/components/common/PageBanner";
-import { getPageBanner, site } from "@/data";
+import { buildBreadcrumbs, pageBannerTitle } from "@/data";
 import FaqSection from "@/components/FaqSection";
 
 export default function FaqsPage() {
-  const breadcrumbs = [
-    { label: "Home", href: "/" },
-    { label: "Services", href: "/services" },
-    { label: getPageBanner("faqs").title || "FAQ's" },
-  ];
+  const breadcrumbs = buildBreadcrumbs({
+    label: pageBannerTitle("faqs", "Faq's"),
+  });
 
   return (
     <main>
-      <PageBanner title={getPageBanner("faqs").title || "FAQ's"} breadcrumbs={breadcrumbs} />
+      <PageBanner
+        title={pageBannerTitle("faqs", "Faq's")}
+        breadcrumbs={breadcrumbs}
+      />
       <FaqSection />
     </main>
   );

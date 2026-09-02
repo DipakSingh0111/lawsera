@@ -26,20 +26,20 @@ export default function PopularResources(
               <div className="w-12 h-12 rounded-full bg-[#0a2f2c] text-[#cda872] flex items-center justify-center shrink-0">
                 {IconComponent && <IconComponent size={20} />}
               </div>
-              <h4 className="text-[17px] font-serif font-bold text-[#111111] leading-tight pt-1 group-hover:text-[#0a2f2c] transition-colors">
+              <h4 className="text-[17px] font-serif font-bold text-[#111111] leading-snug pt-1 min-h-[2.75rem] line-clamp-2 group-hover:text-[#0a2f2c] transition-colors">
                 {resource.title}
               </h4>
             </div>
 
             {/* Description */}
-            <p className="text-gray-500 text-[13px] font-medium leading-relaxed flex-1 mb-6">
+            <p className="text-gray-500 text-[13px] font-medium leading-relaxed min-h-[3.9rem] line-clamp-3 mb-6">
               {resource.description}
             </p>
 
             {/* Bottom Link */}
             <Link
               href={`/client-resource/${resource.slug}`}
-              className="inline-flex items-center gap-2 text-[#d87d2b] text-[13px] font-bold hover:text-[#b86b24] transition-colors"
+              className="inline-flex items-center gap-2 text-[#d87d2b] text-[13px] font-bold hover:text-[#b86b24] transition-colors mt-auto"
             >{lawseraData.ui.buttons.readMore}<ArrowRight size={16} />
             </Link>
           </div>

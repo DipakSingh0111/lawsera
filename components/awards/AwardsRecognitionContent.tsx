@@ -1,8 +1,13 @@
+"use client";
+
 import Image from "next/image";
-import Link from "next/link";
-import { Trophy, ArrowRight, Award } from "lucide-react";
+import { Trophy, Award, ChevronLeft, ChevronRight } from "lucide-react";
 import { getIcon, site, SectionProps, AwardsRecognitionData } from "@/data";
 import { Reveal, Stagger, StaggerItem } from "@/components/ui/Reveal";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Autoplay, Navigation } from "swiper/modules";
+import "swiper/css";
+import "swiper/css/navigation";
 
 function AwardSeal({
   label,
@@ -37,12 +42,9 @@ function AwardSeal({
   );
 }
 
-export default function AwardsRecognitionContent(
-  {
-    data: data,
-    className: className
-  }: SectionProps<AwardsRecognitionData> = {}
-) {
+export default function AwardsRecognitionContent({
+  data,
+}: SectionProps<AwardsRecognitionData> = {}) {
   const awardsRecognition = data || site.awardsRecognition;
   const { intro, stats, recentAwards, memberships } = awardsRecognition;
 
@@ -51,8 +53,11 @@ export default function AwardsRecognitionContent(
       {/* Intro */}
       <section className="w-full ls-section">
         <div className="ls-container">
-          <Reveal direction="up" className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-center">
-            <div className="lg:pr-8">
+          <Reveal
+            direction="up"
+            className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-stretch"
+          >
+            <div className="lg:pr-8 flex flex-col justify-center">
               <div className="flex items-center gap-3 mb-4">
                 <Trophy
                   size={15}
@@ -72,10 +77,10 @@ export default function AwardsRecognitionContent(
               </h2>
 
               <div className="mt-5 space-y-4 max-w-lg">
-                {intro.paragraphs.map((paragraph: any) => (
+                {intro.paragraphs.map((paragraph: string) => (
                   <p
                     key={paragraph}
-                    className="text-[#4a5560] text-[15px] leading-[1.75] font-light"
+                    className="text-[#4a5560] text-[15px] leading-[1.75] font-light text-justify"
                   >
                     {paragraph}
                   </p>
@@ -83,12 +88,12 @@ export default function AwardsRecognitionContent(
               </div>
             </div>
 
-            <div className="relative w-full aspect-[4/3] lg:aspect-[4/3] rounded-2xl overflow-hidden border-[3px] border-[#c5a059] shadow-[0_12px_40px_rgba(10,31,28,0.08)]">
+            <div className="relative w-full min-h-[280px] sm:min-h-[340px] lg:min-h-full rounded-2xl overflow-hidden border-[3px] border-[#c5a059] shadow-[0_12px_40px_rgba(10,31,28,0.08)] isolate">
               <Image
                 src={intro.image}
                 alt={intro.imageAlt}
                 fill
-                className="object-cover"
+                className="object-cover object-center"
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 priority
               />
@@ -132,61 +137,95 @@ export default function AwardsRecognitionContent(
         </div>
       </section>
 
-      {/* Recent Awards */}
+      {/* Recent Awards — slider */}
       <section className="w-full pb-14 lg:pb-20">
         <div className="ls-container">
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-10">
+          <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-10">
             <div>
               <h2 className="text-2xl sm:text-3xl font-serif font-bold text-[#0a1f1c]">
                 {recentAwards.title}
               </h2>
               <span className="mt-3 block w-12 h-[2px] bg-[#c5a059]" />
             </div>
-            <Link
-              href={recentAwards.viewAllHref}
-              className="inline-flex items-center gap-2 text-base font-semibold text-[#c5a059] hover:text-[#b08d45] transition-colors"
-            >
-              {recentAwards.viewAllLabel}
-              <ArrowRight size={15} />
-            </Link>
+            <div className="flex items-center gap-3">
+              <button
+                id="awards-prev"
+                type="button"
+                aria-label="Previous award"
+                className="w-10 h-10 rounded-full border border-[#c5a059]/50 text-[#c5a059] flex items-center justify-center hover:bg-[#c5a059] hover:text-white transition-colors"
+              >
+                <ChevronLeft size={18} />
+              </button>
+              <button
+                id="awards-next"
+                type="button"
+                aria-label="Next award"
+                className="w-10 h-10 rounded-full border border-[#c5a059]/50 text-[#c5a059] flex items-center justify-center hover:bg-[#c5a059] hover:text-white transition-colors"
+              >
+                <ChevronRight size={18} />
+              </button>
+            </div>
           </div>
 
-          <Stagger className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
+          <Swiper
+            modules={[Autoplay, Navigation]}
+            spaceBetween={20}
+            slidesPerView={1}
+            loop={recentAwards.items.length > 3}
+            speed={700}
+            autoplay={{
+              delay: 3500,
+              disableOnInteraction: false,
+            }}
+            navigation={{
+              prevEl: "#awards-prev",
+              nextEl: "#awards-next",
+            }}
+            breakpoints={{
+              640: { slidesPerView: 2 },
+              1024: { slidesPerView: 3 },
+              1280: { slidesPerView: 4 },
+            }}
+            className="!pb-2"
+          >
             {recentAwards.items.map((award: any) => (
-              <StaggerItem
-                key={award.id}
-                className="group bg-white rounded-xl border border-[#ebe6dc] shadow-[0_6px_20px_rgba(10,31,28,0.04)] px-4 py-6 flex flex-col items-center text-center hover:shadow-[0_10px_28px_rgba(197,160,89,0.14)] transition-shadow"
-              >
-                <div className="mb-5 flex justify-center w-full">
-                  {award.image ? (
-                    <div className="relative w-full h-[140px] rounded-lg overflow-hidden bg-[#fbfbfb] border border-gray-100 flex items-center justify-center p-3">
-                      <Image
-                        src={award.image}
-                        alt={award.title}
-                        fill
-                        className="object-contain p-2 group-hover:scale-105 transition-transform duration-500"
-                      />
-                    </div>
-                  ) : (
-                    <AwardSeal
-                      label={award.badgeLabel}
-                      sub={award.badgeSub}
-                      year={award.year}
-                    />
-                  )}
+              <SwiperSlide key={award.id} className="!h-auto">
+                <div className="group h-full bg-white rounded-xl border border-[#ebe6dc] shadow-[0_6px_20px_rgba(10,31,28,0.04)] px-4 pt-5 pb-5 flex flex-col items-center text-center overflow-hidden hover:shadow-[0_10px_28px_rgba(197,160,89,0.14)] transition-shadow">
+                  <div className="mb-3 flex justify-center w-full shrink-0">
+                    {award.image ? (
+                      <div className="relative w-full h-[120px] rounded-lg overflow-hidden bg-[#fbfbfb] border border-gray-100">
+                        <Image
+                          src={award.image}
+                          alt={award.title}
+                          fill
+                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                          className="object-contain p-3 group-hover:scale-105 transition-transform duration-500"
+                        />
+                      </div>
+                    ) : (
+                      <div className="h-[120px] flex items-center justify-center">
+                        <AwardSeal
+                          label={award.badgeLabel}
+                          sub={award.badgeSub}
+                          year={award.year}
+                        />
+                      </div>
+                    )}
+                  </div>
+
+                  <h3 className="text-[15px] font-bold text-[#0a1f1c] leading-snug line-clamp-2 w-full">
+                    {award.title}
+                  </h3>
+                  <p className="mt-1 text-xs text-gray-500 font-light leading-snug line-clamp-2 w-full">
+                    {award.organization}
+                  </p>
+                  <p className="mt-2 text-base font-semibold text-[#c5a059]">
+                    {award.year}
+                  </p>
                 </div>
-                <h3 className="text-[15px] font-bold text-[#0a1f1c] leading-snug">
-                  {award.title}
-                </h3>
-                <p className="mt-1.5 text-xs text-gray-500 font-light leading-snug">
-                  {award.organization}
-                </p>
-                <p className="mt-4 text-base font-semibold text-[#c5a059]">
-                  {award.year}
-                </p>
-              </StaggerItem>
+              </SwiperSlide>
             ))}
-          </Stagger>
+          </Swiper>
         </div>
       </section>
 
@@ -209,11 +248,11 @@ export default function AwardsRecognitionContent(
                     <span className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#0a1f1c] text-[#c5a059] flex items-center justify-center flex-shrink-0">
                       <Icon size={22} strokeWidth={1.35} />
                     </span>
-                    <div className="pt-0.5">
-                      <h3 className="text-base sm:text-lg font-serif font-bold text-[#0a1f1c] mb-1">
+                    <div className="pt-0.5 min-w-0 flex-1">
+                      <h3 className="text-base sm:text-lg font-serif font-bold text-[#0a1f1c] mb-1 leading-snug line-clamp-2 min-h-[1.75rem] sm:min-h-[2.25rem]">
                         {item.title}
                       </h3>
-                      <p className="text-[13px] sm:text-base text-gray-500 font-light leading-relaxed">
+                      <p className="text-[13px] sm:text-base text-gray-500 font-light leading-relaxed line-clamp-3">
                         {item.description}
                       </p>
                     </div>

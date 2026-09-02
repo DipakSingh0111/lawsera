@@ -34,7 +34,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} ${lawseraSerif.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col font-sans overflow-x-clip">
+      <body className="min-h-full flex flex-col font-sans overflow-x-clip bg-[#f7f5f2]">
         <SmoothScroll />
         <div className="sticky top-0 z-50">
           <Topbar />

@@ -253,16 +253,16 @@ export default function EventRegisterContent({ event }: Props) {
                   </>
                 ) : (
                   <>
-                    Complete Registration <ArrowRight className="w-4 h-4" />
+                    REGISTER NOW <ArrowRight className="w-4 h-4" />
                   </>
                 )}
               </button>
 
               {/* Security note */}
-              <div className="flex items-start gap-3 p-4 bg-green-50 rounded-lg">
-                <Lock className="w-4 h-4 text-green-700 mt-0.5 shrink-0" />
-                <p className="text-[11px] leading-relaxed text-green-800 font-medium">
-                  Your information is secure and will only be used for event communication purposes.
+              <div className="flex items-center gap-3 p-4 bg-green-50/70 border border-green-100 rounded-lg mt-4">
+                <Lock className="w-[18px] h-[18px] text-green-700 shrink-0" />
+                <p className="text-[13px] text-green-800 font-medium leading-snug">
+                  Your information is safe with us. We will never share your details.
                 </p>
               </div>
             </form>

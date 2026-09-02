@@ -1,7 +1,13 @@
 import { notFound } from "next/navigation";
 import PageBanner, { type BreadcrumbItem } from "@/components/common/PageBanner";
 import NewsDetailContent from "@/components/news/NewsDetailContent";
-import { getAllNewsSlugs, getNewsBySlug, site , getPageBanner } from "@/data";
+import {
+  buildBreadcrumbs,
+  getAllNewsSlugs,
+  getNewsBySlug,
+  pageBannerTitle,
+  site,
+} from "@/data";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -19,15 +25,17 @@ export default async function NewsDetailPage({ params }: PageProps) {
     notFound();
   }
 
-  const breadcrumbs: BreadcrumbItem[] = [
-    { label: "Home", href: "/" },
-    { label: "News & Media", href: "/news" },
-    { label: post.title },
-  ];
+  const breadcrumbs: BreadcrumbItem[] = buildBreadcrumbs(
+    { label: pageBannerTitle("news", "News & Media"), href: "/news" },
+    { label: post.title }
+  );
 
   return (
     <main>
-      <PageBanner title={getPageBanner("news-detail").title || "News Detail"} breadcrumbs={breadcrumbs} />
+      <PageBanner
+        title={pageBannerTitle("news-detail", "News Detail")}
+        breadcrumbs={breadcrumbs}
+      />
       <NewsDetailContent post={post} relatedPosts={site.newsMedia.posts} />
     </main>
   );

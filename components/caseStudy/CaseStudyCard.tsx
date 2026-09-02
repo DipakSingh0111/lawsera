@@ -14,7 +14,7 @@ interface CaseStudyCardProps {
 export default function CaseStudyCard({ item, viewMode }: CaseStudyCardProps) {
   if (viewMode === "list") {
     return (
-      <div className="flex flex-col md:flex-row bg-white overflow-hidden group shadow-sm hover:shadow-md transition-shadow duration-300">
+      <div className="flex flex-col md:flex-row bg-white overflow-hidden group shadow-[0_4px_20px_rgba(0,0,0,0.03)] hover:shadow-[0_8px_30px_rgba(0,0,0,0.06)] transition-shadow duration-300">
         {/* Left Image */}
         <div className="relative w-full md:w-[45%] lg:w-[40%] h-[250px] md:h-auto overflow-hidden">
           <Image
@@ -49,7 +49,7 @@ export default function CaseStudyCard({ item, viewMode }: CaseStudyCardProps) {
 
   // Grid View
   return (
-    <div className="flex flex-col bg-white overflow-hidden group shadow-sm hover:shadow-md transition-shadow duration-300 h-full">
+    <div className="flex flex-col bg-white overflow-hidden group shadow-[0_4px_20px_rgba(0,0,0,0.03)] hover:shadow-[0_8px_30px_rgba(0,0,0,0.06)] transition-shadow duration-300 h-full">
       {/* Top Image */}
       <div className="relative w-full h-[250px] overflow-hidden">
         <Image

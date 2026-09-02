@@ -29,7 +29,7 @@ export default function OfficeCard({ office }: OfficeCardProps) {
         
         {/* Map Pin and City Name */}
         <div className="flex items-center gap-1.5 text-[#cda872] mb-3">
-          <MapPin size={14} className="fill-current" />
+          <MapPin size={18} />
           <span className="ls-tagline">
             {office.city}
           </span>
@@ -48,14 +48,14 @@ export default function OfficeCard({ office }: OfficeCardProps) {
         {/* Contact Info */}
         <div className="space-y-3 mb-6">
           <div className="flex items-center gap-3 text-gray-700 text-[13px] font-medium">
-            <div className="w-6 h-6 rounded-full bg-[#0a2f2c] text-white flex items-center justify-center shrink-0">
-              <Phone size={11} className="fill-current" />
+            <div className="w-8 h-8 rounded-full bg-[#0a2f2c] text-white flex items-center justify-center shrink-0">
+              <Phone size={14} />
             </div>
             {office.phone}
           </div>
           <div className="flex items-center gap-3 text-gray-700 text-[13px] font-medium">
-            <div className="w-6 h-6 rounded-full bg-[#0a2f2c] text-white flex items-center justify-center shrink-0">
-              <Mail size={11} className="fill-current" />
+            <div className="w-8 h-8 rounded-full bg-[#0a2f2c] text-white flex items-center justify-center shrink-0">
+              <Mail size={14} />
             </div>
             {office.email}
           </div>

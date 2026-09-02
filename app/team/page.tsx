@@ -1,17 +1,19 @@
 import PageBanner from "@/components/common/PageBanner";
 import OurTeam from "@/components/OurTeam";
-import { getPageBanner } from "@/data";
+import { buildBreadcrumbs, pageBannerTitle } from "@/data";
 
 export default function TeamPage() {
-  const breadcrumbs = [
-    { label: "Home", href: "/" },
+  const breadcrumbs = buildBreadcrumbs(
     { label: "About Us", href: "/about" },
-    { label: getPageBanner("team").title || "team" },
-  ];
+    { label: pageBannerTitle("team", "Our Team") }
+  );
 
   return (
     <main>
-      <PageBanner title={getPageBanner("team").title || "Our Team"} breadcrumbs={breadcrumbs} />
+      <PageBanner
+        title={pageBannerTitle("team", "Our Team")}
+        breadcrumbs={breadcrumbs}
+      />
       <OurTeam />
     </main>
   );

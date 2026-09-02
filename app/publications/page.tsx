@@ -1,17 +1,18 @@
 import PageBanner from "@/components/common/PageBanner";
 import PublicationsContent from "@/components/publications/PublicationsContent";
-import { pages } from "@/data";
+import { buildBreadcrumbs, pageBannerTitle } from "@/data";
 
 export default function PublicationsPage() {
-  const breadcrumbs = [
-    { label: "Home", href: "/" },
-    { label: "Services", href: "/services" },
-    { label: pages['publications'].title || "Publications" },
-  ];
+  const breadcrumbs = buildBreadcrumbs({
+    label: pageBannerTitle("publications", "Publications"),
+  });
 
   return (
     <main>
-      <PageBanner title={pages['publications'].title} breadcrumbs={breadcrumbs} />
+      <PageBanner
+        title={pageBannerTitle("publications", "Publications")}
+        breadcrumbs={breadcrumbs}
+      />
       <PublicationsContent />
     </main>
   );

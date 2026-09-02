@@ -23,6 +23,17 @@ const socialIconMap: Record<string, IconType> = {
   pinterest: FaPinterestP,
 };
 
+function ColumnHeading({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="mb-6">
+      <h3 className="font-serif text-[22px] font-semibold text-white leading-tight">
+        {children}
+      </h3>
+      <span className="mt-2 block h-[2px] w-10 bg-[#c5a059]" />
+    </div>
+  );
+}
+
 export default function Footer() {
   const footer = site.footer;
   const contact = site.contact;
@@ -38,40 +49,46 @@ export default function Footer() {
 
   return (
     <footer className="w-full text-white font-sans">
-      {/* Main block */}
-      <div className="relative overflow-hidden bg-[#072825]">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12">
-          {/* LEFT — brand + hours */}
-          <div className="bg-[#0e3632] lg:col-span-4 py-8 px-4 sm:px-6 lg:px-8 lg:pr-12">
-            <div className="relative mb-7 h-14 w-[180px]">
+      {/* Main footer */}
+      <div className="relative overflow-hidden bg-[#052821]">
+        {/* Full-bleed left panel */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-y-0 left-0 hidden w-[34%] bg-[#153833] lg:block"
+        />
+
+        <div className="ls-container relative grid grid-cols-1 lg:grid-cols-12">
+          {/* LEFT — logo, tagline, working hours */}
+          <div className="bg-[#153833] px-0 py-12 lg:bg-transparent lg:col-span-4 lg:py-16 lg:pr-10 xl:pr-14">
+            <div className="relative mb-7 h-[58px] w-[200px]">
               {footer?.logo ? (
                 <Image
                   src={footer.logo}
                   alt={footer.logoAlt || "Lawsera"}
                   fill
                   className="object-contain object-left"
-                  sizes="180px"
+                  sizes="200px"
                 />
               ) : null}
             </div>
 
-            <p className="mb-9 max-w-[300px] text-[15px] leading-[1.8] text-white/70">
+            <p className="mb-10 max-w-[320px] text-[15px] leading-[1.75] text-white/75">
               {footer?.description}
             </p>
 
-            <h3 className="mb-3 font-serif text-[20px] font-semibold text-[#cda872]">
+            <h3 className="mb-4 font-serif text-[20px] font-bold text-white">
               {footer?.workingHoursTitle}
             </h3>
 
-            <ul className="max-w-[300px] text-[15px]">
+            <ul className="max-w-[320px] text-[15px]">
               {workingHours.map((item: any, index: number) => (
                 <li key={`${item.day}-${index}`}>
-                  <div className="flex items-center justify-between gap-4 py-[11px] text-white/90">
+                  <div className="flex items-center justify-between gap-4 py-3 text-white/90">
                     <span>{item.day}</span>
                     <span
                       className={
                         String(item.time).toLowerCase() === "closed"
-                          ? "text-white/50"
+                          ? "text-white/55"
                           : undefined
                       }
                     >
@@ -79,37 +96,37 @@ export default function Footer() {
                     </span>
                   </div>
                   {index < workingHours.length - 1 ? (
-                    <div className="border-b border-dashed border-white/20" />
+                    <div className="border-b border-dashed border-white/25" />
                   ) : null}
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* RIGHT — newsletter + columns + social */}
-          <div className="lg:col-span-8 py-12 lg:py-16 px-4 sm:px-6 lg:pl-8 xl:pl-12 lg:pr-8">
+          {/* RIGHT — newsletter, columns, social */}
+          <div className="px-0 py-12 lg:col-span-8 lg:py-16 lg:pl-8 xl:pl-12">
             {/* Newsletter */}
-            <div className="mb-12 flex flex-col justify-between gap-5 lg:mb-14 xl:flex-row xl:items-center">
-              <h2 className="max-w-[400px] font-serif text-[26px] font-semibold leading-[1.3] sm:text-[28px] lg:text-[30px]">
+            <div className="mb-12 flex flex-col gap-6 xl:mb-14 xl:flex-row xl:items-center xl:justify-between">
+              <h2 className="max-w-[420px] font-serif text-[26px] font-semibold leading-[1.35] text-white sm:text-[28px] lg:text-[30px]">
                 {footer?.newsletterTitle}
               </h2>
 
               <form
-                className="flex w-full max-w-[400px]"
+                className="flex w-full max-w-[420px] shrink-0"
                 onSubmit={(e) => e.preventDefault()}
               >
                 <input
                   type="email"
                   placeholder={footer?.newsletterPlaceholder || "Enter email"}
-                  className="h-[50px] min-w-0 flex-1 rounded-l-full border-0 bg-[#0c3531] px-5 text-[14px] text-white placeholder:text-white/45 focus:outline-none focus:ring-1 focus:ring-[#cda872]/50"
+                  className="h-[52px] min-w-0 flex-1 rounded-l-full border-0 bg-[#0e3834] px-5 text-[14px] text-white placeholder:text-white/40 focus:outline-none focus:ring-1 focus:ring-[#c5a059]/40"
                 />
                 <button
                   type="submit"
-                  className="inline-flex h-[50px] shrink-0 items-center gap-2.5 rounded-r-full bg-white px-5 text-[12px] font-bold uppercase tracking-wide text-[#072825] transition-colors hover:bg-[#cda872] hover:text-white"
+                  className="inline-flex h-[52px] shrink-0 items-center gap-2.5 rounded-r-full bg-white pl-5 pr-2 text-[12px] font-bold uppercase tracking-[0.08em] text-[#052821] transition-colors hover:bg-[#f5f0e8]"
                 >
                   <span>{footer?.newsletterButton || "Subscribe"}</span>
-                  <span className="inline-flex h-[22px] w-[22px] items-center justify-center rounded-full bg-[#cda872] text-white">
-                    <ArrowRight size={11} strokeWidth={2.75} />
+                  <span className="inline-flex h-[34px] w-[34px] items-center justify-center rounded-full bg-[#c5a059] text-white">
+                    <ArrowRight size={14} strokeWidth={2.5} />
                   </span>
                 </button>
               </form>
@@ -118,15 +135,13 @@ export default function Footer() {
             {/* 3 columns */}
             <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
               <div>
-                <h3 className="mb-5 inline-block border-b-2 border-[#cda872] pb-[6px] font-serif text-[20px] font-semibold lg:text-[22px]">
-                  {footer?.quickLinksTitle}
-                </h3>
-                <ul className="space-y-3.5 text-[15px] text-white/75">
+                <ColumnHeading>{footer?.quickLinksTitle}</ColumnHeading>
+                <ul className="space-y-3 text-[15px] text-white/75">
                   {quickLinks.map((link: any) => (
                     <li key={link.href}>
                       <Link
                         href={link.href}
-                        className="transition-colors hover:text-[#cda872]"
+                        className="transition-colors hover:text-[#c5a059]"
                       >
                         {link.label}
                       </Link>
@@ -136,15 +151,13 @@ export default function Footer() {
               </div>
 
               <div>
-                <h3 className="mb-5 inline-block border-b-2 border-[#cda872] pb-[6px] font-serif text-[20px] font-semibold lg:text-[22px]">
-                  {footer?.servicesTitle}
-                </h3>
-                <ul className="space-y-3.5 text-[15px] text-white/75">
+                <ColumnHeading>{footer?.servicesTitle}</ColumnHeading>
+                <ul className="space-y-3 text-[15px] text-white/75">
                   {serviceLinks.map((link: any) => (
                     <li key={link.href}>
                       <Link
                         href={link.href}
-                        className="transition-colors hover:text-[#cda872]"
+                        className="transition-colors hover:text-[#c5a059]"
                       >
                         {link.label}
                       </Link>
@@ -154,15 +167,13 @@ export default function Footer() {
               </div>
 
               <div>
-                <h3 className="mb-5 inline-block border-b-2 border-[#cda872] pb-[6px] font-serif text-[20px] font-semibold lg:text-[22px]">
-                  {footer?.infoTitle}
-                </h3>
-                <div className="space-y-5 text-[14px] text-white/75">
+                <ColumnHeading>{footer?.infoTitle}</ColumnHeading>
+                <div className="space-y-5 text-[14px] leading-relaxed text-white/75">
                   <div className="flex items-start gap-3.5">
-                    <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-[#0c3531] text-[#cda872]">
-                      <Phone size={16} strokeWidth={1.75} />
+                    <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-[4px] bg-[#0a2f2a] text-[#c5a059]">
+                      <Phone size={17} strokeWidth={1.75} />
                     </span>
-                    <div className="space-y-0.5 pt-0.5 leading-relaxed">
+                    <div className="space-y-0.5 pt-0.5">
                       {phones.map((phone: string) => (
                         <p key={phone}>{phone}</p>
                       ))}
@@ -170,10 +181,10 @@ export default function Footer() {
                   </div>
 
                   <div className="flex items-start gap-3.5">
-                    <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-[#0c3531] text-[#cda872]">
-                      <Mail size={16} strokeWidth={1.75} />
+                    <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-[4px] bg-[#0a2f2a] text-[#c5a059]">
+                      <Mail size={17} strokeWidth={1.75} />
                     </span>
-                    <div className="space-y-0.5 pt-0.5 leading-relaxed">
+                    <div className="space-y-0.5 pt-0.5">
                       {emails.map((email: string) => (
                         <p key={email}>{email}</p>
                       ))}
@@ -181,10 +192,10 @@ export default function Footer() {
                   </div>
 
                   <div className="flex items-start gap-3.5">
-                    <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-[#0c3531] text-[#cda872]">
-                      <MapPin size={16} strokeWidth={1.75} />
+                    <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-[4px] bg-[#0a2f2a] text-[#c5a059]">
+                      <MapPin size={17} strokeWidth={1.75} />
                     </span>
-                    <div className="space-y-0.5 pt-0.5 leading-relaxed">
+                    <div className="space-y-0.5 pt-0.5">
                       {addressLines.map((line: string) => (
                         <p key={line}>{line}</p>
                       ))}
@@ -195,23 +206,25 @@ export default function Footer() {
             </div>
 
             {/* Social */}
-            <div className="mt-12 flex justify-center border-t border-dashed border-white/20 pt-8">
-              <div className="flex items-center gap-3">
-                {socialLinks.map((link: any) => {
-                  const Icon = socialIconMap[link.icon] ?? FaFacebookF;
-                  return (
-                    <a
-                      key={link.platform}
-                      href={link.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex h-10 w-10 items-center justify-center rounded-full bg-[#0c3531] text-white/85 transition-colors hover:bg-[#cda872] hover:text-white"
-                      aria-label={link.platform}
-                    >
-                      <Icon size={14} />
-                    </a>
-                  );
-                })}
+            <div className="mt-12 border-t border-dashed border-white/20 pt-8 lg:mt-14">
+              <div className="flex justify-center">
+                <div className="flex items-center gap-3">
+                  {socialLinks.map((link: any) => {
+                    const Icon = socialIconMap[link.icon] ?? FaFacebookF;
+                    return (
+                      <a
+                        key={link.platform}
+                        href={link.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex h-10 w-10 items-center justify-center rounded-full bg-[#0e3834]/80 text-white/90 transition-colors hover:bg-[#c5a059] hover:text-white"
+                        aria-label={link.platform}
+                      >
+                        <Icon size={14} />
+                      </a>
+                    );
+                  })}
+                </div>
               </div>
             </div>
           </div>
@@ -219,15 +232,15 @@ export default function Footer() {
       </div>
 
       {/* Bottom bar */}
-      <div className="bg-[#050f0e] py-[14px] text-[14px] text-white/55">
+      <div className="bg-[#0a1614] py-4 text-[13px] text-white/50">
         <div className="ls-container flex flex-col items-center justify-between gap-3 sm:flex-row">
           <p>{footer?.copyright}</p>
-          <nav className="flex flex-wrap items-center justify-center gap-5 sm:gap-7">
+          <nav className="flex flex-wrap items-center justify-center gap-6 sm:gap-8">
             {bottomLinks.map((link: { label: string; href: string }) => (
               <Link
                 key={link.label}
                 href={link.href}
-                className="transition-colors hover:text-[#cda872]"
+                className="transition-colors hover:text-[#c5a059]"
               >
                 {link.label}
               </Link>

@@ -1,17 +1,19 @@
 import ClientResourceHero from "@/components/clientResource/ClientResourceHero";
 import ClientResourceContent from "@/components/clientResource/ClientResourceContent";
 import PageBanner from "@/components/common/PageBanner";
-import { getPageBanner } from "@/data";
+import { buildBreadcrumbs, pageBannerTitle } from "@/data";
+
 export default function ClientResource() {
-  const breadcrumbs = [
-    { label: "Home", href: "/" },
-    { label: "Services", href: "/services" },
-    { label: getPageBanner("client-resource").title || "Client Resource" },
-  ];
+  const breadcrumbs = buildBreadcrumbs({
+    label: pageBannerTitle("client-resource", "Client Resource"),
+  });
 
   return (
     <div>
-      <PageBanner title={getPageBanner("client-resource").title || "Client Resource"} breadcrumbs={breadcrumbs} />
+      <PageBanner
+        title={pageBannerTitle("client-resource", "Client Resource")}
+        breadcrumbs={breadcrumbs}
+      />
       <ClientResourceHero />
       <ClientResourceContent />
     </div>
