@@ -1,12 +1,17 @@
 import { notFound } from "next/navigation";
-import PageBanner, { BreadcrumbItem } from "@/components/common/PageBanner";
-import ServiceDetailContent from "@/components/services/ServiceDetailContent";
-import { buildBreadcrumbs, getServiceBySlug, pageBannerTitle } from "@/data";
+import ServiceDetailPageClient from "@/components/services/ServiceDetailPageClient";
+import { getServiceBySlug, site } from "@/data";
 
 interface PageProps {
   params: Promise<{
     slug: string;
   }>;
+}
+
+export function generateStaticParams() {
+  return site.services.items
+    .filter((item: any) => item.slug)
+    .map((item: any) => ({ slug: item.slug }));
 }
 
 export default async function ServiceDetailPage({ params }: PageProps) {
@@ -17,18 +22,5 @@ export default async function ServiceDetailPage({ params }: PageProps) {
     notFound();
   }
 
-  const breadcrumbs: BreadcrumbItem[] = buildBreadcrumbs(
-    { label: pageBannerTitle("services", "Our Services"), href: "/services" },
-    { label: service.title }
-  );
-
-  return (
-    <main>
-      <PageBanner
-        title={pageBannerTitle("service-detail", "Service Detail")}
-        breadcrumbs={breadcrumbs}
-      />
-      <ServiceDetailContent service={service} />
-    </main>
-  );
+  return <ServiceDetailPageClient initialService={service} />;
 }

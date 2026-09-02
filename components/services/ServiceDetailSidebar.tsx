@@ -1,12 +1,21 @@
 "use client";
 
-import Link from "next/link";
 import { ArrowRight, Phone, Mail, MapPin } from "lucide-react";
-import { site, type SectionProps, type ServicesData } from "@/data";
+import {
+  site,
+  type SectionProps,
+  type ServicesData,
+  type ServiceItem,
+} from "@/data";
 
 export default function ServiceDetailSidebar({
   data,
-}: SectionProps<ServicesData> = {}) {
+  currentSlug,
+  onSelectService,
+}: SectionProps<ServicesData> & {
+  currentSlug?: string;
+  onSelectService?: (service: ServiceItem) => void;
+} = {}) {
   const services = data || site.services;
   const contact = site.contact;
   const widget = site.ui.contactWidget;
@@ -19,22 +28,40 @@ export default function ServiceDetailSidebar({
           {labels?.categories || widget.categories}
         </h3>
         <ul className="space-y-4">
-          {services.items.map((srv) => (
-            <li key={srv.id}>
-              <Link
-                href={srv.link || `/services/${srv.slug}`}
-                className="flex items-center justify-between bg-white px-5 py-4 rounded hover:shadow-md transition-shadow group"
-              >
-                <span className="text-gray-500 font-medium text-[15px] group-hover:text-[#cda872] transition-colors">
-                  {srv.title}
-                </span>
-                <ArrowRight
-                  size={18}
-                  className="text-gray-400 group-hover:text-[#cda872] transition-colors"
-                />
-              </Link>
-            </li>
-          ))}
+          {services.items.map((srv) => {
+            const isActive = currentSlug === srv.slug;
+            return (
+              <li key={srv.id}>
+                <button
+                  type="button"
+                  onClick={() => onSelectService?.(srv as ServiceItem)}
+                  className={`w-full flex items-center justify-between px-5 py-4 rounded transition-all group text-left ${
+                    isActive
+                      ? "bg-[#0a2f2c] text-white shadow-md"
+                      : "bg-white text-gray-500 hover:shadow-md"
+                  }`}
+                >
+                  <span
+                    className={`font-medium text-[15px] transition-colors ${
+                      isActive
+                        ? "text-white"
+                        : "group-hover:text-[#cda872]"
+                    }`}
+                  >
+                    {srv.title}
+                  </span>
+                  <ArrowRight
+                    size={18}
+                    className={`transition-colors ${
+                      isActive
+                        ? "text-[#cda872]"
+                        : "text-gray-400 group-hover:text-[#cda872]"
+                    }`}
+                  />
+                </button>
+              </li>
+            );
+          })}
         </ul>
       </div>
 
