@@ -14,6 +14,15 @@ import {
 import type { IconType } from "react-icons";
 import { site } from "@/data";
 
+/** Screenshot 3-tone footer palette */
+const FOOTER = {
+  left: "#2a4f46",
+  newsletter: "#0e352e",
+  main: "#082621",
+  bottom: "#041a16",
+  iconBox: "#0d3830",
+} as const;
+
 const socialIconMap: Record<string, IconType> = {
   facebook: FaFacebookF,
   twitter: FaXTwitter,
@@ -47,32 +56,36 @@ export default function Footer() {
   const serviceLinks = footer?.serviceLinks ?? [];
   const bottomLinks = footer?.bottomLinks ?? [];
 
+  const scrollTop = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   return (
     <footer className="w-full text-white font-sans">
-      {/* Main footer */}
-      <div className="relative overflow-hidden bg-[#052821]">
-        {/* Full-bleed left panel */}
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-y-0 left-0 hidden w-[34%] bg-[#153833] lg:block"
-        />
+      {/* Main — content in ls-container (aligns with navbar), colors bleed full-width */}
+      <div className="relative overflow-hidden" style={{ backgroundColor: FOOTER.main }}>
+        <div className="ls-container relative z-10 grid grid-cols-1 lg:grid-cols-12">
+          {/* 1 — LEFT: mid green (bleeds to viewport left) */}
+          <div className="relative lg:col-span-4 py-12 lg:py-16 lg:pr-10 xl:pr-14">
+            <div
+              aria-hidden
+              className="absolute inset-y-0 right-0 left-0 lg:left-[calc(50%-50vw)] -z-10"
+              style={{ backgroundColor: FOOTER.left }}
+            />
 
-        <div className="ls-container relative grid grid-cols-1 lg:grid-cols-12">
-          {/* LEFT — logo, tagline, working hours */}
-          <div className="bg-[#153833] px-0 py-12 lg:bg-transparent lg:col-span-4 lg:py-16 lg:pr-10 xl:pr-14">
-            <div className="relative mb-7 h-[58px] w-[200px]">
+            <div className="relative mb-7 h-10 w-[130px] sm:h-12 sm:w-[168px] lg:h-14 lg:w-[190px]">
               {footer?.logo ? (
                 <Image
                   src={footer.logo}
                   alt={footer.logoAlt || "Lawsera"}
                   fill
                   className="object-contain object-left"
-                  sizes="200px"
+                  sizes="190px"
                 />
               ) : null}
             </div>
 
-            <p className="mb-10 max-w-[320px] text-[15px] leading-[1.75] text-white/75">
+            <p className="mb-10 max-w-[340px] text-[15px] leading-[1.75] text-white/80">
               {footer?.description}
             </p>
 
@@ -80,7 +93,7 @@ export default function Footer() {
               {footer?.workingHoursTitle}
             </h3>
 
-            <ul className="max-w-[320px] text-[15px]">
+            <ul className="max-w-[340px] text-[15px]">
               {workingHours.map((item: any, index: number) => (
                 <li key={`${item.day}-${index}`}>
                   <div className="flex items-center justify-between gap-4 py-3 text-white/90">
@@ -103,133 +116,147 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* RIGHT — newsletter, columns, social */}
-          <div className="px-0 py-12 lg:col-span-8 lg:py-16 lg:pl-8 xl:pl-12">
-            {/* Newsletter */}
-            <div className="mb-12 flex flex-col gap-6 xl:mb-14 xl:flex-row xl:items-center xl:justify-between">
-              <h2 className="max-w-[420px] font-serif text-[26px] font-semibold leading-[1.35] text-white sm:text-[28px] lg:text-[30px]">
-                {footer?.newsletterTitle}
-              </h2>
+          {/* RIGHT stack */}
+          <div className="lg:col-span-8 flex flex-col min-w-0">
+            {/* 2 — NEWSLETTER (bleeds to viewport right) */}
+            <div className="relative py-10 lg:py-12 lg:pl-8 xl:pl-12">
+              <div
+                aria-hidden
+                className="absolute inset-y-0 left-0 right-0 lg:right-[calc(50%-50vw)] -z-10"
+                style={{ backgroundColor: FOOTER.newsletter }}
+              />
 
-              <form
-                className="flex w-full max-w-[420px] shrink-0"
-                onSubmit={(e) => e.preventDefault()}
-              >
-                <input
-                  type="email"
-                  placeholder={footer?.newsletterPlaceholder || "Enter email"}
-                  className="h-[52px] min-w-0 flex-1 rounded-l-full border-0 bg-[#0e3834] px-5 text-[14px] text-white placeholder:text-white/40 focus:outline-none focus:ring-1 focus:ring-[#c5a059]/40"
-                />
-                <button
-                  type="submit"
-                  className="inline-flex h-[52px] shrink-0 items-center gap-2.5 rounded-r-full bg-white pl-5 pr-2 text-[12px] font-bold uppercase tracking-[0.08em] text-[#052821] transition-colors hover:bg-[#f5f0e8]"
+              <div className="relative flex flex-col gap-5 lg:gap-6 xl:flex-row xl:items-center xl:justify-between xl:gap-8">
+                <h2 className="max-w-[380px] font-serif text-[22px] sm:text-[24px] lg:text-[26px] font-semibold leading-[1.35] text-white">
+                  {footer?.newsletterTitle}
+                </h2>
+
+                <form
+                  className="flex w-full max-w-[300px] sm:max-w-[320px] shrink-0"
+                  onSubmit={(e) => e.preventDefault()}
                 >
-                  <span>{footer?.newsletterButton || "Subscribe"}</span>
-                  <span className="inline-flex h-[34px] w-[34px] items-center justify-center rounded-full bg-[#c5a059] text-white">
-                    <ArrowRight size={14} strokeWidth={2.5} />
-                  </span>
-                </button>
-              </form>
+                  <input
+                    type="email"
+                    placeholder={footer?.newsletterPlaceholder || "Enter email"}
+                    className="h-[52px] min-w-0 flex-1 rounded-l-full border-0 bg-black/25 px-5 text-[14px] text-white placeholder:text-white/40 focus:outline-none focus:ring-1 focus:ring-[#c5a059]/40"
+                  />
+                  <button
+                    type="submit"
+                    className="inline-flex h-[52px] shrink-0 items-center gap-2.5 rounded-r-full bg-white pl-5 pr-2 text-[12px] font-bold uppercase tracking-[0.08em] text-[#082621] transition-colors hover:bg-[#f5f0e8]"
+                  >
+                    <span>{footer?.newsletterButton || "Subscribe"}</span>
+                    <span className="inline-flex h-[34px] w-[34px] items-center justify-center rounded-full bg-[#c5a059] text-white">
+                      <ArrowRight size={14} strokeWidth={2.5} />
+                    </span>
+                  </button>
+                </form>
+              </div>
             </div>
 
-            {/* 3 columns */}
-            <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
-              <div>
-                <ColumnHeading>{footer?.quickLinksTitle}</ColumnHeading>
-                <ul className="space-y-3 text-[15px] text-white/75">
-                  {quickLinks.map((link: any) => (
-                    <li key={link.href}>
-                      <Link
-                        href={link.href}
-                        className="transition-colors hover:text-[#c5a059]"
-                        onClick={() => {
-                          window.scrollTo({ top: 0, behavior: "smooth" });
-                        }}
+            {/* 3 — LINKS / INFO */}
+            <div className="relative flex-1 py-12 lg:py-14 lg:pl-8 xl:pl-12">
+              <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+                <div>
+                  <ColumnHeading>{footer?.quickLinksTitle}</ColumnHeading>
+                  <ul className="space-y-3 text-[15px] text-white/75">
+                    {quickLinks.map((link: any) => (
+                      <li key={link.href}>
+                        <Link
+                          href={link.href}
+                          className="transition-colors hover:text-[#c5a059]"
+                          onClick={scrollTop}
+                        >
+                          {link.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div>
+                  <ColumnHeading>{footer?.servicesTitle}</ColumnHeading>
+                  <ul className="space-y-3 text-[15px] text-white/75">
+                    {serviceLinks.map((link: any) => (
+                      <li key={link.href}>
+                        <Link
+                          href={link.href}
+                          className="transition-colors hover:text-[#c5a059]"
+                          onClick={scrollTop}
+                        >
+                          {link.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div>
+                  <ColumnHeading>{footer?.infoTitle}</ColumnHeading>
+                  <div className="space-y-5 text-[14px] leading-relaxed text-white/75">
+                    <div className="flex items-start gap-3.5">
+                      <span
+                        className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-[4px] text-[#c5a059]"
+                        style={{ backgroundColor: FOOTER.iconBox }}
                       >
-                        {link.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+                        <Phone size={17} strokeWidth={1.75} />
+                      </span>
+                      <div className="space-y-0.5 pt-0.5">
+                        {phones.map((phone: string) => (
+                          <p key={phone}>{phone}</p>
+                        ))}
+                      </div>
+                    </div>
 
-              <div>
-                <ColumnHeading>{footer?.servicesTitle}</ColumnHeading>
-                <ul className="space-y-3 text-[15px] text-white/75">
-                  {serviceLinks.map((link: any) => (
-                    <li key={link.href}>
-                      <Link
-                        href={link.href}
-                        className="transition-colors hover:text-[#c5a059]"
-                        onClick={() => {
-                          window.scrollTo({ top: 0, behavior: "smooth" });
-                        }}
+                    <div className="flex items-start gap-3.5">
+                      <span
+                        className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-[4px] text-[#c5a059]"
+                        style={{ backgroundColor: FOOTER.iconBox }}
                       >
-                        {link.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div>
-                <ColumnHeading>{footer?.infoTitle}</ColumnHeading>
-                <div className="space-y-5 text-[14px] leading-relaxed text-white/75">
-                  <div className="flex items-start gap-3.5">
-                    <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-[4px] bg-[#0a2f2a] text-[#c5a059]">
-                      <Phone size={17} strokeWidth={1.75} />
-                    </span>
-                    <div className="space-y-0.5 pt-0.5">
-                      {phones.map((phone: string) => (
-                        <p key={phone}>{phone}</p>
-                      ))}
+                        <Mail size={17} strokeWidth={1.75} />
+                      </span>
+                      <div className="space-y-0.5 pt-0.5">
+                        {emails.map((email: string) => (
+                          <p key={email}>{email}</p>
+                        ))}
+                      </div>
                     </div>
-                  </div>
 
-                  <div className="flex items-start gap-3.5">
-                    <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-[4px] bg-[#0a2f2a] text-[#c5a059]">
-                      <Mail size={17} strokeWidth={1.75} />
-                    </span>
-                    <div className="space-y-0.5 pt-0.5">
-                      {emails.map((email: string) => (
-                        <p key={email}>{email}</p>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="flex items-start gap-3.5">
-                    <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-[4px] bg-[#0a2f2a] text-[#c5a059]">
-                      <MapPin size={17} strokeWidth={1.75} />
-                    </span>
-                    <div className="space-y-0.5 pt-0.5">
-                      {addressLines.map((line: string) => (
-                        <p key={line}>{line}</p>
-                      ))}
+                    <div className="flex items-start gap-3.5">
+                      <span
+                        className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-[4px] text-[#c5a059]"
+                        style={{ backgroundColor: FOOTER.iconBox }}
+                      >
+                        <MapPin size={17} strokeWidth={1.75} />
+                      </span>
+                      <div className="space-y-0.5 pt-0.5">
+                        {addressLines.map((line: string) => (
+                          <p key={line}>{line}</p>
+                        ))}
+                      </div>
                     </div>
                   </div>
                 </div>
               </div>
-            </div>
 
-            {/* Social */}
-            <div className="mt-12 border-t border-dashed border-white/20 pt-8 lg:mt-14">
-              <div className="flex justify-center">
-                <div className="flex items-center gap-3">
-                  {socialLinks.map((link: any) => {
-                    const Icon = socialIconMap[link.icon] ?? FaFacebookF;
-                    return (
-                      <a
-                        key={link.platform}
-                        href={link.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex h-10 w-10 items-center justify-center rounded-full bg-[#0e3834]/80 text-white/90 transition-colors hover:bg-[#c5a059] hover:text-white"
-                        aria-label={link.platform}
-                      >
-                        <Icon size={14} />
-                      </a>
-                    );
-                  })}
+              <div className="mt-12 border-t border-dashed border-white/20 pt-8 lg:mt-14">
+                <div className="flex justify-center">
+                  <div className="flex items-center gap-3">
+                    {socialLinks.map((link: any) => {
+                      const Icon = socialIconMap[link.icon] ?? FaFacebookF;
+                      return (
+                        <a
+                          key={link.platform}
+                          href={link.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white/90 transition-colors hover:bg-[#c5a059] hover:text-white"
+                          aria-label={link.platform}
+                        >
+                          <Icon size={14} />
+                        </a>
+                      );
+                    })}
+                  </div>
                 </div>
               </div>
             </div>
@@ -237,8 +264,8 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* Bottom bar */}
-      <div className="bg-[#0a1614] py-4 text-[13px] text-white/50">
+      {/* Copyright — same container alignment */}
+      <div style={{ backgroundColor: FOOTER.bottom }} className="py-4 text-[13px] text-white/50">
         <div className="ls-container flex flex-col items-center justify-between gap-3 sm:flex-row">
           <p>{footer?.copyright}</p>
           <nav className="flex flex-wrap items-center justify-center gap-6 sm:gap-8">
@@ -247,9 +274,7 @@ export default function Footer() {
                 key={link.label}
                 href={link.href}
                 className="transition-colors hover:text-[#c5a059]"
-                onClick={() => {
-                  window.scrollTo({ top: 0, behavior: "smooth" });
-                }}
+                onClick={scrollTop}
               >
                 {link.label}
               </Link>
