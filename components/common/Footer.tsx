@@ -69,7 +69,7 @@ export default function Footer() {
           <div className="relative lg:col-span-4 py-12 lg:py-16 lg:pr-10 xl:pr-14">
             <div
               aria-hidden
-              className="absolute inset-y-0 right-0 left-0 lg:left-[calc(50%-50vw)] -z-10"
+              className="absolute inset-y-0 right-[calc(50%-50vw)] left-[calc(50%-50vw)] lg:right-0 lg:left-[calc(50%-50vw)] -z-10"
               style={{ backgroundColor: FOOTER.left }}
             />
 
@@ -122,7 +122,7 @@ export default function Footer() {
             <div className="relative py-10 lg:py-12 lg:pl-8 xl:pl-12">
               <div
                 aria-hidden
-                className="absolute inset-y-0 left-0 right-0 lg:right-[calc(50%-50vw)] -z-10"
+                className="absolute inset-y-0 right-[calc(50%-50vw)] left-[calc(50%-50vw)] lg:left-0 lg:right-[calc(50%-50vw)] -z-10"
                 style={{ backgroundColor: FOOTER.newsletter }}
               />
 

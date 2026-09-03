@@ -17,7 +17,7 @@ const slidesData = site.hero.slides;
 export default function HeroBanner({ data }: SectionProps<HeroData> = {}) {
   const hero = data || site.hero;
   return (
-    <section className="relative w-full h-[80vh] min-h-[600px] lg:h-[90vh] bg-[#080c0c] text-white overflow-hidden select-none">
+    <section className="relative w-full min-h-[400px] h-[65vh] lg:h-[90vh] lg:min-h-[600px] bg-[#080c0c] text-white overflow-hidden select-none">
       <Swiper
         modules={[Navigation, Autoplay]}
         speed={500}
@@ -48,7 +48,7 @@ export default function HeroBanner({ data }: SectionProps<HeroData> = {}) {
             </div>
 
             {/* Content Container */}
-            <div className="relative z-10 ls-container pt-16 pb-28 sm:pt-20 sm:pb-32 lg:pt-0 lg:pb-20 w-full h-full flex flex-col justify-center">
+            <div className="relative z-10 ls-container pt-12 pb-20 sm:pt-20 sm:pb-32 lg:pt-0 lg:pb-20 w-full h-full flex flex-col justify-center">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
                 {/* Left Content */}
                 <div className="lg:col-span-7 space-y-4 sm:space-y-6">
@@ -57,7 +57,7 @@ export default function HeroBanner({ data }: SectionProps<HeroData> = {}) {
                     <span className="ls-tagline">{slide.tagline}</span>
                   </div>
 
-                  <h1 className="text-[28px] sm:text-4xl md:text-5xl lg:text-6xl font-serif leading-[1.2] tracking-tight">
+                  <h1 className="text-[32px] sm:text-4xl md:text-5xl lg:text-6xl font-serif leading-[1.2] tracking-tight">
                     {slide.titleLine1}
                     <span className="text-[#cda872] italic font-normal">
                       {slide.titleGold1}
@@ -75,18 +75,18 @@ export default function HeroBanner({ data }: SectionProps<HeroData> = {}) {
                   </div>
 
                   <div className="space-y-2 max-w-xl">
-                    <p className="text-gray-200 text-sm sm:text-base leading-relaxed font-sans font-light">
+                    <p className="text-gray-200 text-base leading-relaxed font-sans font-light">
                       {slide.description}
                     </p>
-                    <p className="text-[#cda872] font-semibold text-sm sm:text-base font-sans">
+                    <p className="text-[#cda872] font-semibold text-base font-sans">
                       {slide.highlightText}
                     </p>
                   </div>
 
-                  <div className="pt-2 sm:pt-4 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 sm:gap-4 w-full sm:w-auto">
+                  <div className="pt-2 sm:pt-4 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2 sm:gap-4 w-full sm:w-auto">
                     <Link
                       href={slide.ctaPrimary.href}
-                      className="group inline-flex w-full sm:w-auto items-center justify-center gap-3 px-5 sm:px-6 py-3 sm:py-3.5 bg-gradient-to-r from-[#d8a45f] to-[#be8a48] hover:from-[#c29352] hover:to-[#aa783a] text-[#050808] font-bold text-xs sm:text-sm tracking-wider uppercase rounded-lg shadow-lg hover:shadow-xl transition-all duration-300"
+                      className="group inline-flex w-full sm:w-auto items-center justify-center gap-3 px-5 sm:px-6 py-1 sm:py-3.5 bg-gradient-to-r from-[#d8a45f] to-[#be8a48] hover:from-[#c29352] hover:to-[#aa783a] text-[#050808] font-bold text-base tracking-wider uppercase rounded-lg shadow-lg hover:shadow-xl transition-all duration-300"
                     >
                       <Scale size={18} className="text-[#050808] shrink-0" />
                       <span>{slide.ctaPrimary.label}</span>
@@ -98,7 +98,7 @@ export default function HeroBanner({ data }: SectionProps<HeroData> = {}) {
 
                     <Link
                       href={slide.ctaSecondary.href}
-                      className="group inline-flex w-full sm:w-auto items-center justify-center gap-3 px-5 sm:px-6 py-3 sm:py-3.5 bg-transparent border border-[#cda872]/60 hover:border-[#cda872] text-white hover:text-[#cda872] font-semibold text-xs sm:text-sm tracking-wider uppercase rounded-lg transition-all duration-300"
+                      className="group inline-flex w-full sm:w-auto items-center justify-center gap-3 px-5 sm:px-6 py-1 sm:py-3.5 bg-transparent border border-[#cda872]/60 hover:border-[#cda872] text-white hover:text-[#cda872] font-semibold text-base tracking-wider uppercase rounded-lg transition-all duration-300"
                     >
                       <span>{slide.ctaSecondary.label}</span>
                       <ArrowRight
