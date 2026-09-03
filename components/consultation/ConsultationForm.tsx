@@ -1,19 +1,22 @@
 "use client";
 
 import { ChevronDown } from "lucide-react";
+import Link from "next/link";
 import { site } from "@/data";
 
 export default function ConsultationForm() {
   const form =
-    (site.consultation as { form?: { title?: string; intro?: string; submitLabel?: string } })
-      .form || {};
-  const practiceOptions =
-    site.contact?.form?.practiceAreaOptions || [
-      { value: "business", label: "Business Law" },
-      { value: "family", label: "Family Law" },
-      { value: "criminal", label: "Criminal Law" },
-      { value: "real-estate", label: "Real Estate Law" },
-    ];
+    (
+      site.consultation as {
+        form?: { title?: string; intro?: string; submitLabel?: string };
+      }
+    ).form || {};
+  const practiceOptions = site.contact?.form?.practiceAreaOptions || [
+    { value: "business", label: "Business Law" },
+    { value: "family", label: "Family Law" },
+    { value: "criminal", label: "Criminal Law" },
+    { value: "real-estate", label: "Real Estate Law" },
+  ];
   const forms = site.ui.forms;
 
   const fieldClass =
@@ -74,13 +77,11 @@ export default function ConsultationForm() {
           <div className="flex-1 w-full relative">
             <select className={`${fieldClass} appearance-none text-gray-500`}>
               <option value="">{forms.selectPracticeArea}</option>
-              {practiceOptions.map(
-                (opt: { value: string; label: string }) => (
-                  <option key={opt.value} value={opt.value}>
-                    {opt.label}
-                  </option>
-                ),
-              )}
+              {practiceOptions.map((opt: { value: string; label: string }) => (
+                <option key={opt.value} value={opt.value}>
+                  {opt.label}
+                </option>
+              ))}
             </select>
             <ChevronDown
               className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none"
@@ -143,9 +144,9 @@ export default function ConsultationForm() {
             className="text-[12px] sm:text-[13px] text-[#555] leading-relaxed cursor-pointer select-none"
           >
             {forms.iAgreeTo}
-            <span className="text-[#c5a059] font-medium">
+            <Link href="/privacy-policy" className="text-[#c5a059] font-medium hover:underline">
               {forms.privacyPolicy}
-            </span>
+            </Link>
             {forms.allowInfoUse}
           </label>
         </div>
