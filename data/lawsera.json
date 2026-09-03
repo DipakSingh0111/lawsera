@@ -3008,7 +3008,34 @@
                   "description": "Bringing together legal experts, policymakers, and professionals to discuss emerging legal trends.",
                   "image": "/images/Banner_04.jpg",
                   "slug": "annual-legal-conference-2025"
+                },
+                 {
+                  "id": 4,
+                  "category": "CONFERENCE",
+                  "dateDay": "10",
+                  "dateMonth": "JUL",
+                  "dateYear": "2025",
+                  "time": "09:00 AM - 05:00 PM",
+                  "location": "Mumbai",
+                  "title": "Annual Legal Conference 2025",
+                  "description": "Bringing together legal experts, policymakers, and professionals to discuss emerging legal trends.",
+                  "image": "/images/Banner_04.jpg",
+                  "slug": "annual-legal-conference-2025"
+                },
+                 {
+                  "id": 4,
+                  "category": "CONFERENCE",
+                  "dateDay": "10",
+                  "dateMonth": "JUL",
+                  "dateYear": "2025",
+                  "time": "09:00 AM - 05:00 PM",
+                  "location": "Mumbai",
+                  "title": "Annual Legal Conference 2025",
+                  "description": "Bringing together legal experts, policymakers, and professionals to discuss emerging legal trends.",
+                  "image": "/images/Banner_04.jpg",
+                  "slug": "annual-legal-conference-2025"
                 }
+              
               ],
               "upcomingEvents": [
                 {

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
@@ -21,7 +21,16 @@ export default function BlogSection({
 }: SectionProps<BlogData> = {}) {
   const blog = data || site.blog;
   const [currentPage, setCurrentPage] = useState(1);
+  const sectionRef = useRef<HTMLElement>(null);
   const ITEMS_PER_PAGE = 6;
+
+  const handlePageChange = (newPage: number) => {
+    setCurrentPage(newPage);
+    if (sectionRef.current) {
+      const topOffset = sectionRef.current.getBoundingClientRect().top + window.scrollY - 100;
+      window.scrollTo({ top: topOffset, behavior: 'smooth' });
+    }
+  };
   const totalPages = Math.ceil(blog.posts.length / ITEMS_PER_PAGE);
   const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
   const paginatedPosts = blog.posts.slice(
@@ -30,7 +39,7 @@ export default function BlogSection({
   );
 
   return (
-    <section className="w-full bg-[#fcfbf9] text-[#1a1a1a] ls-section font-sans">
+    <section ref={sectionRef} className="w-full bg-[#fcfbf9] text-[#1a1a1a] ls-section font-sans">
       <div className="ls-container">
         {/* Header Section */}
         <motion.div
@@ -136,7 +145,7 @@ export default function BlogSection({
           <div className="flex items-center justify-center gap-2">
             {/* Prev Button */}
             <button
-              onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 1))}
+              onClick={() => handlePageChange(Math.max(currentPage - 1, 1))}
               disabled={currentPage === 1}
               className="w-10 h-10 rounded-xl border border-gray-200 bg-white flex items-center justify-center text-gray-500 hover:border-[#c59a63] hover:text-[#c59a63] disabled:opacity-40 disabled:hover:border-gray-200 transition-colors"
             >
@@ -148,7 +157,7 @@ export default function BlogSection({
               (page: number) => (
                 <button
                   key={page}
-                  onClick={() => setCurrentPage(page)}
+                  onClick={() => handlePageChange(page)}
                   className={`w-10 h-10 rounded-xl font-medium text-xs transition-colors ${
                     currentPage === page
                       ? "bg-[#0f2a24] text-white shadow-sm"
@@ -162,9 +171,7 @@ export default function BlogSection({
 
             {/* Next Button */}
             <button
-              onClick={() =>
-                setCurrentPage((prev) => Math.min(prev + 1, totalPages))
-              }
+              onClick={() => handlePageChange(Math.min(currentPage + 1, totalPages))}
               disabled={currentPage === totalPages}
               className="w-10 h-10 rounded-xl border border-gray-200 bg-white flex items-center justify-center text-gray-500 hover:border-[#c59a63] hover:text-[#c59a63] disabled:opacity-40 disabled:hover:border-gray-200 transition-colors"
             >
