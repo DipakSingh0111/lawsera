@@ -3789,16 +3789,8 @@
                       "href": "/services"
                     },
                     {
-                      "label": "Services Detail",
-                      "href": "/services/criminal-law"
-                    },
-                    {
                       "label": "Industries",
                       "href": "/industries"
-                    },
-                    {
-                      "label": "Industry Detail",
-                      "href": "/industries/corporate-commercial"
                     }
                   ]
                 },
@@ -3812,16 +3804,8 @@
                       "href": "/team"
                     },
                     {
-                      "label": "Team Detail",
-                      "href": "/team/richard-feynman"
-                    },
-                    {
                       "label": "Careers",
                       "href": "/careers"
-                    },
-                    {
-                      "label": "Job Detail",
-                      "href": "/careers/senior-associate-corporate-law"
                     }
                   ]
                 },
@@ -3833,10 +3817,6 @@
                     {
                       "label": "Case Studies / Representative Matters",
                       "href": "/case-study"
-                    },
-                    {
-                      "label": "Case Study Detail",
-                      "href": "/case-study/john-doe-vs-state"
                     }
                   ]
                 },
@@ -3850,16 +3830,8 @@
                       "href": "/blogs"
                     },
                     {
-                      "label": "Blog Detail",
-                      "href": "/blogs/legal-implications"
-                    },
-                    {
                       "label": "Legal Updates",
                       "href": "/legal-updates"
-                    },
-                    {
-                      "label": "Legal Updates Detail",
-                      "href": "/legal-updates/new-data-privacy-regulations-2024"
                     },
                     {
                       "label": "Client Resources",
@@ -3881,16 +3853,8 @@
                       "href": "/events"
                     },
                     {
-                      "label": "Events Detail",
-                      "href": "/events/annual-legal-tech-summit-2024"
-                    },
-                    {
                       "label": "Publications",
                       "href": "/publications"
-                    },
-                    {
-                      "label": "Publications Detail",
-                      "href": "/publications/guide-to-corporate-restructuring"
                     }
                   ]
                 },
@@ -3931,20 +3895,12 @@
                       "href": "/book-consultation"
                     },
                     {
-                      "label": "404 Page",
-                      "href": "/404-test-url"
-                    },
-                    {
                       "label": "Privacy Policy",
                       "href": "/privacy-policy"
                     },
                     {
                       "label": "Terms & Conditions",
                       "href": "/terms-and-conditions"
-                    },
-                    {
-                      "label": "Legal Disclaimer",
-                      "href": "#"
                     }
                   ]
                 }
