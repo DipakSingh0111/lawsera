@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { Phone, Mail, MapPin, ArrowRight } from "lucide-react";
 import {
   FaFacebookF,
@@ -44,6 +45,7 @@ function ColumnHeading({ children }: { children: React.ReactNode }) {
 }
 
 export default function Footer() {
+  const pathname = usePathname();
   const footer = site.footer;
   const contact = site.contact;
   const socialLinks = site.social?.links ?? [];
@@ -163,7 +165,9 @@ export default function Footer() {
                       <li key={link.href}>
                         <Link
                           href={link.href}
-                          className="transition-colors hover:text-[#c5a059]"
+                          className={`transition-colors hover:text-[#c5a059] ${
+                            pathname === link.href ? "text-[#c5a059]" : ""
+                          }`}
                           onClick={scrollTop}
                         >
                           {link.label}
@@ -180,7 +184,9 @@ export default function Footer() {
                       <li key={link.href}>
                         <Link
                           href={link.href}
-                          className="transition-colors hover:text-[#c5a059]"
+                          className={`transition-colors hover:text-[#c5a059] ${
+                            pathname === link.href ? "text-[#c5a059]" : ""
+                          }`}
                           onClick={scrollTop}
                         >
                           {link.label}
@@ -273,7 +279,9 @@ export default function Footer() {
               <Link
                 key={link.label}
                 href={link.href}
-                className="transition-colors hover:text-[#c5a059]"
+                className={`transition-colors hover:text-[#c5a059] ${
+                  pathname === link.href ? "text-[#c5a059]" : ""
+                }`}
                 onClick={scrollTop}
               >
                 {link.label}

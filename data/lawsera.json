@@ -683,7 +683,7 @@
               ],
               "cta": {
                 "label": "LEARN MORE",
-                "href": "/contact"
+                "href": "/about"
               }
             }
           }
@@ -4296,27 +4296,31 @@
               "servicesTitle": "Our Services",
               "serviceLinks": [
                 {
-                  "label": "Business Law",
-                  "href": "/services/business-law"
+                  "label": "Criminal Law",
+                  "href": "/services/criminal-law"
+                },
+                {
+                  "label": "Corporate Law",
+                  "href": "/services/corporate-law"
                 },
                 {
                   "label": "Family Law",
                   "href": "/services/family-law"
                 },
                 {
-                  "label": "Insurance Defence",
-                  "href": "/services/insurance-defence"
+                  "label": "Real Estate Law",
+                  "href": "/services/real-estate-law"
                 },
                 {
-                  "label": "Industrial Law",
-                  "href": "/services/industrial-law"
+                  "label": "Personal Injury Law",
+                  "href": "/services/personal-injury-law"
                 },
                 {
-                  "label": "Criminal Law",
-                  "href": "/services/criminal-law"
+                  "label": "Health Care Policy",
+                  "href": "/services/health-care-policy"
                 },
                 {
-                  "label": "Sitemap",
+                    "label": "Sitemap",
                   "href": "/sitemap"
                 }
               ],
@@ -4919,7 +4923,7 @@
                 "title": "Still have questions?",
                 "description": "Schedule a consultation with our experienced attorneys.",
                 "buttonLabel": "Book a Consultation",
-                "href": "/contact"
+                "href": "/book-consultation"
               },
               "items": [
                 {

@@ -18,6 +18,7 @@ export default function ServiceDetailPageClient({ initialService }: Props) {
   const [service, setService] = useState(initialService);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setService(initialService);
   }, [initialService]);
 

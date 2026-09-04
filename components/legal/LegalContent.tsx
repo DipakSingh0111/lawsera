@@ -28,27 +28,19 @@ export default function LegalContent({
     startIndex + ITEMS_PER_PAGE
   );
 
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   const handlePageChange = (page: number) => {
     setCurrentPage(page);
-    if (contentRef.current) {
-      const y =
-        contentRef.current.getBoundingClientRect().top +
-        window.pageYOffset -
-        100;
-      window.scrollTo({ top: y, behavior: "smooth" });
-    }
+    scrollToTop();
   };
 
   const handleCategoryChange = (category: string) => {
     setSelectedCategory(category);
     setCurrentPage(1);
-    if (contentRef.current) {
-      const y =
-        contentRef.current.getBoundingClientRect().top +
-        window.pageYOffset -
-        100;
-      window.scrollTo({ top: y, behavior: "smooth" });
-    }
+    scrollToTop();
   };
 
   return (

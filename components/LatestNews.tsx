@@ -46,6 +46,11 @@ export default function LatestNews() {
   const [currentPage, setCurrentPage] = useState(1);
   const totalPages = Math.ceil(newsArticles.length / ITEMS_PER_PAGE);
 
+  const handlePageChange = (page: number) => {
+    setCurrentPage(page);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   const paginatedArticles = useMemo(() => {
     const start = (currentPage - 1) * ITEMS_PER_PAGE;
     return newsArticles.slice(start, start + ITEMS_PER_PAGE);
@@ -131,7 +136,7 @@ export default function LatestNews() {
           <SquarePagination
             currentPage={currentPage}
             totalPages={totalPages}
-            onPageChange={setCurrentPage}
+            onPageChange={handlePageChange}
           />
         </div>
       </div>
